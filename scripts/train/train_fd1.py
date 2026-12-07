@@ -56,7 +56,11 @@ def parse_args():
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--weight-decay", type=float, default=1e-4)
-    parser.add_argument("--class-weight", choices=["sqrt", "inverse", "none"], default="none")
+    parser.add_argument(
+        "--class-weight",
+        default="none",
+        help="'none', 'sqrt', 'inverse', or 3 comma-separated weights 'other,eat,drink' (e.g. '1,2,1')",
+    )
     parser.add_argument("--model", choices=sorted(GESTURE_MODELS), default="cnn")
     parser.add_argument(
         "--causal",
@@ -104,13 +108,19 @@ def class_weights(rows, mode):
         dtype=np.float64,
     )
 
-    if mode == "none":
+    if "," in mode:
+        weights = np.array([float(part) for part in mode.split(",")], dtype=np.float64)
+        if len(weights) != 3 or not np.isfinite(weights).all() or (weights <= 0).any():
+            raise ValueError(f"Custom --class-weight must be 3 positive numbers, got {mode!r}")
+    elif mode == "none":
         weights = np.ones(3)
-    else:
+    elif mode in ("sqrt", "inverse"):
         weights = counts.sum() / (len(counts) * np.maximum(counts, 1))
 
         if mode == "sqrt":
             weights = np.sqrt(weights)
+    else:
+        raise ValueError(f"Unknown --class-weight {mode!r}; use 'none', 'sqrt', 'inverse', or 'w0,w1,w2'")
 
     return torch.tensor(weights / weights[0], dtype=torch.float32)
 
