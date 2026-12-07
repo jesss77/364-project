@@ -1,0 +1,618 @@
+{
+  "best_epoch": 25,
+  "model": "cnn_causal_la16",
+  "lookahead_seconds": 1.0,
+  "parameters": 209027,
+  "size_mb_float32": 0.836108,
+  "cpu_ms_per_minute_single_thread": 6.2890657000025385,
+  "validation": {
+    "sample": {
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          5737520,
+          8142,
+          2339
+        ],
+        [
+          24160,
+          26080,
+          63
+        ],
+        [
+          5047,
+          132,
+          15139
+        ]
+      ],
+      "class_names": [
+        "other",
+        "eating",
+        "drinking"
+      ],
+      "per_class": {
+        "other": {
+          "tp": 5737520,
+          "fp": 29207,
+          "fn": 10481,
+          "precision": 0.9949352553016642,
+          "recall": 0.998176583476586,
+          "f1": 0.9965532837597205
+        },
+        "eating": {
+          "tp": 26080,
+          "fp": 8274,
+          "fn": 24223,
+          "precision": 0.7591546835885196,
+          "recall": 0.5184581436494842,
+          "f1": 0.6161333380582822
+        },
+        "drinking": {
+          "tp": 15139,
+          "fp": 2402,
+          "fn": 5179,
+          "precision": 0.8630636793797389,
+          "recall": 0.7451028644551629,
+          "f1": 0.799756993053171
+        }
+      },
+      "macro_f1_eating_drinking": 0.7079451655557266
+    },
+    "events": {
+      "min_event_seconds": 0.5,
+      "merge_gap_seconds": 0.25,
+      "eating": {
+        "tp": 670,
+        "fp": 144,
+        "fn": 271,
+        "precision": 0.8230958230958231,
+        "recall": 0.7120085015940489,
+        "f1": 0.7635327635327636
+      },
+      "drinking": {
+        "tp": 184,
+        "fp": 65,
+        "fn": 12,
+        "precision": 0.7389558232931727,
+        "recall": 0.9387755102040817,
+        "f1": 0.8269662921348314
+      },
+      "cross_class_matches": {
+        "eating_predicted_as_drinking": 3,
+        "drinking_predicted_as_eating": 3
+      }
+    },
+    "bite_count": {
+      "per_participant": [
+        {
+          "participant_id": 2,
+          "true_bites": 68,
+          "predicted_bites": 69
+        },
+        {
+          "participant_id": 4,
+          "true_bites": 164,
+          "predicted_bites": 40
+        },
+        {
+          "participant_id": 11,
+          "true_bites": 85,
+          "predicted_bites": 93
+        },
+        {
+          "participant_id": 14,
+          "true_bites": 70,
+          "predicted_bites": 75
+        },
+        {
+          "participant_id": 21,
+          "true_bites": 326,
+          "predicted_bites": 293
+        },
+        {
+          "participant_id": 31,
+          "true_bites": 81,
+          "predicted_bites": 98
+        },
+        {
+          "participant_id": 32,
+          "true_bites": 147,
+          "predicted_bites": 146
+        }
+      ],
+      "per_participant_error": {
+        "mae": 27.0,
+        "mean_relative_error": 0.17917941713989835
+      },
+      "per_file": [
+        {
+          "file": "data/processed/kuleuven_fd1/participants/validation/participant_02_L.npz",
+          "participant_id": 2,
+          "wrist": "L",
+          "true_bites": 14,
+          "predicted_bites": 13,
+          "true_drinks": 6,
+          "predicted_drinks": 10
+        },
+        {
+          "file": "data/processed/kuleuven_fd1/participants/validation/participant_02_R.npz",
+          "participant_id": 2,
+          "wrist": "R",
+          "true_bites": 54,
+          "predicted_bites": 56,
+          "true_drinks": 2,
+          "predicted_drinks": 3
+        },
+        {
+          "file": "data/processed/kuleuven_fd1/participants/validation/participant_04_L.npz",
+          "participant_id": 4,
+          "wrist": "L",
+          "true_bites": 61,
+          "predicted_bites": 11,
+          "true_drinks": 8,
+          "predicted_drinks": 7
+        },
+        {
+          "file": "data/processed/kuleuven_fd1/participants/validation/participant_04_R.npz",
+          "participant_id": 4,
+          "wrist": "R",
+          "true_bites": 103,
+          "predicted_bites": 29,
+          "true_drinks": 29,
+          "predicted_drinks": 40
+        },
+        {
+          "file": "data/processed/kuleuven_fd1/participants/validation/participant_11_L.npz",
+          "participant_id": 11,
+          "wrist": "L",
+          "true_bites": 0,
+          "predicted_bites": 6,
+          "true_drinks": 0,
+          "predicted_drinks": 2
+        },
+        {
+          "file": "data/processed/kuleuven_fd1/participants/validation/participant_11_R.npz",
+          "participant_id": 11,
+          "wrist": "R",
+          "true_bites": 85,
+          "predicted_bites": 87,
+          "true_drinks": 27,
+          "predicted_drinks": 37
+        },
+        {
+          "file": "data/processed/kuleuven_fd1/participants/validation/participant_14_L.npz",
+          "participant_id": 14,
+          "wrist": "L",
+          "true_bites": 70,
+          "predicted_bites": 70,
+          "true_drinks": 0,
+          "predicted_drinks": 8
+        },
+        {
+          "file": "data/processed/kuleuven_fd1/participants/validation/participant_14_R.npz",
+          "participant_id": 14,
+          "wrist": "R",
+          "true_bites": 0,
+          "predicted_bites": 5,
+          "true_drinks": 25,
+          "predicted_drinks": 31
+        },
+        {
+          "file": "data/processed/kuleuven_fd1/participants/validation/participant_21_L.npz",
+          "participant_id": 21,
+          "wrist": "L",
+          "true_bites": 81,
+          "predicted_bites": 71,
+          "true_drinks": 16,
+          "predicted_drinks": 15
+        },
+        {
+          "file": "data/processed/kuleuven_fd1/participants/validation/participant_21_R.npz",
+          "participant_id": 21,
+          "wrist": "R",
+          "true_bites": 245,
+          "predicted_bites": 222,
+          "true_drinks": 20,
+          "predicted_drinks": 20
+        },
+        {
+          "file": "data/processed/kuleuven_fd1/participants/validation/participant_31_L.npz",
+          "participant_id": 31,
+          "wrist": "L",
+          "true_bites": 26,
+          "predicted_bites": 35,
+          "true_drinks": 27,
+          "predicted_drinks": 34
+        },
+        {
+          "file": "data/processed/kuleuven_fd1/participants/validation/participant_31_R.npz",
+          "participant_id": 31,
+          "wrist": "R",
+          "true_bites": 55,
+          "predicted_bites": 63,
+          "true_drinks": 5,
+          "predicted_drinks": 6
+        },
+        {
+          "file": "data/processed/kuleuven_fd1/participants/validation/participant_32_L.npz",
+          "participant_id": 32,
+          "wrist": "L",
+          "true_bites": 0,
+          "predicted_bites": 0,
+          "true_drinks": 17,
+          "predicted_drinks": 22
+        },
+        {
+          "file": "data/processed/kuleuven_fd1/participants/validation/participant_32_R.npz",
+          "participant_id": 32,
+          "wrist": "R",
+          "true_bites": 147,
+          "predicted_bites": 146,
+          "true_drinks": 14,
+          "predicted_drinks": 14
+        }
+      ],
+      "per_file_error": {
+        "mae": 13.642857142857142,
+        "mean_relative_error": 0.2168962915600268
+      }
+    },
+    "eating_speed": {
+      "bout_gap_seconds": 60.0,
+      "min_bites_per_bout": 3,
+      "bites_per_minute_error": {
+        "mae": 0.8817753792786238,
+        "participants_compared": 7
+      },
+      "seconds_between_bites_error": {
+        "mae": 2.0044642857142856,
+        "participants_compared": 7
+      },
+      "per_participant": [
+        {
+          "participant_id": 2,
+          "true": {
+            "bouts": 3,
+            "bites_in_bouts": 68,
+            "bout_minutes": 24.576041666666665,
+            "bites_per_minute": 2.766922392234985,
+            "median_seconds_between_bites": 21.375
+          },
+          "predicted": {
+            "bouts": 4,
+            "bites_in_bouts": 55,
+            "bout_minutes": 16.598958333333332,
+            "bites_per_minute": 3.3134609350486355,
+            "median_seconds_between_bites": 16.0
+          }
+        },
+        {
+          "participant_id": 4,
+          "true": {
+            "bouts": 1,
+            "bites_in_bouts": 164,
+            "bout_minutes": 19.354166666666668,
+            "bites_per_minute": 8.473627556512378,
+            "median_seconds_between_bites": 4.5625
+          },
+          "predicted": {
+            "bouts": 5,
+            "bites_in_bouts": 35,
+            "bout_minutes": 6.239583333333333,
+            "bites_per_minute": 5.6093489148580975,
+            "median_seconds_between_bites": 8.28125
+          }
+        },
+        {
+          "participant_id": 11,
+          "true": {
+            "bouts": 2,
+            "bites_in_bouts": 85,
+            "bout_minutes": 21.05625,
+            "bites_per_minute": 4.036806173938855,
+            "median_seconds_between_bites": 11.75
+          },
+          "predicted": {
+            "bouts": 4,
+            "bites_in_bouts": 88,
+            "bout_minutes": 18.75625,
+            "bites_per_minute": 4.691769410196601,
+            "median_seconds_between_bites": 9.125
+          }
+        },
+        {
+          "participant_id": 14,
+          "true": {
+            "bouts": 1,
+            "bites_in_bouts": 70,
+            "bout_minutes": 13.345833333333333,
+            "bites_per_minute": 5.245082734935997,
+            "median_seconds_between_bites": 10.3125
+          },
+          "predicted": {
+            "bouts": 1,
+            "bites_in_bouts": 63,
+            "bout_minutes": 13.352083333333333,
+            "bites_per_minute": 4.718364799500702,
+            "median_seconds_between_bites": 10.125
+          }
+        },
+        {
+          "participant_id": 21,
+          "true": {
+            "bouts": 3,
+            "bites_in_bouts": 326,
+            "bout_minutes": 42.565625,
+            "bites_per_minute": 7.658762205418105,
+            "median_seconds_between_bites": 6.5625
+          },
+          "predicted": {
+            "bouts": 4,
+            "bites_in_bouts": 283,
+            "bout_minutes": 41.37708333333333,
+            "bites_per_minute": 6.8395347666280655,
+            "median_seconds_between_bites": 7.25
+          }
+        },
+        {
+          "participant_id": 31,
+          "true": {
+            "bouts": 1,
+            "bites_in_bouts": 81,
+            "bout_minutes": 20.128125,
+            "bites_per_minute": 4.024219841639497,
+            "median_seconds_between_bites": 12.375
+          },
+          "predicted": {
+            "bouts": 1,
+            "bites_in_bouts": 96,
+            "bout_minutes": 20.416666666666668,
+            "bites_per_minute": 4.70204081632653,
+            "median_seconds_between_bites": 10.9375
+          }
+        },
+        {
+          "participant_id": 32,
+          "true": {
+            "bouts": 6,
+            "bites_in_bouts": 144,
+            "bout_minutes": 30.925,
+            "bites_per_minute": 4.65642683912692,
+            "median_seconds_between_bites": 9.3125
+          },
+          "predicted": {
+            "bouts": 6,
+            "bites_in_bouts": 144,
+            "bout_minutes": 31.485416666666666,
+            "bites_per_minute": 4.573545953814597,
+            "median_seconds_between_bites": 9.3125
+          }
+        }
+      ]
+    }
+  },
+  "test": {
+    "sample": {
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          2572277,
+          2998,
+          1461
+        ],
+        [
+          10019,
+          10795,
+          309
+        ],
+        [
+          2053,
+          12,
+          6698
+        ]
+      ],
+      "class_names": [
+        "other",
+        "eating",
+        "drinking"
+      ],
+      "per_class": {
+        "other": {
+          "tp": 2572277,
+          "fp": 12072,
+          "fn": 4459,
+          "precision": 0.9953288042752739,
+          "recall": 0.9982695161630838,
+          "f1": 0.9967969913303114
+        },
+        "eating": {
+          "tp": 10795,
+          "fp": 3010,
+          "fn": 10328,
+          "precision": 0.7819630568634552,
+          "recall": 0.5110543009989111,
+          "f1": 0.6181287219422813
+        },
+        "drinking": {
+          "tp": 6698,
+          "fp": 1770,
+          "fn": 2065,
+          "precision": 0.7909777987718469,
+          "recall": 0.7643501084103618,
+          "f1": 0.7774360164819222
+        }
+      },
+      "macro_f1_eating_drinking": 0.6977823692121017
+    },
+    "events": {
+      "min_event_seconds": 0.5,
+      "merge_gap_seconds": 0.25,
+      "eating": {
+        "tp": 269,
+        "fp": 69,
+        "fn": 89,
+        "precision": 0.7958579881656804,
+        "recall": 0.7513966480446927,
+        "f1": 0.7729885057471264
+      },
+      "drinking": {
+        "tp": 95,
+        "fp": 40,
+        "fn": 16,
+        "precision": 0.7037037037037037,
+        "recall": 0.8558558558558559,
+        "f1": 0.7723577235772358
+      },
+      "cross_class_matches": {
+        "eating_predicted_as_drinking": 10,
+        "drinking_predicted_as_eating": 0
+      }
+    },
+    "bite_count": {
+      "per_participant": [
+        {
+          "participant_id": 1,
+          "true_bites": 130,
+          "predicted_bites": 82
+        },
+        {
+          "participant_id": 8,
+          "true_bites": 137,
+          "predicted_bites": 168
+        },
+        {
+          "participant_id": 13,
+          "true_bites": 91,
+          "predicted_bites": 88
+        }
+      ],
+      "per_participant_error": {
+        "mae": 27.333333333333332,
+        "mean_relative_error": 0.209491724820192
+      },
+      "per_file": [
+        {
+          "file": "data/processed/kuleuven_fd1/participants/test/participant_01_L.npz",
+          "participant_id": 1,
+          "wrist": "L",
+          "true_bites": 2,
+          "predicted_bites": 7,
+          "true_drinks": 19,
+          "predicted_drinks": 17
+        },
+        {
+          "file": "data/processed/kuleuven_fd1/participants/test/participant_01_R.npz",
+          "participant_id": 1,
+          "wrist": "R",
+          "true_bites": 128,
+          "predicted_bites": 75,
+          "true_drinks": 37,
+          "predicted_drinks": 51
+        },
+        {
+          "file": "data/processed/kuleuven_fd1/participants/test/participant_08_L.npz",
+          "participant_id": 8,
+          "wrist": "L",
+          "true_bites": 110,
+          "predicted_bites": 135,
+          "true_drinks": 7,
+          "predicted_drinks": 13
+        },
+        {
+          "file": "data/processed/kuleuven_fd1/participants/test/participant_08_R.npz",
+          "participant_id": 8,
+          "wrist": "R",
+          "true_bites": 27,
+          "predicted_bites": 33,
+          "true_drinks": 5,
+          "predicted_drinks": 13
+        },
+        {
+          "file": "data/processed/kuleuven_fd1/participants/test/participant_13_L.npz",
+          "participant_id": 13,
+          "wrist": "L",
+          "true_bites": 85,
+          "predicted_bites": 82,
+          "true_drinks": 42,
+          "predicted_drinks": 38
+        },
+        {
+          "file": "data/processed/kuleuven_fd1/participants/test/participant_13_R.npz",
+          "participant_id": 13,
+          "wrist": "R",
+          "true_bites": 6,
+          "predicted_bites": 6,
+          "true_drinks": 1,
+          "predicted_drinks": 3
+        }
+      ],
+      "per_file_error": {
+        "mae": 15.333333333333334,
+        "mean_relative_error": 0.5664752611903346
+      }
+    },
+    "eating_speed": {
+      "bout_gap_seconds": 60.0,
+      "min_bites_per_bout": 3,
+      "bites_per_minute_error": {
+        "mae": 0.411551390194355,
+        "participants_compared": 3
+      },
+      "seconds_between_bites_error": {
+        "mae": 0.5520833333333334,
+        "participants_compared": 3
+      },
+      "per_participant": [
+        {
+          "participant_id": 1,
+          "true": {
+            "bouts": 9,
+            "bites_in_bouts": 130,
+            "bout_minutes": 33.178125,
+            "bites_per_minute": 3.918244325138928,
+            "median_seconds_between_bites": 10.875
+          },
+          "predicted": {
+            "bouts": 9,
+            "bites_in_bouts": 66,
+            "bout_minutes": 14.09375,
+            "bites_per_minute": 4.682926829268292,
+            "median_seconds_between_bites": 9.8125
+          }
+        },
+        {
+          "participant_id": 8,
+          "true": {
+            "bouts": 1,
+            "bites_in_bouts": 137,
+            "bout_minutes": 23.670833333333334,
+            "bites_per_minute": 5.787713430734025,
+            "median_seconds_between_bites": 8.46875
+          },
+          "predicted": {
+            "bouts": 4,
+            "bites_in_bouts": 164,
+            "bout_minutes": 27.020833333333332,
+            "bites_per_minute": 6.069390902081727,
+            "median_seconds_between_bites": 8.53125
+          }
+        },
+        {
+          "participant_id": 13,
+          "true": {
+            "bouts": 1,
+            "bites_in_bouts": 87,
+            "bout_minutes": 15.873958333333333,
+            "bites_per_minute": 5.480674584946519,
+            "median_seconds_between_bites": 9.28125
+          },
+          "predicted": {
+            "bouts": 1,
+            "bites_in_bouts": 84,
+            "bout_minutes": 15.871875,
+            "bites_per_minute": 5.29238038984052,
+            "median_seconds_between_bites": 8.75
+          }
+        }
+      ]
+    }
+  }
+}

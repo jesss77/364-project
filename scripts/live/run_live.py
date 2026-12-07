@@ -116,11 +116,6 @@ class GestureTracker:
             window = slice(self.finalized - left, ready - left)
             new_labels = logits.argmax(dim=0).numpy().astype(np.uint8)[window]
             new_probabilities = torch.softmax(logits, dim=0).numpy().T[window].astype(np.float32)
-            bite_prob = new_probabilities[:, 1]
-            sip_prob = new_probabilities[:, 2]
-            new_labels = np.zeros(len(new_probabilities), dtype=np.uint8)
-            new_labels[(bite_prob >= 0.20) & (bite_prob >= sip_prob)] = 1
-            new_labels[(sip_prob >= 0.50) & (sip_prob > bite_prob)] = 2
             self.labels = np.concatenate([self.labels, new_labels])
             self.probabilities = np.vstack([self.probabilities, new_probabilities])
             self.finalized = ready
