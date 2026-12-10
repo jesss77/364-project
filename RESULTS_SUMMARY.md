@@ -1,5 +1,7 @@
 # Phase 2 Real-Data Results Summary (`phase2-results`)
 
+**Q5 status:** the numbers below predate the per-fold normalization correction and remain provisional. The code now derives normalization from each fold's training recordings; the corrected seven-fold run is still pending. Other experiment results are unchanged.
+
 Here is a summary of everything I completed on this branch: finishing the Clemson preprocessing pipeline on the real archive, running real-data training and hyperparameter tuning across **both datasets (18 total runs)** on Colab GPU, running `int8` quantization and Clemson meal failure analysis, and building a visualization notebook with poster-ready charts so everyone can inspect what happened.
 
 ---
@@ -83,6 +85,8 @@ Switching from `--class-weight sqrt` to **`--class-weight none`** boosted **ever
 ---
 
 ## 4. KU Leuven 7-Fold New-User Personalization (Q5 — All 34 Participants)
+
+The table in this section is the original result, before correcting normalization. Do not treat it as the final leakage-free cross-user estimate. Use a new `fd1_personalization_cnn_7fold_foldnorm_v1` run and retain the original artifacts for comparison. See the rerun command and required normalization audit files in [README.md](README.md#rerun-q5-with-the-corrected-normalization).
 
 Evaluated using the official 7 participant-independent folds (`config/fd1_folds.json`, CNN with `--class-weight none`, 30 adaptation epochs, BatchNorm frozen):
 

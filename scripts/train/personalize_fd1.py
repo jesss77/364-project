@@ -14,7 +14,6 @@ from common import (
     RecordingStore,
     WindowDataset,
     load_json,
-    load_normalization,
     make_run_dir,
     normalize,
     pick_device,
@@ -29,7 +28,6 @@ from train_fd1 import (
     CACHE_DIR,
     CLASS_NAMES,
     FULL_CHUNK,
-    NORMALIZATION_PATH,
     SAMPLE_RATE,
     WINDOWS_PATH,
     class_weights,
@@ -93,6 +91,64 @@ def load_folds(args, participants):
 
     folds = load_json(args.folds_file)
     return [sorted(int(p) for p in fold) for fold in folds["folds"]], folds.get("source", args.folds_file)
+
+
+def compute_fold_normalization(rows, store, held_out, chunk_samples=65536):
+    """Population statistics from each full training recording exactly once."""
+    if chunk_samples <= 0:
+        raise ValueError("chunk_samples must be positive")
+    held_out = {int(participant) for participant in held_out}
+    files = {}
+    for row in rows:
+        participant = int(row["participant_id"])
+        if participant in held_out:
+            raise ValueError(f"Held-out participant {participant} in normalization input")
+        relative_file = row["file"]
+        if relative_file in files and files[relative_file] != participant:
+            raise ValueError(f"Conflicting participant IDs for {relative_file}")
+        files[relative_file] = participant
+    if not files:
+        raise ValueError("No training recordings for fold normalization")
+
+    count = 0
+    mean = np.zeros(6, dtype=np.float64)
+    m2 = np.zeros(6, dtype=np.float64)
+    for relative_file in sorted(files):
+        X, _ = store.get(relative_file)
+        if X.ndim != 2 or X.shape[1] != 6 or len(X) == 0:
+            raise ValueError(f"Expected a nonempty N x 6 recording: {relative_file}")
+        for start in range(0, len(X), chunk_samples):
+            block = np.asarray(X[start:start + chunk_samples], dtype=np.float64)
+            if not np.isfinite(block).all():
+                raise ValueError(f"Non-finite sensor values in {relative_file}")
+            block_count = len(block)
+            block_mean = block.mean(axis=0)
+            block_m2 = block.var(axis=0) * block_count
+            total = count + block_count
+            delta = block_mean - mean
+            m2 += block_m2 + delta ** 2 * count * block_count / total
+            mean += delta * block_count / total
+            count = total
+
+    std = np.sqrt(np.maximum(m2 / count, 0)).astype(np.float32)
+    mean = mean.astype(np.float32)
+    if not np.isfinite(mean).all() or not np.isfinite(std).all() or (std <= 0).any():
+        raise ValueError("Fold normalization needs finite, nonzero channel standard deviations")
+    audit = {
+        "method": "fold_training_recordings",
+        "sample_rate_hz": SAMPLE_RATE,
+        "channels": 6,
+        "variance_ddof": 0,
+        "counting": "each complete training recording once; no overlapping-window weighting",
+        "training_participants": sorted(set(files.values())),
+        "held_out_participants": sorted(held_out),
+        "training_files": len(files),
+        "training_samples": count,
+        "files": sorted(files),
+        "mean": mean.tolist(),
+        "std": std.tolist(),
+    }
+    return mean, std, audit
 
 
 def build_model(args):
@@ -237,7 +293,6 @@ def main():
     if args.causal and args.model != "cnn":
         raise SystemExit("--causal is only implemented for --model cnn")
 
-    mean, std = load_normalization(NORMALIZATION_PATH)
     store = RecordingStore(CACHE_DIR)
     all_rows = read_all_windows()
 
@@ -250,8 +305,16 @@ def main():
     budgets = sorted(args.budgets)
     longest = round(max(budgets) * 60 * SAMPLE_RATE)
 
-    run_dir = make_run_dir(f"fd1_personalize_{args.model}", args.run_name)
-    save_json(run_dir / "config.json", {**vars(args), "folds_source": folds_source, "folds": folds})
+    run_dir = make_run_dir(f"fd1_personalize_{args.model}_foldnorm", args.run_name)
+    if any(run_dir.iterdir()):
+        raise SystemExit(f"Run directory is not empty: {run_dir}. Choose a new --run-name.")
+    normalization_files = {}
+    run_config = {
+        **vars(args), "folds_source": folds_source, "folds": folds,
+        "normalization_policy": "fold_training_recordings",
+        "normalization_files": normalization_files,
+    }
+    save_json(run_dir / "config.json", run_config)
 
     print()
     print("Q5 NEW-USER EXPERIMENT")
@@ -268,6 +331,14 @@ def main():
         train_rows = [
             row for row in all_rows if int(row["participant_id"]) not in held_out
         ]
+        mean, std, normalization = compute_fold_normalization(train_rows, store, held_out)
+        normalization["fold"] = fold_index
+        normalization_file = f"fold_{fold_index}/normalization.json"
+        save_json(run_dir / normalization_file, normalization)
+        normalization_files[str(fold_index)] = normalization_file
+        save_json(run_dir / "config.json", run_config)
+        print(f"fold {fold_index}: normalization from {normalization['training_files']} recordings, "
+              f"{normalization['training_samples']:,} samples; held out {sorted(held_out)}")
         started = time.time()
         base, loss_fn = train_base(train_rows, store, mean, std, device, args)
         base.eval()
@@ -291,6 +362,7 @@ def main():
             entry = {
                 "fold": fold_index,
                 "participant_id": participant,
+                "normalization_file": normalization_file,
                 "adapt_start_seconds": start / SAMPLE_RATE,
                 "scored_from_seconds": cut / SAMPLE_RATE,
                 "base": score_region(base, files, store, mean, std, cut, device, args),
@@ -327,7 +399,11 @@ def main():
 
     save_json(
         run_dir / "personalization.json",
-        {"participants": len(results), "averages": averages, "per_participant": results},
+        {
+            "participants": len(results), "averages": averages, "per_participant": results,
+            "normalization_policy": "fold_training_recordings",
+            "normalization_files": normalization_files,
+        },
     )
 
     print()
