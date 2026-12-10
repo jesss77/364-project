@@ -35,6 +35,7 @@ function timeAxis(ctx, width, height, now, span, bottom) {
     ctx.moveTo(x, PAD.top);
     ctx.lineTo(x, bottom);
     ctx.stroke();
+    ctx.textAlign = s === 0 ? "right" : s === span ? "left" : "center";
     ctx.fillText(s === 0 ? "now" : `-${s}s`, x, height - 4);
   }
 }
@@ -45,6 +46,7 @@ function xFor(t, now, span, width) {
 
 function drawSignals(canvas, data, now, key) {
   const { ctx, width, height } = setupCanvas(canvas);
+  if (!width || !height) return;
   const bottom = height - PAD.bottom;
   const span = 30;
   timeAxis(ctx, width, height, now, span, bottom);
@@ -79,6 +81,7 @@ function drawSignals(canvas, data, now, key) {
 
 function drawModel(canvas, model, events, now) {
   const { ctx, width, height } = setupCanvas(canvas);
+  if (!width || !height) return;
   const strip = 16;
   const bottom = height - PAD.bottom - strip - 6;
   const span = 30;
@@ -100,18 +103,20 @@ function drawModel(canvas, model, events, now) {
 
   if (!model || !model.labels.length) return;
 
-  const series = [["eating", css("--eating")], ["drinking", css("--drinking")]];
+  const series = [["eating", css("--eating"), model.eating], ["drinking", css("--drinking"), model.drinking]];
   ctx.lineWidth = 1.8;
-  for (const [name, color] of series) {
+  for (const [name, color, values] of series) {
+    ctx.setLineDash([]);
     ctx.strokeStyle = color;
     ctx.beginPath();
-    model[name].forEach((v, i) => {
+    values.forEach((v, i) => {
       const px = xFor(model.start + i / model.rate, now, span, width);
       if (i === 0) ctx.moveTo(px, y(v)); else ctx.lineTo(px, y(v));
     });
     ctx.stroke();
   }
 
+  ctx.setLineDash([]);
   const stripTop = bottom + 6;
   ctx.fillStyle = css("--grid");
   ctx.fillRect(PAD.left, stripTop, width - PAD.left - PAD.right, strip);
@@ -135,6 +140,7 @@ function drawModel(canvas, model, events, now) {
 
 function drawMeal(canvas, meal) {
   const { ctx, width, height } = setupCanvas(canvas);
+  if (!width || !height) return;
   const bottom = height - PAD.bottom;
   const items = meal.history;
   const y = (v) => PAD.top + (bottom - PAD.top) * (1 - v);
@@ -175,7 +181,9 @@ function renderLog(events, meal) {
   }
   log.innerHTML = items.map((e) => {
     const detail = e.type === "meal" ? e.text : `${(e.end - e.start).toFixed(1)} s`;
-    return `<li><span class="t">${clock(e.start)}</span><span class="tag ${e.type}">${e.type}</span><span class="d">${detail}</span></li>`;
+    const safeDetail = String(detail ?? "").replace(/[&<>"\']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","\'":"&#39;"}[c]));
+    const type = ["bite", "sip", "meal"].includes(e.type) ? e.type : "meal";
+    return `<li><span class="t">${clock(e.start)}</span><span class="tag ${type}">${type}</span><span class="d">${safeDetail}</span></li>`;
   }).join("");
 }
 
@@ -186,12 +194,14 @@ function render(state) {
   const info = state.info || {};
   $("source").textContent = [info.source, info.gesture_model && `gesture: ${info.gesture_model}`, info.meal_model && `meal: ${info.meal_model}`].filter(Boolean).join(" · ");
   $("clock").textContent = clock(state.time || 0);
+  $("dashboard-device").textContent = info.sensor_source === "watch" ? "Apple Watch · Wrist Motion" : "Phone · wrist stream";
 
   const status = $("status");
   status.classList.remove("live", "done", "lost");
+  const hasSignals = !!state.signals?.acc?.length;
   if (state.finished) { status.classList.add("done"); $("status-text").textContent = "Finished"; }
-  else if (state.signals && state.connection && !state.connection.replaying && state.connection.seconds_since_message > 5) { status.classList.add("lost"); $("status-text").textContent = "Paused, no new data"; }
-  else if (state.signals) { status.classList.add("live"); $("status-text").textContent = "Streaming"; }
+  else if (hasSignals && state.connection && !state.connection.replaying && state.connection.seconds_since_message > 5) { status.classList.add("lost"); $("status-text").textContent = "Paused, no new data"; }
+  else if (hasSignals) { status.classList.add("live"); $("status-text").textContent = "Streaming"; }
   else { $("status-text").textContent = "Waiting for data"; }
 
   const counts = state.counts || { bite: 0, sip: 0 };
@@ -203,26 +213,28 @@ function render(state) {
   const events = state.events || [];
   const lastBite = events.filter((e) => e.type === "bite").pop();
   const lastSip = events.filter((e) => e.type === "sip").pop();
-  $("bites-note").textContent = lastBite ? `last at ${clock(lastBite.start)}` : "";
-  $("sips-note").textContent = lastSip ? `last at ${clock(lastSip.start)}` : "";
+  $("bites-note").textContent = lastBite ? `Last at ${clock(lastBite.start)}` : "No events yet";
+  $("sips-note").textContent = lastSip ? `Last at ${clock(lastSip.start)}` : "No events yet";
 
   const meal = state.meal;
   if (meal) {
     $("meal-panel").hidden = false;
-    $("meal-state").textContent = meal.in_meal ? "Eating" : "Not eating";
+    $("meal-state").textContent = !meal.history.length ? "Waiting" : (meal.in_meal ? "Eating" : "Not eating");
     $("meal-state").style.color = meal.in_meal ? css("--eating") : "";
     $("meal-note").textContent = meal.in_meal ? `since ${clock(meal.since)}` : (meal.history.length ? "updates every 3 min" : "first update after 6 min");
     drawMeal($("meal"), meal);
   } else {
+    $("meal-panel").hidden = true;
+    $("meal-state").style.color = "";
     $("meal-state").textContent = "Off";
-    $("meal-note").textContent = "no meal model loaded";
+    $("meal-note").textContent = "Gesture-only session";
   }
 
   const rates = state.rates;
-  $("footer").innerHTML = rates
-    ? `${info.sensor_source === "watch" ? "Watch" : "Phone"} ${rates.phone.toFixed(0)} readings/s → model ${rates.model.toFixed(0)}/s. Model look-ahead ${(info.lookahead || 0).toFixed(1)} s.`
-      + (info.note ? ` <span class="note-warn">${info.note}</span>` : "")
+  $("footer").textContent = rates
+    ? `${info.sensor_source === "watch" ? "Watch" : "Phone"} ${rates.phone.toFixed(0)} readings/s → model ${rates.model.toFixed(0)}/s · Look-ahead ${(info.lookahead || 0).toFixed(1)} s.${info.note ? " " + info.note : ""}`
     : "Waiting for sensor data.";
+
 
   const now = state.time || 0;
   drawSignals($("acc"), state.signals, now, "acc");

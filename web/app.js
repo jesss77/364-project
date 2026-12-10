@@ -22,6 +22,8 @@ let session = null;
 let pollTimer = null;
 let lastState = null;
 let lastSaved = 0;
+let modelsCache = null;
+let detailSession = null;
 
 const apiUrl = () => ($("api-url").value.trim() || defaultApiUrl).replace(/\/+$/, "");
 
@@ -41,12 +43,15 @@ function show(view) {
   }
   for (const button of $("nav").querySelectorAll("button")) {
     button.classList.toggle("active", button.dataset.view === view);
+    if (button.dataset.view === view) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
   }
   if (view === "history") loadHistory();
+  else redraw();
 }
 
 $("nav").addEventListener("click", (event) => {
-  const view = event.target.dataset?.view;
+  const view = event.target.closest("button[data-view]")?.dataset.view;
   if (view) show(view);
 });
 
@@ -64,7 +69,25 @@ $("sign-in").addEventListener("click", async () => {
 $("sign-out").addEventListener("click", () => signOut(auth));
 
 onAuthStateChanged(auth, (current) => {
+  const changedUser = user?.uid !== current?.uid;
   user = current;
+  $("auth-loading").classList.add("hidden");
+  if (changedUser) {
+    clearTimeout(pollTimer);
+    session = null;
+    lastState = null;
+    detailSession = null;
+    history = [];
+    selectedIds.clear();
+    selecting = false;
+    pendingDelete = [];
+    deletionOwner = null;
+    resetLive();
+    $("dashboard").classList.add("hidden");
+    $("duration").classList.add("hidden");
+    $("session-placeholder").classList.remove("hidden");
+    if ($("delete-dialog").open) $("delete-dialog").close();
+  }
   $("login-view").classList.toggle("hidden", !!user);
   $("nav").classList.toggle("hidden", !user);
   $("user").classList.toggle("hidden", !user);
@@ -87,24 +110,27 @@ async function loadModels() {
   $("start").disabled = true;
   try {
     const models = await api("/models");
+    modelsCache = models;
+    delete $("start").dataset.retry;
     $("gesture-run").innerHTML = models.gesture.map((m) => {
-      const parts = [m.model, m.lookahead_seconds != null ? `${m.lookahead_seconds}s look-ahead` : null,
-        m.rotation_augmented ? "rotation robust" : null, m.bite_f1 ? `bite F1 ${m.bite_f1.f1}` : null].filter(Boolean);
-      return `<option value="${m.run}">${m.run} (${parts.join(", ")})</option>`;
+      const parts = [m.lookahead_seconds != null ? `${m.lookahead_seconds}s look-ahead` : null].filter(Boolean);
+      return `<option value="${escapeHTML(m.run)}">${escapeHTML(modelName(m.run))} (${escapeHTML(parts.join(", "))})</option>`;
     }).join("");
     $("gesture-run").value = store.get("gestureRun", models.default_gesture);
     if (!$("gesture-run").value) $("gesture-run").value = models.default_gesture;
-    $("profile").innerHTML = models.profiles.map((p) => `<option>${p}</option>`).join("");
+    $("profile").innerHTML = models.profiles.map((p) => `<option>${escapeHTML(p)}</option>`).join("");
     $("profile").value = store.get("profile", "sensor_logger");
     const watchSupported = models.sensor_sources?.includes("watch");
     $("sensor-source").querySelector('[value="watch"]').disabled = !watchSupported;
-    $("sensor-source").value = watchSupported ? store.get("sensorSource", "phone") : "phone";
+    $("sensor-source").value = watchSupported ? store.get("sensorSource", "watch") : "phone";
+    if (!$("sensor-source").value) $("sensor-source").value = watchSupported ? "watch" : "phone";
     $("axes").value = store.get("axes", "x,y,z");
-    $("meal-on").checked = store.get("mealOn", "1") === "1";
+    $("meal-on").checked = store.get("mealOn", "0") === "1";
     $("meal-on").dataset.run = models.default_meal || "";
     updateHint(models);
+    updateDeviceHint();
     $("gesture-run").onchange = () => updateHint(models);
-    $("setup-msg").textContent = "Model server ready. The first request after a quiet period can take a minute while it wakes up.";
+    $("setup-msg").textContent = "Server ready. Reconnecting after inactivity may take up to a minute.";
     $("start").disabled = false;
   } catch (error) {
     $("setup-msg").textContent = `Model server not reachable (${error.message}). Check the URL and press Start to retry.`;
@@ -116,9 +142,7 @@ async function loadModels() {
 
 function updateHint(models) {
   const m = models.gesture.find((item) => item.run === $("gesture-run").value);
-  $("gesture-hint").textContent = !m ? "" : m.causal
-    ? "causal: suited to live streaming"
-    : `non-causal: results lag ${m.lookahead_seconds}s behind`;
+  $("gesture-hint").textContent = !m ? "" : `${m.lookahead_seconds ?? 0} s of future sensor data required.`;
 }
 
 $("start").addEventListener("click", async () => {
@@ -148,9 +172,19 @@ $("start").addEventListener("click", async () => {
         axes: $("axes").value.trim() || "x,y,z",
       }),
     });
-    session = { ...created, startedAt: new Date(), saved: false };
+    session = { ...created, startedAt: new Date(), saved: false, finishing: false };
+    $("session-rail").classList.remove("hidden");
+    $("session-placeholder").classList.add("hidden");
+    $("duration").classList.remove("hidden");
+    $("sign-out").disabled = true;
+    $("connect-panel").open = true;
+    $("live-title").textContent = "Live session";
+    $("session-intro").textContent = "Connect Sensor Logger using the session URL below.";
+    updateRail(created.info);
+    render({ info: created.info, time: 0, counts: {bite: 0, sip: 0}, events: [] });
+
     const watch = created.info.sensor_source === "watch";
-    $("connect-title").textContent = watch ? "Connect your Apple Watch via iPhone" : "Connect your phone";
+    $("connect-title").textContent = watch ? "Connect Apple Watch via iPhone" : "Connect your phone";
     $("phone-status-text").textContent = watch ? "Waiting for watch data" : "Waiting for phone data";
     $("connect-steps").innerHTML = watch
       ? `<li>Open Sensor Logger on the paired iPhone and Apple Watch. Enable Wrist Motion on the iPhone.</li>
@@ -166,7 +200,7 @@ $("start").addEventListener("click", async () => {
     $("dashboard").classList.remove("hidden");
     $("push-url").textContent = created.push_url;
     $("qr").innerHTML = "";
-    if (window.QRCode) new QRCode($("qr"), { text: created.push_url, width: 160, height: 160 });
+    if (window.QRCode) new QRCode($("qr"), { text: created.push_url, width: 144, height: 144 });
     $("live-msg").textContent = "";
     $("stop").disabled = false;
     lastState = null;
@@ -185,12 +219,12 @@ $("copy-url").addEventListener("click", async () => {
     await navigator.clipboard.writeText($("push-url").textContent);
     $("copy-url").textContent = "Copied";
     setTimeout(() => ($("copy-url").textContent = "Copy"), 1500);
-  } catch {}
+  } catch { $("live-msg").textContent = "Could not copy automatically. Select and copy the full URL above."; }
 });
 
 $("replay-file").addEventListener("change", async (event) => {
   const file = event.target.files[0];
-  if (!file || !session) return;
+  if (!file || !session || session.finishing) return;
   const form = new FormData();
   form.append("file", file);
   $("live-msg").textContent = `Uploading ${file.name}…`;
@@ -219,6 +253,11 @@ function phoneStatus(state) {
       ? `${device} streaming` : `Connected, waiting for ${device.toLowerCase()} data`;
   } else if (c.messages) { pill.classList.add("lost"); text = `No data for ${Math.round(c.seconds_since_message)} s`; }
   $("phone-status-text").textContent = text;
+  if (session && !session.connectionConfirmed && state.signals?.acc?.length && !c.error) {
+    session.connectionConfirmed = true;
+    $("connect-panel").open = false;
+    $("session-intro").textContent = "Follow live scores and movements. Recorded events appear below.";
+  }
   const needed = watch ? ["wrist motion"] : ["accelerometer", "gravity", "gyroscope"];
   const missing = needed.filter((s) => c.sensors?.length && !c.sensors.includes(s));
   if (missing.length && !state.finished && !c.replaying) {
@@ -233,10 +272,12 @@ function phoneStatus(state) {
 
 async function poll() {
   clearTimeout(pollTimer);
-  if (!session) return;
+  const current = session;
+  if (!current || current.finishing) return;
   try {
-    const state = await api(`/sessions/${session.id}/state`);
-    session.failures = 0;
+    const state = await api(`/sessions/${current.id}/state`);
+    if (session !== current || current.finishing) return;
+    current.failures = 0;
     lastState = state;
     render(state);
     phoneStatus(state);
@@ -244,17 +285,24 @@ async function poll() {
       lastSaved = Date.now();
       saveSession(state, false).catch(() => {});
     }
-    if (state.finished && !session.saved) return finishSession(false);
+    if (state.finished && !current.saved) return finishSession(false);
   } catch (error) {
-    session.failures = (session.failures || 0) + 1;
+    if (session !== current || current.finishing) return;
+    current.failures = (current.failures || 0) + 1;
     if (String(error.message).startsWith("404")) {
-      $("live-msg").textContent = "The server no longer has this session (it restarted or expired).";
+      const message = "This session expired or the server restarted. Start a new session and update Sensor Logger's URL.";
       if (lastState && lastState.time > 0) await saveSession(lastState, true).catch(() => {});
-      return resetLive();
+      resetLive();
+      $("setup-msg").textContent = message;
+      return;
     }
-    if (session.failures > 3) $("phone-status-text").textContent = "Model server unreachable, retrying";
+    if (current.failures > 3) {
+      $("phone-status-text").textContent = "Server unreachable, retrying";
+      $("phone-status").classList.remove("live");
+      $("phone-status").classList.add("lost");
+    }
   }
-  pollTimer = setTimeout(poll, 500);
+  if (session === current && !current.finishing) pollTimer = setTimeout(poll, 500);
 }
 
 function summarize(state) {
@@ -267,9 +315,11 @@ function summarize(state) {
 
 async function saveSession(state, final) {
   if (!user || !session || !state) return;
+  const current = session;
+  const uid = user.uid;
   const info = state.info || {};
   const { events, meals } = summarize(state);
-  await setDoc(doc(db, "users", user.uid, "sessions", session.id), {
+  const payload = {
     startedAt: Timestamp.fromDate(session.startedAt),
     updatedAt: serverTimestamp(),
     finished: !!final,
@@ -288,17 +338,30 @@ async function saveSession(state, final) {
     sensorSource: info.sensor_source || "phone",
     events,
     meals,
-  }, { merge: true });
+  };
+  // Serialize autosaves and the final save so an earlier autosave cannot
+  // overwrite the completed recording with an unfinished summary.
+  current.saveQueue = (current.saveQueue || Promise.resolve()).catch(() => {}).then(
+    () => setDoc(doc(db, "users", uid, "sessions", current.id), payload, { merge: true }),
+  );
+  await current.saveQueue;
 }
 
 async function finishSession(callStop) {
+  const current = session;
+  if (!current || current.finishing) return;
+  current.finishing = true;
+  clearTimeout(pollTimer);
   $("stop").disabled = true;
   $("live-msg").textContent = "Saving…";
   try {
     const state = callStop
       ? await api(`/sessions/${session.id}/stop`, { method: "POST" })
       : await api(`/sessions/${session.id}/state?full=true`);
+    if (session !== current) return;
+    lastState = state;
     render(state);
+    phoneStatus(state);
     if (state.time > 0) {
       await saveSession(state, true);
       session.saved = true;
@@ -308,6 +371,7 @@ async function finishSession(callStop) {
     }
   } catch (error) {
     $("live-msg").textContent = `Could not save: ${error.message}`;
+    current.finishing = false;
     $("stop").disabled = false;
     return;
   }
@@ -315,18 +379,23 @@ async function finishSession(callStop) {
   const message = $("live-msg").textContent;
   resetLive();
   $("setup-msg").textContent = message;
+  $("live-title").textContent = "Session complete";
+  $("session-intro").textContent = "Review the final counts, or start another recording.";
 }
 
 function resetLive() {
   clearTimeout(pollTimer);
   session = null;
   $("setup-panel").classList.remove("hidden");
+  $("session-rail").classList.add("hidden");
   $("connect-panel").classList.add("hidden");
+  $("sign-out").disabled = false;
 }
 
 $("stop").addEventListener("click", () => session && finishSession(true));
 
-window.addEventListener("resize", () => lastState && render(lastState));
+window.addEventListener("resize", redraw);
+window.addEventListener("themechange", redraw);
 window.addEventListener("beforeunload", (event) => {
   if (session && lastState && lastState.time > 0 && !session.saved) {
     saveSession(lastState, false).catch(() => {});
@@ -334,89 +403,232 @@ window.addEventListener("beforeunload", (event) => {
   }
 });
 
+
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function modelName(run) {
+  const name = String(run || "");
+  if (name.includes("cnn_gru")) return "CNN-GRU";
+  if (name.includes("transformer")) return "Transformer";
+  if (name.includes("causal") && name.includes("rot")) {
+    const degrees = name.match(/rot(\d+)/)?.[1];
+    return `Causal CNN (${degrees}° rotation)`;
+  }
+  if (name.includes("causal")) return "Causal CNN";
+  if (name.includes("clemson")) return "Meal CNN";
+  if (name.includes("cnn")) return "Dilated CNN";
+  return name;
+}
+function updateDeviceHint() {
+  const watch = $("sensor-source").value === "watch";
+  if (watch) $("profile").value = "sensor_logger";
+  $("profile").disabled = watch;
+  $("device-hint").textContent = watch
+    ? "Uses Wrist Motion from the watch, forwarded by its paired iPhone."
+    : (modelsCache?.sensor_sources?.includes("watch")
+      ? "Secure the phone to the wrist you use to eat."
+      : "This server does not advertise watch support. Use a watch-enabled server for Apple Watch.");
+}
+function updateRail(info = {}) {
+  const watch = info.sensor_source === "watch";
+  $("rail-device").textContent = watch ? "Apple Watch" : "Phone";
+  $("device-icon").dataset.device = watch ? "watch" : "phone";
+  $("rail-model").textContent = modelName(info.gesture_model);
+  $("rail-lookahead").textContent = `${info.lookahead ?? 0} second${info.lookahead === 1 ? "" : "s"}`;
+  $("rail-meal").textContent = info.meal_model ? "On (first estimate after 6 min)" : "Off";
+}
+function redraw() {
+  if (lastState && !$("live-view").classList.contains("hidden")) render(lastState);
+  if (detailSession && !$("history-view").classList.contains("hidden") && !$("detail").classList.contains("hidden")) drawDetail(detailSession);
+}
+
+$("sensor-source").addEventListener("change", updateDeviceHint);
+$("reload-models").addEventListener("click", () => {
+  store.set("apiUrl", apiUrl());
+  loadModels();
+});
+const chartViews = ['overview', 'scores', 'motion'];
+function showChart(name, focus = false) {
+  const overview = name === 'overview';
+  $("motion-view").hidden = name === 'scores';
+  $("score-view").hidden = name === 'motion';
+  $("model-output-heading").hidden = !overview;
+  document.querySelector('.chart-section').classList.toggle('overview', overview);
+  $("chart-title").textContent = overview ? 'Live charts' : name === 'motion' ? 'Wrist movement' : 'Model output';
+  for (const view of chartViews) {
+    const button = $(view + '-tab'), selected = view === name;
+    button.setAttribute('aria-selected', String(selected));
+    button.tabIndex = selected ? 0 : -1;
+    if (focus && selected) button.focus();
+  }
+  for (const panel of ['motion-view', 'score-view']) $(panel).setAttribute('aria-labelledby', name + '-tab');
+  redraw();
+}
+for (const view of chartViews) $(view + '-tab').addEventListener('click', () => showChart(view));
+$("chart-tabs").addEventListener('keydown', event => {
+  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+  event.preventDefault();
+  const active = chartViews.findIndex(view => $(view + '-tab').getAttribute('aria-selected') === 'true');
+  const next = event.key === 'Home' ? 0 : event.key === 'End' ? chartViews.length - 1
+    : (active + (event.key === 'ArrowRight' ? 1 : -1) + chartViews.length) % chartViews.length;
+  showChart(chartViews[next], true);
+});
+
 let history = [];
+let selecting = false;
+const selectedIds = new Set();
+let pendingDelete = [];
+let deletionOwner = null;
+const numeric = value => Number.isFinite(Number(value)) ? Number(value) : 0;
+
+function recordingDate(item) {
+  const date = item.startedAt?.toDate?.();
+  return date instanceof Date && Number.isFinite(+date) ? date.toLocaleString() : "Saved recording";
+}
 
 async function loadHistory() {
   if (!user) return;
+  const uid = user.uid;
   $("detail").classList.add("hidden");
-  const rows = $("history-rows");
+  detailSession = null;
+  $("history-msg").textContent = "";
+  $("history-rows").innerHTML = '<tr><td colspan="8" class="empty">Loading recordings…</td></tr>';
   try {
-    const snap = await getDocs(query(collection(db, "users", user.uid, "sessions"), orderBy("startedAt", "desc"), limit(200)));
-    history = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    const snap = await getDocs(query(collection(db, "users", uid, "sessions"), orderBy("startedAt", "desc"), limit(200)));
+    if (user?.uid !== uid) return;
+    history = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    const available = new Set(history.map(item => item.id));
+    for (const id of selectedIds) if (!available.has(id)) selectedIds.delete(id);
+    renderHistory();
   } catch (error) {
-    rows.innerHTML = `<tr><td colspan="8" class="msg error">Could not load history: ${error.message}</td></tr>`;
-    return;
+    $("history-rows").innerHTML = '<tr><td colspan="8" class="empty">Recordings could not be loaded.</td></tr>';
+    $("history-msg").textContent = `Could not load history: ${error.message}. Open History again to retry.`;
   }
-  $("history-count").textContent = history.length ? `${history.length} saved` : "";
-  if (!history.length) {
-    rows.innerHTML = '<tr><td colspan="8" class="empty">No sessions yet. Start one from the Live tab.</td></tr>';
-    $("totals").innerHTML = "";
-    return;
-  }
-  rows.innerHTML = history.map((h, i) => {
-    const date = h.startedAt?.toDate ? h.startedAt.toDate().toLocaleString() : "";
-    return `<tr class="row" data-index="${i}"><td>${date}${h.finished ? "" : " <span class=\"sub\">(unfinished)</span>"}</td><td>${clock(h.durationSeconds || 0)}</td>`
-      + `<td>${h.bites}</td><td>${h.sips}</td><td>${h.bitesPerMinute ? h.bitesPerMinute.toFixed(1) : "–"}</td>`
-      + `<td>${h.mealsDetected ?? 0}</td><td class="sub">${h.gestureModel || ""}</td>`
-      + `<td><button class="btn small" data-delete="${i}">Delete</button></td></tr>`;
-  }).join("");
-
-  const total = (key) => history.reduce((sum, h) => sum + (h[key] || 0), 0);
-  const minutes = total("durationSeconds") / 60;
-  const tile = (label, value, note) => `<div class="tile"><div class="label">${label}</div><div class="value">${value}</div><div class="note">${note}</div></div>`;
-  const rates = history.filter((h) => h.bitesPerMinute).map((h) => h.bitesPerMinute);
-  $("totals").innerHTML = tile("Sessions", history.length, "saved")
-    + tile("Monitored", minutes < 60 ? `${minutes.toFixed(0)}m` : `${(minutes / 60).toFixed(1)}h`, "total time")
-    + tile("Bites", total("bites"), "all sessions")
-    + tile("Sips", total("sips"), "all sessions")
-    + tile("Avg speed", rates.length ? (rates.reduce((a, b) => a + b, 0) / rates.length).toFixed(1) : "–", "bites per minute");
 }
 
-$("history-rows").addEventListener("click", async (event) => {
-  const del = event.target.dataset?.delete;
-  if (del != null) {
-    event.stopPropagation();
-    const item = history[+del];
-    if (!confirm("Delete this session from your history? This cannot be undone.")) return;
-    await deleteDoc(doc(db, "users", user.uid, "sessions", item.id));
-    return loadHistory();
+function renderHistory() {
+  $("history-count").textContent = history.length ? `${history.length} saved recording${history.length === 1 ? "" : "s"}` : "Your saved recordings will appear here.";
+  $("history-rows").innerHTML = history.length ? history.map((item, index) => {
+    const selected = selectedIds.has(item.id);
+    const device = item.sensorSource === "watch" ? "Apple Watch" : "Phone";
+    const rate = item.bitesPerMinute == null ? "—" : numeric(item.bitesPerMinute).toFixed(1);
+    return `<tr class="row"><td><div class="recording-label"><input type="checkbox" class="history-select ${selecting ? "" : "hidden"}" data-select="${index}" aria-label="Select recording from ${escapeHTML(recordingDate(item))}" ${selected ? "checked" : ""}><button type="button" class="recording-button" data-open="${index}">${escapeHTML(recordingDate(item))}</button></div>${item.finished ? "" : '<span class="sub">Unfinished recording</span>'}</td>`
+      + `<td>${clock(numeric(item.durationSeconds))}</td><td>${numeric(item.bites)}</td><td>${numeric(item.sips)}</td><td>${rate}</td><td>${numeric(item.mealsDetected)}</td>`
+      + `<td class="model-info">${device}<br>${escapeHTML(modelName(item.gestureModel))}</td><td><button type="button" class="btn quiet danger small" data-delete="${index}" aria-label="Delete recording from ${escapeHTML(recordingDate(item))}">Delete</button></td></tr>`;
+  }).join("") : '<tr><td colspan="8" class="empty">No recordings yet. Start one from Live session.</td></tr>';
+
+  const total = key => history.reduce((sum, item) => sum + numeric(item[key]), 0);
+  const minutes = total("durationSeconds") / 60;
+  const rates = history.filter(item => item.bitesPerMinute != null && Number.isFinite(Number(item.bitesPerMinute)));
+  const tile = (label, value, note) => `<div class="tile"><div class="label">${label}</div><div class="value">${value}</div><div class="note">${note}</div></div>`;
+  $("totals").innerHTML = history.length ? tile("Recordings", history.length, "saved")
+    + tile("Recorded time", minutes < 60 ? `${Math.round(minutes)}m` : `${(minutes/60).toFixed(1)}h`, "all recordings")
+    + tile("Bites", total("bites"), "detected") + tile("Sips", total("sips"), "detected")
+    + tile("Average pace", rates.length ? (rates.reduce((sum, item) => sum + numeric(item.bitesPerMinute), 0) / rates.length).toFixed(1) : "—", "bites per minute") : "";
+  updateSelection();
+}
+
+function updateSelection() {
+  $("selection-actions").classList.toggle("hidden", !selecting);
+  $("select-sessions").textContent = selecting ? "Done selecting" : "Select sessions";
+  $("select-sessions").setAttribute("aria-pressed", String(selecting));
+  $("selection-count").textContent = `${selectedIds.size} selected`;
+  $("delete-selected").disabled = !selectedIds.size;
+  $("select-all").checked = history.length > 0 && selectedIds.size === history.length;
+  $("select-all").indeterminate = selectedIds.size > 0 && selectedIds.size < history.length;
+}
+
+$("select-sessions").addEventListener("click", () => {
+  selecting = !selecting;
+  if (!selecting) selectedIds.clear();
+  renderHistory();
+});
+$("select-all").addEventListener("change", event => {
+  selectedIds.clear();
+  if (event.target.checked) for (const item of history) selectedIds.add(item.id);
+  renderHistory();
+});
+$("history-rows").addEventListener("change", event => {
+  const index = event.target.dataset.select;
+  if (index == null || !history[+index]) return;
+  const id = history[+index].id;
+  if (event.target.checked) selectedIds.add(id); else selectedIds.delete(id);
+  updateSelection();
+});
+$("history-rows").addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.dataset.delete != null) requestDelete([history[+button.dataset.delete]]);
+  else if (button.dataset.open != null) showDetail(history[+button.dataset.open]);
+});
+$("delete-selected").addEventListener("click", () => requestDelete(history.filter(item => selectedIds.has(item.id))));
+
+function requestDelete(items) {
+  if (!user || !items.length || items.some(item => !item)) return;
+  pendingDelete = items;
+  deletionOwner = user.uid;
+  const many = items.length > 1;
+  $("delete-title").textContent = many ? `Delete ${items.length} recordings?` : "Delete this recording?";
+  $("delete-description").textContent = "This permanently removes the saved summaries and events from your history. The original Sensor Logger recordings on your phone are separate.";
+  $("delete-confirm").textContent = many ? "Delete recordings" : "Delete recording";
+  $("delete-cancel").textContent = many ? "Keep recordings" : "Keep recording";
+  $("delete-error").textContent = "";
+  $("delete-confirm").disabled = false;
+  $("delete-cancel").disabled = false;
+  $("delete-dialog").showModal();
+  $("delete-cancel").focus();
+}
+$("delete-cancel").addEventListener("click", () => $("delete-dialog").close());
+$("delete-dialog").addEventListener("cancel", event => { if ($("delete-confirm").disabled) event.preventDefault(); });
+$("delete-confirm").addEventListener("click", async () => {
+  if (!user || user.uid !== deletionOwner || $("delete-confirm").disabled) return;
+  const uid = user.uid;
+  const items = pendingDelete.slice();
+  $("delete-confirm").disabled = true;
+  $("delete-cancel").disabled = true;
+  $("delete-error").textContent = "";
+  const results = await Promise.allSettled(items.map(item => deleteDoc(doc(db, "users", uid, "sessions", item.id))));
+  if (user?.uid !== uid) return;
+  const removed = new Set(items.filter((_, index) => results[index].status === "fulfilled").map(item => item.id));
+  history = history.filter(item => !removed.has(item.id));
+  for (const id of removed) selectedIds.delete(id);
+  if (detailSession && removed.has(detailSession.id)) { detailSession = null; $("detail").classList.add("hidden"); }
+  renderHistory();
+  pendingDelete = items.filter(item => !removed.has(item.id));
+  if (!pendingDelete.length) $("delete-dialog").close();
+  else {
+    const rejected = results.find(result => result.status === "rejected");
+    $("delete-error").textContent = `${pendingDelete.length} recording(s) could not be deleted: ${rejected.reason?.message || "please retry"}.`;
+    $("delete-confirm").disabled = false;
+    $("delete-cancel").disabled = false;
+    $("delete-confirm").textContent = "Retry deletion";
   }
-  const row = event.target.closest("tr.row");
-  if (row) showDetail(history[+row.dataset.index]);
 });
 
-function showDetail(h) {
+function showDetail(item) {
+  if (!item) return;
+  detailSession = item;
   $("detail").classList.remove("hidden");
-  const date = h.startedAt?.toDate ? h.startedAt.toDate().toLocaleString() : "";
-  $("detail-title").innerHTML = `${date} <span class="sub">${h.bites} bites, ${h.sips} sips, ${clock(h.durationSeconds || 0)}, ${h.gestureModel || ""}${h.axes ? `, axes ${h.axes}` : ""}</span>`;
-  const canvas = $("timeline");
-  const ratio = window.devicePixelRatio || 1;
-  canvas.width = canvas.clientWidth * ratio;
-  canvas.height = canvas.clientHeight * ratio;
+  $("detail-title").textContent = recordingDate(item);
+  $("detail-description").textContent = `${numeric(item.bites)} bites · ${numeric(item.sips)} sips · ${clock(numeric(item.durationSeconds))} · ${modelName(item.gestureModel)}${item.axes ? ` · axes ${item.axes}` : ""}`;
+  drawDetail(item);
+  $("detail").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+}
+$("close-detail").addEventListener("click", () => { detailSession = null; $("detail").classList.add("hidden"); });
+function drawDetail(item) {
+  const canvas = $("timeline"), ratio = window.devicePixelRatio || 1;
+  const width = canvas.clientWidth, height = canvas.clientHeight;
+  if (!width || !height) return;
+  canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
   const ctx = canvas.getContext("2d");
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-  const width = canvas.clientWidth, height = canvas.clientHeight;
-  const span = Math.max(h.durationSeconds || 1, 1);
-  const styles = getComputedStyle(document.documentElement);
-  const color = (name) => styles.getPropertyValue(name).trim();
-  ctx.fillStyle = color("--grid");
-  ctx.fillRect(0, 20, width, 30);
-  for (const m of h.meals || []) {
-    ctx.fillStyle = color("--eating-soft");
-    ctx.fillRect((m.start / span) * width, 14, Math.max(((m.end - m.start) / span) * width, 2), 42);
-  }
-  for (const e of h.events || []) {
-    ctx.fillStyle = e.type === "bite" ? color("--eating") : color("--drinking");
-    ctx.fillRect((e.start / span) * width, e.type === "bite" ? 20 : 35, Math.max(((e.end - e.start) / span) * width, 2), 15);
-  }
-  ctx.fillStyle = color("--faint");
-  ctx.font = "11px " + color("--mono");
-  ctx.fillText("0:00", 2, 66);
-  ctx.textAlign = "right";
-  ctx.fillText(clock(span), width - 2, 66);
-  const events = (h.events || []).slice().reverse();
-  $("detail-log").innerHTML = events.length
-    ? events.map((e) => `<li><span class="t">${clock(e.start)}</span><span class="tag ${e.type}">${e.type}</span><span class="d">${(e.end - e.start).toFixed(1)} s</span></li>`).join("")
-    : '<li class="empty">No bites or sips in this session.</li>';
-  $("detail").scrollIntoView({ behavior: "smooth" });
+  const span = Math.max(numeric(item.durationSeconds), 1);
+  const styles = getComputedStyle(document.documentElement), color = name => styles.getPropertyValue(name).trim();
+  ctx.fillStyle = color("--grid"); ctx.fillRect(0, 20, width, 30);
+  for (const meal of item.meals || []) { ctx.fillStyle = color("--eating-soft"); ctx.fillRect(meal.start/span*width, 14, Math.max((meal.end-meal.start)/span*width, 2), 42); }
+  for (const event of item.events || []) { ctx.fillStyle = color(event.type === "bite" ? "--eating" : "--drinking"); ctx.fillRect(event.start/span*width, event.type === "bite" ? 20 : 35, Math.max((event.end-event.start)/span*width, 2), 15); }
+  ctx.fillStyle = color("--faint"); ctx.font = `11px ${color("--mono")}`; ctx.fillText("0:00", 2, 66); ctx.textAlign = "right"; ctx.fillText(clock(span), width-2, 66);
+  $("detail-log").innerHTML = (item.events || []).slice().reverse().map(event => `<li><span class="t">${clock(event.start)}</span><span class="tag ${event.type === "bite" ? "bite" : "sip"}">${event.type === "bite" ? "bite" : "sip"}</span><span class="d">${Math.max(0,numeric(event.end)-numeric(event.start)).toFixed(1)} s</span></li>`).join("") || '<li class="empty">No bites or sips in this recording.</li>';
 }

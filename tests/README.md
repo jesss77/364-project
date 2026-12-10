@@ -18,3 +18,10 @@ accuracy. Real-checkpoint checks use generated motion only. These tests do not
 establish watch accuracy or real-phone performance. At the end of a recording,
 future context is unavailable; final model labels use the model's existing
 end-of-recording behavior.
+
+
+The local dashboard setup checks cover local model discovery, phone/watch
+selection, optional meal selection, rejecting changes during an active session,
+clean restart after Stop, and the separation of the browser controls from the
+sensor push listener. Loopback HTTP checks need local networking enabled.
+These checks use generated input and do not measure recognition accuracy.

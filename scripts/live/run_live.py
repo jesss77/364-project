@@ -26,7 +26,8 @@ EVENT_LABELS = {1: "bite", 2: "sip"}
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Run the trained models on a live or replayed wrist stream.")
-    parser.add_argument("--gesture-run", required=True, help="KU Leuven run under results/runs")
+    parser.add_argument("--gesture-run", help="KU Leuven run under results/runs; required unless --setup is used")
+    parser.add_argument("--setup", action="store_true", help="Choose device and models in the local dashboard before recording")
     parser.add_argument("--meal-run", help="Clemson run under results/runs (optional)")
     parser.add_argument("--profile", default="sensor_logger", help="Source profile in config/live_profiles.json")
     parser.add_argument("--sensor-source", choices=("phone", "watch"), default="phone",
@@ -49,7 +50,15 @@ def parse_args():
         metavar="SECONDS",
         help="Print a line about the incoming stream every N seconds (0 = off)",
     )
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.setup:
+        if args.listen is None or args.ui is None:
+            parser.error("--setup requires --listen PORT and --ui PORT")
+        if args.listen == args.ui and args.listen != 0:
+            parser.error("Use different ports for --listen and --ui")
+    elif not args.gesture_run:
+        parser.error("--gesture-run is required unless --setup is used")
+    return args
 
 
 def run_normalization(config, default_path):
@@ -480,6 +489,10 @@ def pushed_messages_source(path, speed, sensor_source="phone"):
 
 def main():
     args = parse_args()
+    if args.setup:
+        from local_dashboard import serve
+        serve(args)
+        return
     profiles = load_profiles()
     source_profile = profiles["sources"][args.profile]
     if args.sensor_source == "watch" and args.profile != "sensor_logger":
@@ -559,10 +572,10 @@ def main():
                         acc_mean = block[:, :3].mean(axis=0)
                         print(
                             f"[{clock(stream_end)}] stream: {args.sensor_source} {raw_count / args.show_stream:.0f}/s "
-                            f"→ model {len(block) / args.show_stream:.0f}/s | "
+                            f"â†’ model {len(block) / args.show_stream:.0f}/s | "
                             f"acc mean ({acc_mean[0]:+.1f}, {acc_mean[1]:+.1f}, {acc_mean[2]:+.1f}) "
-                            f"|acc| {np.linalg.norm(block[:, :3], axis=1).mean():.1f} m/s² | "
-                            f"gyro peak {np.abs(block[:, 3:]).max():.0f} °/s"
+                            f"|acc| {np.linalg.norm(block[:, :3], axis=1).mean():.1f} m/sÂ² | "
+                            f"gyro peak {np.abs(block[:, 3:]).max():.0f} Â°/s"
                         )
                     recent = []
                     raw_count = 0
