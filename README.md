@@ -9,7 +9,7 @@ This project uses wrist accelerometer and gyroscope data to address two compleme
 
 The models are trained and evaluated separately. Integration with Sensor Logger enables inference on previously recorded sensor data and live wrist movements using a smartphone or Apple Watch.
 
-**Team:** Jess, Hikmat, Youssef, and Ali.
+**Team:** Jessy Karamaoun, Hikmat Audi, Youssef Shawwa, and Ali Deeb.
 
 ## Table of Contents
 
@@ -34,7 +34,7 @@ KU Leuven's development split contains 24 training, 7 validation and 3 test part
 
 Clemson uses 248 training, 53 validation and 53 test recording IDs. Its metadata does not provide a separate participant identity key to establish whether an individual appears under multiple recording IDs.
 
-Development-split normalization is computed exclusively from training data. The separate seven-fold personalization experiment requires fold-specific normalization to be corrected before its results can be considered final.
+Development-split normalization is computed exclusively from training data. Q5 now calculates normalization independently from each fold's training recordings. A corrected seven-fold run is still needed before its results can be considered final.
 
 ## Local Demo
 
@@ -372,9 +372,9 @@ Selected saved results:
 
 **These Q5 results remain provisional.**
 
-`personalize_fd1.py` currently loads development normalization statistics once instead of calculating them independently from each fold's training participants.
+The existing scores were generated using development-split normalization. `personalize_fd1.py` now calculates statistics from each fold's training recordings and keeps them fixed for base training, adaptation and scoring.
 
-Correct this preprocessing issue and rerun the experiments before treating the cross-user personalization comparison as final.
+Run the corrected seven-fold experiment under a new run name before updating these scores or the Q5 poster figure. Keep the original artifacts for comparison.
 
 ### Additional Results
 
@@ -387,19 +387,41 @@ Some older narrative in these files predates the Apple Watch integration and the
 
 The individual experiment run files are the source for the numerical results reported above.
 
+### Rerun Q5 with Corrected Normalization
+
+After the fix is on `main`, a teammate with the processed FD-I data and a GPU can run all seven official folds:
+
+```bash
+python scripts/train/personalize_fd1.py --model cnn --class-weight none --epochs 10 --batch-size 64 --lr 0.001 --adapt-epochs 30 --adapt-lr-head 0.001 --adapt-lr-all 0.0001 --budgets 1 2 5 --modes head all --seed 42 --device cuda --run-name fd1_personalization_cnn_7fold_foldnorm_v1
+```
+
+Omitting `--folds` runs all seven. Enable a GPU in Colab before using `--device cuda`. The command keeps the existing training/adaptation settings and uses a new name to preserve previous results. A nonempty run folder is rejected; choose a fresh name rather than overwriting it.
+
+For each fold, the script excludes held-out participants from normalization, counts each complete training recording once, and saves `fold_0/normalization.json` through `fold_6/normalization.json`. Each file records the training and held-out participant IDs, file list, sample count, mean and standard deviation. The same statistics are used for base training, adaptation and scoring.
+
+Share `config.json`, `personalization.json` and the seven `fold_*/normalization.json` files from `results/runs/fd1_personalization_cnn_7fold_foldnorm_v1/`. Preserve the original `fd1_personalization_cnn_7fold` results and update the Q5 figure only after reviewing the corrected run.
+
+Run the Q5 software checks without the real dataset or a full GPU training job:
+
+```powershell
+python -m unittest discover -s tests -p test_q5_normalization.py -v
+```
+
+These checks include a tiny synthetic CPU training/adaptation/scoring run. All 42 regression tests passed when preparing the correction; the full dataset retraining has not been run.
+
 ## Current Status and Remaining Work
 
 | Area | Current Status | Next Step |
 |---|---|---|
 | Data pipeline | Acquisition, label validation, preprocessing and development splits are implemented. Saved audits are available. | Retain documented timestamp and participant identity limitations. |
 | Gesture and meal research | Dataset training, model comparisons and evaluation outputs are saved. | Keep validation and model-selection decisions distinct from test reporting. |
-| Personalization | Seven-fold outputs exist, but fold normalization requires correction. | Correct and rerun Q5. |
+| Personalization | Fold-specific normalization is corrected; the existing seven-fold scores use the old preprocessing. | Run the corrected seven-fold experiment. |
 | Apple Watch integration | Live Wrist Motion input and CSV, ZIP and JSONL replay are implemented. | Compare `rot90` and `rot180` using the same labelled watch recordings. |
 | Real-watch trials | Sips were detected during initial trials, but bite detection was inconsistent. | Systematically evaluate utensils, hands, resting periods and false positives. |
 | Data augmentation | Rotation augmentation is implemented and evaluated. Noise and gain augmentation have been drafted separately. | Evaluate additional augmentation strategies and integrate them only after validation. |
 | Meal demo | Model loading and generated-stream API checks pass. | Validate using a labelled Clemson replay before making live accuracy claims. |
 | Dashboards | Separate local and hosted workflows, light/dark mode, three original charts and connection instructions are available. | Review the local dashboard design before committing or deploying it. |
-| Software checks | 33 Python regression tests, hosted UI browser checks and the local setup browser flow passed during integration review. | Recheck relevant paths after functional changes. These tests do not measure recognition accuracy. |
+| Software checks | 42 Python regression tests, hosted UI browser checks and the local setup browser flow passed during integration review. | Recheck relevant paths after functional changes. These tests do not measure recognition accuracy. |
 | Poster and presentation | Experimental results and figures are available. | Agree on the poster direction and content, then prepare the final deliverables. |
 
 Optional Q8, which involves inferring which hand is eating using both wrists together, is not implemented.
@@ -414,7 +436,7 @@ Optional Q8, which involves inferring which hand is eating using both wrists tog
 | `scripts/train/models.py` | Gesture CNN, CNN-GRU, Transformer and Clemson EpisodeCNN architectures. |
 | `scripts/train/train_fd1.py` | Gesture model training, including causal models, short look-ahead, rotation augmentation and class weighting. |
 | `scripts/train/train_clemson.py` | Meal-window training and episode reconstruction. |
-| `scripts/train/personalize_fd1.py` | Seven-fold personalization experiment. Fold-specific normalization correction is pending. |
+| `scripts/train/personalize_fd1.py` | Seven-fold personalization with training-only statistics per fold. Corrected results are pending. |
 | `scripts/train/quantize_fd1.py` | Model quantization, checkpoint size and CPU inference measurements. |
 | `scripts/train/analyze_clemson_meals.py` | Meal detection failure analysis and daily statistics. |
 | `scripts/live/` | Unit and axis conversion, watch and phone parsing, replay, fixed-model runner and standalone dashboard setup. |
@@ -488,7 +510,7 @@ See [tests/README.md](tests/README.md) for additional information.
 - Source-to-target axis correspondence and target unit assumptions require independent validation.
 - `config/live_profiles.json` retains `verified: false` for the model targets.
 - The stream converter can repeat previous sensor values across timestamp gaps. Long gaps should be identified when evaluating recordings.
-- The current personalization normalization does not isolate each fold's training participants.
+- Existing Q5 scores predate the normalization correction. The corrected seven-fold run is still pending.
 - The Clemson development split assumes that recording IDs correspond to separate individuals, subject to the limitations of the available metadata.
 - Dataset test performance does not establish equivalent performance during live deployment.
 
