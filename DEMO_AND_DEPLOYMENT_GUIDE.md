@@ -24,7 +24,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-If you also want to run the **Full Web App (`web/`) with Firebase Sign-In & History** (Option B below), you will also need **Node.js 18+** (to build `web/firebase-key.js` from your `FIREBASE_API_KEY`).
+If you also want to run the **Full Web App (`web/`) with Firebase Sign-In & History** (Option B below), you will also need **a Node.js version supporting `--env-file`** (to build `web/firebase-key.js` from your `FIREBASE_API_KEY`).
 
 ---
 
@@ -119,7 +119,7 @@ python -m http.server 3000 -d web
 - **Windows:** run `ipconfig` → **Wireless LAN adapter Wi-Fi** → **`IPv4 Address`** (e.g., `192.168.1.25`).
 - **macOS:** run `ipconfig getifaddr en0` (or **System Settings → Wi-Fi → Details**).
 
-Your local Push URL is `http://<LAPTOP_IP>:8000/` (for `run_live.py`) or `http://<LAPTOP_IP>:8000/sessions/<SESSION_ID>/push` (for FastAPI / shown in the QR code).
+Your local Push URL is `http://<LAPTOP_IP>:8000/` (for `run_live.py`) or `http://<LAPTOP_IP>:8000/push/<SESSION_ID>` (for FastAPI / shown in the QR code).
 
 ### Step 4.3 — Required Sensor Logger Settings
 1. **Settings → Standardise Units & Frames:** turn **ON** *(mandatory — ensures `m/s²` and `rad/s` match `config/live_profiles.json`!)*.
@@ -135,8 +135,8 @@ Your local Push URL is `http://<LAPTOP_IP>:8000/` (for `run_live.py`) or `http:/
 
 ## 5. Axis Calibration & Troubleshooting
 
-- **Axis checks:** Keep the tested watch mounting and `--axes x,y,z` for the provisional demo. The existing `find_axes.py` helper reads phone input by default and has no watch-source option, so do not use it directly on Wrist Motion JSONL. Candidate mappings need physical verification and a separate validation recording; matching total counts is insufficient. See [orientation findings](WATCH_VALIDATION.md#orientation-investigation).
-- **Detection timing:** Gesture timing depends on look-ahead, batching, inference steps and event closure. The Clemson model (`clemson_cnn_pw_none`) needs **six minutes of recorded history** for its first estimate and updates every three minutes. The meal need not last six minutes, and the model does not necessarily declare eating at the first update. The [Clemson explanation](WATCH_VALIDATION.md#clemson-separate-validation-status) covers the research rationale and remaining watch test.
+- **Axis checks:** Keep the tested mounting and `--axes x,y,z` for the provisional demo. No universal orientation correction has been validated. See [watch findings](WATCH_VALIDATION.md).
+- **Detection timing:** Gesture timing includes look-ahead and event closure. Clemson needs six minutes of history for its first estimate, then updates every three minutes. A meal need not last six minutes. This fixed training window follows earlier Clemson research; shorter windows would require retraining and evaluation. Real-watch meal accuracy remains unverified.
 - **Phone cannot reach laptop:** Allow Python through Windows Defender Firewall (Private networks), or connect the laptop to the **phone's mobile hotspot** and update the IP.
 - **Verify all demo & server tests:**
   ```bash

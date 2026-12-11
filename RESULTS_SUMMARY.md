@@ -33,7 +33,7 @@ Here is a summary of everything I completed on this branch: finishing the Clemso
 ## 2. KU Leuven FD-I Results (Q1, Q2, Q4, Q6)
 
 ### Biggest Finding: Class Weighting Ablation (`sqrt` vs. `none`)
-Switching from `--class-weight sqrt` to **`--class-weight none`** boosted **every single architecture** on validation because probabilities remained calibrated under `argmax`:
+Switching from `--class-weight sqrt` to **`--class-weight none`** boosted **every single architecture** on validation (other hyperparameters also changed, so the comparison does not isolate class weighting):
 
 | Architecture | Baseline (`sqrt`) Val Bite F1 / MAE | Tuned (`none`) Val Bite F1 / MAE | Gain |
 |---|---|---|---|
@@ -42,7 +42,7 @@ Switching from `--class-weight sqrt` to **`--class-weight none`** boosted **ever
 | **Causal CNN (0 s delay)** | `0.433` / `153.0` | **`0.734` / `38.7`** | **`+0.301` F1, 4× lower MAE** |
 | **Transformer** | `0.549` / `89.1` | **`0.710` / `39.1`** | `+0.161` F1, 2.3× lower MAE |
 
-### Final Unseen Test & `int8` Watch Results (4 Winning Runs)
+### Final Unseen Test & `int8` CPU Results (4 Winning Runs)
 
 | Model (`--class-weight none`) | Size (`f32 → int8`) | CPU Speed (`f32`) | Look-ahead | **Test Bite F1** (`f32` / `int8`) | **Test Drink F1** | **Test Bite MAE** (`f32` / `int8`) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -138,19 +138,10 @@ Final leakage-free results from `results/runs/fd1_personalization_cnn_7fold_fold
 
 ---
 
-## 6. Apple Watch findings (11 December 2026)
+## 6. Apple Watch findings
 
-Four selected models were compared on the same saved watch recordings. In two
-counted trials, the wearer reported three bites and six sips per hand. With the
-original axes, `rot90_noise` emitted 2 bite / 1 sip events on the left and
-3 bite / 3 sip events on the right. The other model counts, orientation
-trade-offs, missing-data intervals and positive controls are documented in
-[WATCH_VALIDATION.md](WATCH_VALIDATION.md) and
-[the aggregate results JSON](results/watch_validation_2026-12-11.json).
-These are predicted counts, not matched-event precision, recall or F1.
-The provisional demo configuration is `rot90_noise`, `sensor_logger`, `watch`,
-axes `x,y,z`, on the right eating hand; no model or axis defaults were changed.
-Real-watch Clemson meal accuracy remains unverified.
+See [WATCH_VALIDATION.md](WATCH_VALIDATION.md) for the short findings.
+Detailed checks are retained in [the results JSON](results/watch_validation_2026-12-11.json).
 
 ## 7. What's Next
 

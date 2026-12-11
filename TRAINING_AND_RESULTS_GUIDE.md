@@ -46,6 +46,7 @@ python -m pip install -r requirements.txt
 ```bash
 python scripts/data/download_data.py --dataset kuleuven --file FD-I.zip
 python scripts/data/download_data.py --dataset kuleuven --file FD1_7_fold_id_list.zip
+python scripts/data/create_fd1_dev_split.py
 python scripts/data/preprocess_fd1.py
 python scripts/data/validate_fd1_processed.py
 python scripts/data/compute_fd1_normalization.py
@@ -56,6 +57,7 @@ Download `EVENTfiles.zip`, `ShimmerDemographics.xlsx`, and `SHMfiles.zip` into `
 ```bash
 python scripts/data/preprocess_clemson_events.py
 python scripts/data/validate_clemson_alignment.py
+python scripts/data/create_clemson_dev_split.py
 python scripts/data/preprocess_clemson.py
 python scripts/data/validate_clemson_processed.py
 python scripts/data/compute_clemson_normalization.py
@@ -86,7 +88,7 @@ python scripts/train/train_fd1.py --model transformer --class-weight none --lr 3
 
 #### 3. Rotation + Sensor-Noise Robust Live Demo Models & Stress Tests
 ```bash
-# Best live model: 1 s look-ahead + 90° rotation + Gaussian sensor noise/bias/scale
+# Selected live-demo candidate: 1 s look-ahead + 90° rotation + Gaussian sensor noise/bias/scale
 python scripts/train/train_fd1.py --model cnn --causal --class-weight none --lookahead-seconds 1 --rotate-degrees 90 --noise-std 0.1 --bias-std 0.05 --scale-std 0.02 --lr 5e-4 --dropout 0.2 --epochs 30 --patience 7 --eval-test --run-name fd1_cnn_causal_la1_rot90_noise
 
 # Rotation-only baselines (90° and 180°)
