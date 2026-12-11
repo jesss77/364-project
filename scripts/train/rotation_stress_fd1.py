@@ -10,11 +10,12 @@ from common import (
     ROOT,
     RUNS_DIR,
     RecordingStore,
+    add_sensor_noise,
     load_json,
     load_windows,
     normalize,
     predict_sequence,
-    augment_window,
+    rotation_matrix,
     save_json,
 )
 from metrics import confusion_matrix, match_segments, per_class_scores, prf, segments
@@ -79,6 +80,11 @@ def load_run(run):
     return model, config, mean, std
 
 
+def axis_for(seed, relative_file, angle, repeat):
+    key = f"{seed}|{relative_file}|{angle:g}|{repeat}".encode()
+    return np.random.default_rng(zlib.crc32(key)).normal(size=3)
+
+
 def score(
     model,
     config,
@@ -104,20 +110,24 @@ def score(
         X = np.asarray(X, dtype=np.float32)
         y = np.asarray(y)
 
-        disturbance_key = (
-            f"{seed}|{relative_file}|{angle:g}|{repeat}|"
-            f"noise:{noise_std:g}|bias:{bias_std:g}|scale:{scale_std:g}"
-        ).encode()
-        rng = np.random.default_rng(zlib.crc32(disturbance_key))
-        X = augment_window(
-            X,
-            max_degrees=angle,
-            noise_std=noise_std,
-            bias_std=bias_std,
-            scale_std=scale_std,
-            std=std,
-            rng=rng,
-        )
+        if angle:
+            R = rotation_matrix(axis_for(seed, relative_file, angle, repeat), angle).astype(np.float32)
+            X = np.hstack([X[:, :3] @ R.T, X[:, 3:] @ R.T])
+
+        if noise_std or bias_std or scale_std:
+            disturbance_key = (
+                f"{seed}|{relative_file}|{angle:g}|{repeat}|"
+                f"noise:{noise_std:g}|bias:{bias_std:g}|scale:{scale_std:g}"
+            ).encode()
+            rng = np.random.default_rng(zlib.crc32(disturbance_key))
+            X = add_sensor_noise(
+                X,
+                noise_std=noise_std,
+                bias_std=bias_std,
+                scale_std=scale_std,
+                std=std,
+                rng=rng,
+            )
 
         logits = predict_sequence(
             model,
@@ -172,8 +182,9 @@ def main():
         label = gesture_label(config)
         rotate = config.get("rotate_degrees", 0)
 
+        has_noise = bool(args.noise_std or args.bias_std or args.scale_std)
         for angle in args.angles:
-            repeats = 1 if angle == 0 else args.repeats
+            repeats = 1 if (angle == 0 and not has_noise) else args.repeats
             results = [
                 score(
                     model,
