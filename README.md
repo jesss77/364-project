@@ -11,6 +11,13 @@ The models are trained and evaluated separately. Integration with Sensor Logger 
 
 **Team:** Jessy Karamaoun, Hikmat Audi, Youssef Shawwa, and Ali Deeb.
 
+## Quick-Start Guides (Start Here)
+
+- **[Complete Results Summary (`RESULTS_SUMMARY.md`)](RESULTS_SUMMARY.md)** — All final metrics, comparison tables, ablations (`sqrt` vs. `none`, rotation stress tests, `int8`), Clemson failure breakdowns, and leak-free 7-fold Q5 personalization results.
+- **[Training, Results & Analysis Guide (`TRAINING_AND_RESULTS_GUIDE.md`)](TRAINING_AND_RESULTS_GUIDE.md)** — How to download/preprocess both datasets, reproduce all training runs (Colab or CLI), run leak-free 7-fold Q5 personalization, and regenerate all analysis tables and figures.
+- **[Live Demo, Web Server & Sensor Logger Guide (`DEMO_AND_DEPLOYMENT_GUIDE.md`)](DEMO_AND_DEPLOYMENT_GUIDE.md)** — How to launch the local dashboard, start the FastAPI server + Firebase web interface (including `.env.example` / `FIREBASE_API_KEY` setup), and connect Sensor Logger on a phone or Apple Watch.
+- **[Environment Variables Template (`.env.example`)](.env.example)** — Sample `.env` showing the required `FIREBASE_API_KEY` and optional FastAPI server variables.
+
 ## Table of Contents
 
 - [Data](#data)
@@ -38,374 +45,46 @@ Development-split normalization is computed exclusively from training data. Q5 c
 
 ## Local Demo
 
-Run all commands from the **repository root**, which contains `scripts/`, `web/` and `requirements.txt`.
+Run the live eating-behavior dashboard locally (no Firebase or API key required) using Python and Sensor Logger on a smartphone or Apple Watch, or replay saved `.zip` / `.jsonl` / CSV recordings.
 
-### Installation
+For full installation, interactive browser setup (`run_live.py --setup`), Apple Watch / Phone Sensor Logger settings, replay commands, and troubleshooting, see:
 
-Create and activate a Python virtual environment:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-```
-
-If an environment already exists, activate it before running the commands below.
-
-The local dashboard is served by the Python runner and does not require Firebase authentication or access to the hosted API.
-
-### Choose Device and Models in the Browser
-
-```powershell
-python scripts/live/run_live.py --setup --listen 8000 --ui 8050
-```
-
-Open [localhost:8050](http://localhost:8050/).
-
-1. Choose **Phone** or **Apple Watch via iPhone**.
-2. Select a **gesture model**.
-3. Optionally select a **meal model** (Off by default).
-4. Select **Start recording**.
-5. Enable Sensor Logger HTTP Push using the address displayed on the dashboard.
-
-Only locally available tracked checkpoints appear in the model selectors.
-
-Stop Sensor Logger, then select **Stop recording** to finalize the counts.
-
-The selectors unlock after the session ends, allowing a new session with another device or model. Models cannot be changed during an active session.
-
-The local HTTP Push address remains the same between sessions. The six-minute meal detection warm-up restarts with every new session.
-
-Add `--save session.jsonl` to retain the raw pushed messages:
-
-```powershell
-python scripts/live/run_live.py --setup --listen 8000 --ui 8050 --save session.jsonl
-```
-
-Setup mode creates a unique filename for each session using the provided filename as a prefix.
-
-The standalone mode runs entirely on the laptop, without Firebase or a Render connection. It shares the existing inference and session classes with the API but does not contact the deployed API.
-
-The following commands also support fixed model and device arguments, as well as recording replay.
-
-### Apple Watch via iPhone
-
-1. Connect the laptop and paired iPhone to the same Wi-Fi network.
-2. Wear the Apple Watch on the hand being used to eat or drink.
-3. Start the listener:
-
-   ```powershell
-   python scripts/live/run_live.py --gesture-run fd1_cnn_causal_la1_rot90 --profile sensor_logger --sensor-source watch --listen 8000 --ui 8050 --show-stream 2 --save watch-session.jsonl
-   ```
-
-4. Open [localhost:8050](http://localhost:8050/) on the laptop.
-5. Copy the **HTTP Push address printed in the terminal**, such as `http://192.168.1.20:8000/`, into Sensor Logger on the iPhone.
-6. In Sensor Logger, enable:
-   - **Wrist Motion**
-   - **Standardise Units & Frames**
-   - **HTTP Push**
-7. Open Sensor Logger on the paired Apple Watch and start recording from the iPhone with the watch connected.
-8. Move the watch while keeping the phone still. Confirm that both sensor charts respond before demonstrating bites and sips.
-
-The dashboard URL and HTTP Push URL serve different purposes:
-
-| Address | Purpose |
-|---|---|
-| `http://localhost:8050/` | Local visualization dashboard |
-| `http://<laptop-ip>:8000/` | Sensor Logger HTTP Push endpoint |
-
-The command requires the `rot90` checkpoint to be present in the current checkout.
-
-Use `fd1_cnn_causal_la1_rot180` if only that checkpoint is available.
-
-The 90° and 180° settings describe training augmentation. They do not instruct the user to physically rotate the watch by those angles.
-
-The first `Ctrl+C` ends the stream and prints the final counts. The dashboard remains open. A second `Ctrl+C` closes the runner.
-
-The `--save` argument records pushed messages for replay. Use a different filename for each recording because the fixed-model listener appends to an existing file.
-
-### Phone Sensors
-
-Use the same Wi-Fi and HTTP Push configuration, with the following Sensor Logger options enabled:
-
-- Accelerometer
-- Gravity
-- Gyroscope
-- Standardise Units & Frames
-- HTTP Push
-
-Select phone input explicitly:
-
-```powershell
-python scripts/live/run_live.py --gesture-run fd1_cnn_causal_la1_rot90 --profile sensor_logger --sensor-source phone --listen 8000 --ui 8050 --show-stream 2 --save phone-session.jsonl
-```
-
-For a wrist-motion demonstration, the phone's movement should approximate the movement of the eating wrist. Handheld phone movements may differ from those represented in the training data.
-
-### Replay a Recording
-
-Replay saved Apple Watch HTTP Push messages:
-
-```powershell
-python scripts/live/run_live.py --gesture-run fd1_cnn_causal_la1_rot90 --profile sensor_logger --sensor-source watch --replay watch-session.jsonl --speed 1 --ui 8050
-```
-
-An Apple Watch export can also be replayed by replacing the JSONL path with `WristMotion.csv` or its Sensor Logger ZIP archive.
-
-Phone exports require accelerometer, gyroscope and gravity data. Select `--sensor-source phone` when replaying these files.
-
-### Meal Model
-
-Meal detection is optional.
-
-Add the following argument to a runner command:
-
-```text
---meal-run clemson_cnn_pw_none
-```
-
-The first estimate requires **six minutes of sensor data**, with subsequent estimates generated every three minutes.
-
-A short bite or sip demonstration does not establish meal detection performance.
-
-The repository contains Clemson dataset evaluation results and software checks of the live inference path.
-
-Controlled Clemson replays and real-watch meal detection have not yet been validated in the current demonstration setup.
-
-### Troubleshooting
-
-If no readings appear:
-
-- Confirm that HTTP Push is enabled and uses the current listener address, including its port.
-- For local streaming, keep the laptop and iPhone on the same network.
-- Allow Python through the Windows firewall if prompted.
-- For Apple Watch input, confirm that Wrist Motion is recording and that the watch is connected to its paired iPhone.
-- Small movements in a stationary phone's charts do not establish that watch data is arriving.
-- Keep the listener running.
-- Check terminal error messages for missing sensor vectors or incorrect units.
-- Confirm that the selected sensor source matches the recording device.
+- **[Live Demo, Web Server & Sensor Logger Guide (`DEMO_AND_DEPLOYMENT_GUIDE.md`)](DEMO_AND_DEPLOYMENT_GUIDE.md)**
 
 ## Hosted Dashboard
 
-The hosted application uses a Vercel frontend, a Render API and Firebase authentication and session history.
+The hosted web application runs on Vercel + Render with Firebase Google Sign-In and Firestore session history:
 
 | Component | URL |
 |---|---|
 | Hosted Dashboard | [bite-monitor.vercel.app](https://bite-monitor.vercel.app/) |
 | Backend API | [bite-monitor-api.onrender.com](https://bite-monitor-api.onrender.com/) |
 
-The hosted dashboard operates separately from the standalone local runner.
+For hosted session steps, local FastAPI + `web/` startup, Docker instructions, and `FIREBASE_API_KEY` / `web/build-config.cjs` configuration, see:
 
-### Start a Hosted Session
-
-1. Sign in to the hosted dashboard.
-2. Choose the device and gesture model.
-3. Choose whether to enable meal detection.
-4. Select **Start listening**.
-5. Copy the full session-specific HTTP Push URL into Sensor Logger on the iPhone.
-6. Enable HTTP Push.
-7. Configure the appropriate sensors:
-   - **Apple Watch:** Wrist Motion and Standardise Units & Frames.
-   - **Phone:** Accelerometer, Gravity, Gyroscope and Standardise Units & Frames.
-8. Start recording.
-9. Check the sensor charts before demonstrating movements.
-10. Select **Stop and save** when finished.
-
-The completed session summary appears in History.
-
-Each hosted session has its own HTTP Push URL.
-
-The available models depend on the deployed backend. Updating the local repository does not automatically deploy a new model.
-
-The current local dashboard redesign requires review and deployment before it appears on the hosted site.
-
-### Frontend Configuration
-
-`web/build-config.cjs` generates the ignored `web/firebase-key.js` file from the `FIREBASE_API_KEY` environment variable.
-
-For a local frontend build, keep the value in `web/.env` and run the following command from the repository root:
-
-```powershell
-node --env-file=web/.env web/build-config.cjs
-```
-
-Vercel uses `web/vercel.json`, with `web/` configured as the project root and `FIREBASE_API_KEY` set in the deployment environment.
-
-Keep `.env` files and generated key files out of Git.
-
-Firebase client configuration is delivered to browsers. Access to saved session history is governed by Firebase authentication and the rules defined in:
-
-```text
-deploy/firebase/firestore.rules
-```
-
-The Python-served local dashboard does not require this frontend build.
-
-To run a separate development API:
-
-```powershell
-python -m uvicorn deploy.server.app:app --host 0.0.0.0 --port 8000
-```
-
-Run this command from the repository root.
-
-Only one service should use port 8000 at a time: either the standalone runner or the development API.
+- **[Live Demo, Web Server & Sensor Logger Guide (`DEMO_AND_DEPLOYMENT_GUIDE.md`)](DEMO_AND_DEPLOYMENT_GUIDE.md#3-option-b--full-web-app-fastapi-backend--firebase-frontend)**
+- **[Environment Variables Template (`.env.example`)](.env.example)**
 
 ## Models and Saved Results
 
-Seven selected `best.pt` checkpoints are tracked under:
+Seven verified `best.pt` checkpoints (six KU Leuven gesture models and one Clemson meal model) are tracked under `results/runs/` and indexed with SHA-256 checksums in [`results/final_model_checkpoints.json`](results/final_model_checkpoints.json).
 
-```text
-results/runs/
-```
+### Headline Unseen-Test & Cross-User Results
 
-These consist of six gesture models and one Clemson meal model.
+| Task / Model | Run | Headline Result |
+|---|---|---|
+| Best offline gesture model (KU Leuven, 15 s look-ahead) | `fd1_cnn_gru_cw_none` | **0.817** Bite F1, **0.834** Sip F1, `0/0` mix-ups, `22.0` MAE, `0.86` bites/min MAE |
+| Best efficiency/accuracy gesture CNN (`0.27 MB` int8, `5.7 ms/min`) | `fd1_cnn_cw_none` | **0.776** Bite F1 (**0.780** int8), **0.837** Sip F1 |
+| Best live rotation-robust gesture model (1 s look-ahead, `0°–90°`) | `fd1_cnn_causal_la1_rot90` | **0.773** Bite F1 (**0.769** int8), **0.772** Sip F1 |
+| Full `0°–180°` rotation-robust gesture model (1 s look-ahead) | `fd1_cnn_causal_la1_rot180` | **0.695** Bite F1 (`0.595–0.714` val F1 across every angle `0°–180°`) |
+| Full-day meal detection (Clemson, 53 test days / 165 meals) | `clemson_cnn_pw_none` | **0.694** Episode F1, `71.5%` meals found (`118/165`), `1.94` FP/day, `1.02` meals/day MAE |
+| 7-fold cross-user personalization (Q5, 34 users, fold-only norm) | `fd1_personalization_cnn_7fold_foldnorm_v1` | Zero-shot **0.756** Bite F1 → `all_1min` **0.771** (23/34 improved; hardest 9 users `+0.114` Eat F1) |
 
-Their sizes and checksums are recorded in:
+For all detailed tables, ablations (`sqrt` vs. `none`, rotation stress tests, `int8`, Q7 failure breakdowns, Q5 per-fold audits), 300-DPI figures, and step-by-step reproduction instructions, see:
 
-[results/final_model_checkpoints.json](results/final_model_checkpoints.json)
-
-Other experiment folders may contain only configurations and evaluation results.
-
-### KU Leuven Gesture Models
-
-The following table reports **event-level F1 scores** from the saved development test results.
-
-These scores do not represent real-world Apple Watch accuracy.
-
-| Model | Run | Bite F1 | Sip F1 | Look-ahead |
-|---|---|---:|---:|---:|
-| CNN-GRU | `fd1_cnn_gru_cw_none` | 0.817 | 0.834 | 15 s |
-| Dilated CNN | `fd1_cnn_cw_none` | 0.776 | 0.837 | 7.875 s |
-| Causal CNN | `fd1_cnn_causal_cw_none` | 0.751 | 0.787 | 0 s |
-| Causal CNN, 90° augmentation | `fd1_cnn_causal_la1_rot90` | 0.773 | 0.772 | 1 s |
-| Causal CNN, 180° augmentation | `fd1_cnn_causal_la1_rot180` | 0.695 | 0.736 | 1 s |
-| Transformer | `fd1_transformer_cw_none` | 0.623 | 0.654 | 15 s |
-
-Look-ahead represents the amount of future sensor context available to the model.
-
-Actual display delay also includes batching, processing and event finalization.
-
-The API currently defaults to `fd1_cnn_causal_la1_rot180`. The `rot90` model can be selected when its checkpoint is deployed.
-
-The CNN-GRU achieves:
-
-| Metric | Value |
-|---|---:|
-| Bite-count MAE per test participant | 22.0 |
-| Eating-speed MAE | 0.86 bites/minute |
-
-These development-test results cover three participants. They should not be interpreted as a broad estimate of performance on new Apple Watch users.
-
-### Rotation Experiments
-
-Training augmentation applies the same random three-dimensional rotation to the accelerometer and gyroscope channels before normalization.
-
-Validation and test inputs remain unchanged during ordinary scoring.
-
-A separate rotation stress experiment deliberately rotates validation recordings to evaluate sensitivity to sensor orientation.
-
-Selected validation **bite event F1** scores from [rotation_stress_validation.json](results/rotation_stress_validation.json):
-
-| Run | 0° | 45° | 90° | 180° |
-|---|---:|---:|---:|---:|
-| `fd1_cnn_causal_cw_none` | 0.734 | 0.300 | 0.009 | 0.034 |
-| `fd1_cnn_causal_la1_rot90` | 0.764 | 0.722 | 0.644 | 0.148 |
-| `fd1_cnn_causal_la1_rot180` | 0.714 | 0.687 | 0.642 | 0.595 |
-
-The stress experiment supports a finding regarding orientation sensitivity. It does not establish the cause of missed bites in a particular Apple Watch trial.
-
-Noise and gain augmentation have been drafted separately but are not integrated into the training pipeline in the current checkout.
-
-### Clemson Meal Model
-
-The selected Clemson model is:
-
-```text
-clemson_cnn_pw_none
-```
-
-Saved test results:
-
-| Metric | Value |
-|---|---:|
-| Episode F1 | 0.694 |
-| Detected logged episodes | 118/165 |
-| False alarms per 24 hours | 1.94 |
-| Mean start boundary error | 4.1 minutes |
-| Mean end boundary error | 6.5 minutes |
-| Daily meal-count MAE | 1.02 |
-| Daily eating-time MAE | 25.9 minutes |
-
-Short eating episodes are more difficult to detect:
-
-| Episode Duration | Detection Rate |
-|---|---:|
-| Under 5 minutes | 45.5% |
-| At least 30 minutes | 85.7% |
-
-Subgroup results with few examples, including the left-handed group with 12 eating events, remain exploratory.
-
-### Efficiency and Personalization
-
-The saved quantization experiments reduce CNN checkpoint sizes from approximately 0.87 MB to 0.27 MB.
-
-For the `rot90` model:
-
-| Precision | Test Bite F1 |
-|---|---:|
-| float32 | 0.773 |
-| int8 | 0.769 |
-
-CPU inference timings were measured on the experiment machine.
-
-The models run on the laptop or server. Inference performance on Apple Watch hardware has not been measured.
-
-The seven-fold personalization outputs (`results/runs/fd1_personalization_cnn_7fold_foldnorm_v1/`) cover all 34 KU Leuven participants using strict per-fold training-only normalization (`fold_0/normalization.json` through `fold_6/normalization.json`) and compare adaptation using 0, 1, 2 and 5 minutes of labelled data.
-
-Selected final results (mean across all 34 held-out participants):
-
-| Configuration | Eat F1 | Drink F1 | Bite F1 (Median) | Bite MAE (Median) |
-|---|---:|---:|---:|---:|
-| Base model without adaptation (0 min) | 0.631 | 0.809 | 0.756 (0.808) | 22.6 (16.0) |
-| Full-model adaptation using 1 minute (`all_1min`) | 0.658 | 0.789 | **0.771** (0.834) | 32.8 (15.0) |
-| Head-only adaptation using 1 minute (`head_1min`) | 0.657 | 0.754 | 0.758 (0.781) | 29.6 (12.5) |
-| Head-only adaptation using 5 minutes (`head_5min`) | 0.652 | 0.657 | 0.705 (0.753) | 55.9 (30.5) |
-
-With fold-only normalization, `all_1min` improves 23/34 participants overall and lifts the 9 hardest unseen users (`base eat F1 < 0.55`) by `+0.114` Eat F1 (`0.445 -> 0.559`), while 5-minute head-only tuning still overfits and degrades drinking F1 (`0.809 -> 0.657`). The earlier provisional run using development-split normalization (`fd1_personalization_cnn_7fold`: base Bite F1 `0.791`, `head_5min` `0.708`) is preserved for comparison, and `results/figures/07_fd1_q5_personalization.png` reflects the corrected run.
-
-### Additional Results
-
-See the following files for original experiment summaries, figures and analysis:
-
-- [RESULTS_SUMMARY.md](RESULTS_SUMMARY.md)
-- [results_analysis.ipynb](results_analysis.ipynb)
-
-Some older narrative in these files predates the Apple Watch integration and the latest rotation experiments.
-
-The individual experiment run files are the source for the numerical results reported above.
-
-### Reproducing Q5 with Corrected Normalization
-
-All seven official folds were rerun with per-fold training-only normalization using:
-
-```bash
-python scripts/train/personalize_fd1.py --model cnn --class-weight none --epochs 10 --batch-size 64 --lr 0.001 --adapt-epochs 30 --adapt-lr-head 0.001 --adapt-lr-all 0.0001 --budgets 1 2 5 --modes head all --seed 42 --device cuda --run-name fd1_personalization_cnn_7fold_foldnorm_v1
-```
-
-Omitting `--folds` runs all seven. Enable a GPU in Colab before using `--device cuda`. A nonempty run folder is rejected; choose a fresh `--run-name` rather than overwriting an existing run.
-
-For each fold, the script excludes held-out participants from normalization, counts each complete training recording once, and saves `fold_0/normalization.json` through `fold_6/normalization.json`. Each file records the training and held-out participant IDs, file list, sample count, mean and standard deviation. The same statistics are used for base training, adaptation and scoring.
-
-The saved outputs (`config.json`, `personalization.json`, and `fold_0/normalization.json` through `fold_6/normalization.json`) are stored in `results/runs/fd1_personalization_cnn_7fold_foldnorm_v1/`, while the original `fd1_personalization_cnn_7fold` artifacts are preserved for comparison.
-
-Run the Q5 software checks without the real dataset or a full GPU training job:
-
-```powershell
-python -m unittest discover -s tests -p test_q5_normalization.py -v
-```
-
-These checks include a tiny synthetic CPU training/adaptation/scoring run. All 42 regression tests pass.
+- **[Complete Results Summary (`RESULTS_SUMMARY.md`)](RESULTS_SUMMARY.md)**
+- **[Rendered Analysis Notebook (`results_analysis.ipynb`)](results_analysis.ipynb)** and **[Figures (`results/figures/`)](results/figures/)**
+- **[Training, Results & Analysis Guide (`TRAINING_AND_RESULTS_GUIDE.md`)](TRAINING_AND_RESULTS_GUIDE.md)**
 
 ## Current Status and Remaining Work
 
@@ -449,23 +128,7 @@ Optional Q8, which involves inferring which hand is eating using both wrists tog
 
 ### Reproduce Model Training
 
-Train on the prepared datasets using a **new run name** to avoid overwriting existing experiment outputs.
-
-Example: reproduce the causal CNN with one-second look-ahead and 90-degree rotation augmentation.
-
-```powershell
-python scripts/train/train_fd1.py --model cnn --causal --lookahead-seconds 1 --rotate-degrees 90 --class-weight none --lr 5e-4 --dropout 0.2 --epochs 30 --patience 7 --run-name reproduce_rot90
-```
-
-Example: reproduce the Clemson meal model.
-
-```powershell
-python scripts/train/train_clemson.py --pos-weight none --run-name reproduce_clemson
-```
-
-Use validation data for model and threshold selection.
-
-Add `--eval-test` only after those decisions are fixed.
+For complete Colab notebooks and step-by-step CLI commands to reproduce all KU Leuven, Clemson, rotation-robustness, quantization, and 7-fold Q5 personalization experiments, see **[`TRAINING_AND_RESULTS_GUIDE.md`](TRAINING_AND_RESULTS_GUIDE.md)**.
 
 ### Evaluation Methodology
 

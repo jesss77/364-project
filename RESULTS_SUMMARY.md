@@ -1,6 +1,6 @@
-# Phase 2 Real-Data Results Summary (`phase2-results`)
+# Real-Data Results Summary
 
-**Q5 status:** the numbers below predate the per-fold normalization correction and remain provisional. The code now derives normalization from each fold's training recordings; the corrected seven-fold run is still pending. Other experiment results are unchanged.
+**Status:** All KU Leuven (24/7/3 dev/test + rotation robustness + `int8`), Clemson All-day (Q3, Q7, Q9), and **corrected fold-normalized 7-fold Q5 personalization** (`fd1_personalization_cnn_7fold_foldnorm_v1`) results below are final and backed by saved run JSONs and 300-DPI charts in `results/figures/`.
 
 Here is a summary of everything I completed on this branch: finishing the Clemson preprocessing pipeline on the real archive, running real-data training and hyperparameter tuning across **both datasets (18 total runs)** on Colab GPU, running `int8` quantization and Clemson meal failure analysis, and building a visualization notebook with poster-ready charts so everyone can inspect what happened.
 
@@ -55,6 +55,19 @@ Switching from `--class-weight sqrt` to **`--class-weight none`** boosted **ever
 - **Eating vs. Drinking (Q1):** On the unseen test set, `fd1_cnn_gru_cw_none` had **0 eating-predicted-as-drinking** and **0 drinking-predicted-as-eating**.
 - **Eating Speed (Q2):** `fd1_cnn_gru_cw_none` reached **0.62 bites/min MAE** (`1.44 s` between-bite MAE) on validation and **0.86 bites/min MAE** (`1.80 s` between-bite MAE) on unseen test participants.
 - **Accuracy vs. Efficiency (Q4 & Q6):** CNN-GRU wins accuracy (`0.817`), Dilated CNN is **18× faster on CPU** (`5.7 ms/min`), and Causal CNN hits `0.751` with **0.0 s delay** for the live demo. Static `int8` shrinks CNN & Causal CNN **3.2× down to 273 KB** with zero accuracy loss.
+
+### Live Demo Look-Ahead & Rotation Robustness (`0°–180°` Stress Test)
+
+To handle real wrist/device orientation shifts during live streaming (`results/rotation_stress_validation.json` and `results/figures/rotation_stress_validation.png`), we trained 1-second look-ahead causal CNNs with 3D rotation augmentation (`60°`, `90°`, `180°`) and tested them under fixed validation rotations:
+
+| Run | Val `0°` | Val `45°` | Val `90°` | Val `180°` | **Test Bite F1** (`f32` / `int8`) | **Test Drink F1** | **Test MAE** |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `fd1_cnn_causal_cw_none` (0 s, no rot) | `0.734` | `0.300` | `0.009` | `0.034` | `0.751` / `0.759` | `0.787` | `28.7` |
+| **`fd1_cnn_causal_la1_rot90`** (1 s, 90° rot) | **`0.764`** | **`0.722`** | **`0.644`** | `0.148` | **`0.773`** / **`0.769`** | **`0.772`** | **`27.3`** |
+| `fd1_cnn_causal_la1_rot180` (1 s, 180° rot) | `0.714` | `0.687` | `0.642` | **`0.595`** | `0.695` / `0.686` | `0.736` | `36.3` |
+
+- Non-rotated causal models collapse at `90°` (`0.009` F1).
+- `fd1_cnn_causal_la1_rot90` improves unseen-test Bite F1 by **+0.078** over `rot180` (`0.773` vs. `0.695`) while staying strong across realistic `0°–90°` wrist orientations and compressing to `0.27 MB` (`int8` Bite F1 `0.769`). Mild `2×` bite class weighting (`_w2`) underperformed unweighted `none` at every angle.
 
 ---
 
