@@ -1,0 +1,2201 @@
+{
+  "participants": 34,
+  "averages": {
+    "base": {
+      "eating_f1": 0.6310155821606651,
+      "drinking_f1": 0.8086964648093753,
+      "bite_f1": 0.7556925582579246,
+      "bite_count_error": 22.58823529411765
+    },
+    "head_1min": {
+      "eating_f1": 0.656608387112084,
+      "drinking_f1": 0.7538472117376613,
+      "bite_f1": 0.757937376417263,
+      "bite_count_error": 29.558823529411764
+    },
+    "all_1min": {
+      "eating_f1": 0.6579729864889637,
+      "drinking_f1": 0.7892335378225201,
+      "bite_f1": 0.7714446875004922,
+      "bite_count_error": 32.8235294117647
+    },
+    "head_2min": {
+      "eating_f1": 0.6661324490593108,
+      "drinking_f1": 0.7606013823336014,
+      "bite_f1": 0.7519062405532618,
+      "bite_count_error": 27.558823529411764
+    },
+    "all_2min": {
+      "eating_f1": 0.6661927069433875,
+      "drinking_f1": 0.7829881945190148,
+      "bite_f1": 0.7637966203843144,
+      "bite_count_error": 49.14705882352941
+    },
+    "head_5min": {
+      "eating_f1": 0.6521354877903903,
+      "drinking_f1": 0.6572924813658922,
+      "bite_f1": 0.7047971456830303,
+      "bite_count_error": 55.94117647058823
+    },
+    "all_5min": {
+      "eating_f1": 0.6702647560558183,
+      "drinking_f1": 0.7426038706330077,
+      "bite_f1": 0.7558348715099159,
+      "bite_count_error": 23.970588235294116
+    }
+  },
+  "per_participant": [
+    {
+      "fold": 0,
+      "participant_id": 1,
+      "normalization_file": "fold_0/normalization.json",
+      "adapt_start_seconds": 541.0,
+      "scored_from_seconds": 841.0,
+      "base": {
+        "eating_f1": 0.45857902368293857,
+        "drinking_f1": 0.8343319838056681,
+        "bite_f1": 0.5425531914893617,
+        "true_bites": 119,
+        "predicted_bites": 69,
+        "bite_count_error": 50
+      },
+      "head_1min": {
+        "eating_f1": 0.6444793016435928,
+        "drinking_f1": 0.8468776732249786,
+        "bite_f1": 0.6285714285714287,
+        "true_bites": 119,
+        "predicted_bites": 126,
+        "bite_count_error": 7
+      },
+      "all_1min": {
+        "eating_f1": 0.5445993893885634,
+        "drinking_f1": 0.8395018417821436,
+        "bite_f1": 0.6375545851528385,
+        "true_bites": 119,
+        "predicted_bites": 110,
+        "bite_count_error": 9
+      },
+      "head_2min": {
+        "eating_f1": 0.641993068724253,
+        "drinking_f1": 0.8467619848612278,
+        "bite_f1": 0.625,
+        "true_bites": 119,
+        "predicted_bites": 137,
+        "bite_count_error": 18
+      },
+      "all_2min": {
+        "eating_f1": 0.5912068616195043,
+        "drinking_f1": 0.8541383989145184,
+        "bite_f1": 0.6190476190476191,
+        "true_bites": 119,
+        "predicted_bites": 175,
+        "bite_count_error": 56
+      },
+      "head_5min": {
+        "eating_f1": 0.37434212439300985,
+        "drinking_f1": 0.8451981195433177,
+        "bite_f1": 0.2657718120805369,
+        "true_bites": 119,
+        "predicted_bites": 626,
+        "bite_count_error": 507
+      },
+      "all_5min": {
+        "eating_f1": 0.528364849833148,
+        "drinking_f1": 0.8461538461538461,
+        "bite_f1": 0.5459940652818991,
+        "true_bites": 119,
+        "predicted_bites": 218,
+        "bite_count_error": 99
+      }
+    },
+    {
+      "fold": 0,
+      "participant_id": 21,
+      "normalization_file": "fold_0/normalization.json",
+      "adapt_start_seconds": 10.5,
+      "scored_from_seconds": 310.5,
+      "base": {
+        "eating_f1": 0.7470174107331057,
+        "drinking_f1": 0.8596550557997971,
+        "bite_f1": 0.8317929759704252,
+        "true_bites": 292,
+        "predicted_bites": 249,
+        "bite_count_error": 43
+      },
+      "head_1min": {
+        "eating_f1": 0.7338568935427573,
+        "drinking_f1": 0.7391717583163611,
+        "bite_f1": 0.8743362831858408,
+        "true_bites": 292,
+        "predicted_bites": 273,
+        "bite_count_error": 19
+      },
+      "all_1min": {
+        "eating_f1": 0.7027648709573538,
+        "drinking_f1": 0.8530598520511097,
+        "bite_f1": 0.8534322820037106,
+        "true_bites": 292,
+        "predicted_bites": 247,
+        "bite_count_error": 45
+      },
+      "head_2min": {
+        "eating_f1": 0.7449939056242383,
+        "drinking_f1": 0.7536433032616239,
+        "bite_f1": 0.8705035971223022,
+        "true_bites": 292,
+        "predicted_bites": 264,
+        "bite_count_error": 28
+      },
+      "all_2min": {
+        "eating_f1": 0.7573331049543955,
+        "drinking_f1": 0.8348358016741789,
+        "bite_f1": 0.8725314183123878,
+        "true_bites": 292,
+        "predicted_bites": 265,
+        "bite_count_error": 27
+      },
+      "head_5min": {
+        "eating_f1": 0.7617930063365407,
+        "drinking_f1": 0.7656559931992065,
+        "bite_f1": 0.8470209339774558,
+        "true_bites": 292,
+        "predicted_bites": 329,
+        "bite_count_error": 37
+      },
+      "all_5min": {
+        "eating_f1": 0.7493683323975294,
+        "drinking_f1": 0.8747282154206388,
+        "bite_f1": 0.8237129485179407,
+        "true_bites": 292,
+        "predicted_bites": 349,
+        "bite_count_error": 57
+      }
+    },
+    {
+      "fold": 0,
+      "participant_id": 24,
+      "normalization_file": "fold_0/normalization.json",
+      "adapt_start_seconds": 37.125,
+      "scored_from_seconds": 337.125,
+      "base": {
+        "eating_f1": 0.8462089163683697,
+        "drinking_f1": 0.8515111695137976,
+        "bite_f1": 0.9263157894736842,
+        "true_bites": 139,
+        "predicted_bites": 146,
+        "bite_count_error": 7
+      },
+      "head_1min": {
+        "eating_f1": 0.8153417015341701,
+        "drinking_f1": 0.7945681351650087,
+        "bite_f1": 0.9440559440559441,
+        "true_bites": 139,
+        "predicted_bites": 147,
+        "bite_count_error": 8
+      },
+      "all_1min": {
+        "eating_f1": 0.829128596754398,
+        "drinking_f1": 0.7443769495977672,
+        "bite_f1": 0.9424460431654677,
+        "true_bites": 139,
+        "predicted_bites": 139,
+        "bite_count_error": 0
+      },
+      "head_2min": {
+        "eating_f1": 0.8506650940305353,
+        "drinking_f1": 0.7965941343424787,
+        "bite_f1": 0.926829268292683,
+        "true_bites": 139,
+        "predicted_bites": 148,
+        "bite_count_error": 9
+      },
+      "all_2min": {
+        "eating_f1": 0.8372490950970713,
+        "drinking_f1": 0.8161955691367456,
+        "bite_f1": 0.942857142857143,
+        "true_bites": 139,
+        "predicted_bites": 141,
+        "bite_count_error": 2
+      },
+      "head_5min": {
+        "eating_f1": 0.8502450980392158,
+        "drinking_f1": 0.8647488192357236,
+        "bite_f1": 0.8976897689768977,
+        "true_bites": 139,
+        "predicted_bites": 164,
+        "bite_count_error": 25
+      },
+      "all_5min": {
+        "eating_f1": 0.8292746792354019,
+        "drinking_f1": 0.860672068003719,
+        "bite_f1": 0.9140893470790378,
+        "true_bites": 139,
+        "predicted_bites": 152,
+        "bite_count_error": 13
+      }
+    },
+    {
+      "fold": 0,
+      "participant_id": 30,
+      "normalization_file": "fold_0/normalization.json",
+      "adapt_start_seconds": 10.375,
+      "scored_from_seconds": 310.375,
+      "base": {
+        "eating_f1": 0.7001021932238031,
+        "drinking_f1": 0.8405141388174808,
+        "bite_f1": 0.8747591522157997,
+        "true_bites": 283,
+        "predicted_bites": 236,
+        "bite_count_error": 47
+      },
+      "head_1min": {
+        "eating_f1": 0.6619084034327471,
+        "drinking_f1": 0.8373540856031129,
+        "bite_f1": 0.851145038167939,
+        "true_bites": 283,
+        "predicted_bites": 241,
+        "bite_count_error": 42
+      },
+      "all_1min": {
+        "eating_f1": 0.6586540510591143,
+        "drinking_f1": 0.8543061133422579,
+        "bite_f1": 0.8349900596421471,
+        "true_bites": 283,
+        "predicted_bites": 220,
+        "bite_count_error": 63
+      },
+      "head_2min": {
+        "eating_f1": 0.6687423738797493,
+        "drinking_f1": 0.8367784931661584,
+        "bite_f1": 0.8560460652591171,
+        "true_bites": 283,
+        "predicted_bites": 238,
+        "bite_count_error": 45
+      },
+      "all_2min": {
+        "eating_f1": 0.6506117192530586,
+        "drinking_f1": 0.8570155902004454,
+        "bite_f1": 0.8362919132149901,
+        "true_bites": 283,
+        "predicted_bites": 224,
+        "bite_count_error": 59
+      },
+      "head_5min": {
+        "eating_f1": 0.7578324394303682,
+        "drinking_f1": 0.8901623686723974,
+        "bite_f1": 0.8892794376098417,
+        "true_bites": 283,
+        "predicted_bites": 286,
+        "bite_count_error": 3
+      },
+      "all_5min": {
+        "eating_f1": 0.7699423662861128,
+        "drinking_f1": 0.884945876576275,
+        "bite_f1": 0.8909090909090909,
+        "true_bites": 283,
+        "predicted_bites": 267,
+        "bite_count_error": 16
+      }
+    },
+    {
+      "fold": 0,
+      "participant_id": 32,
+      "normalization_file": "fold_0/normalization.json",
+      "adapt_start_seconds": 451.25,
+      "scored_from_seconds": 751.25,
+      "base": {
+        "eating_f1": 0.8116980005968368,
+        "drinking_f1": 0.8962134588973906,
+        "bite_f1": 0.9393939393939394,
+        "true_bites": 131,
+        "predicted_bites": 133,
+        "bite_count_error": 2
+      },
+      "head_1min": {
+        "eating_f1": 0.8251426624648668,
+        "drinking_f1": 0.9018588846691985,
+        "bite_f1": 0.9629629629629629,
+        "true_bites": 131,
+        "predicted_bites": 139,
+        "bite_count_error": 8
+      },
+      "all_1min": {
+        "eating_f1": 0.8061251430080085,
+        "drinking_f1": 0.907327141382869,
+        "bite_f1": 0.9694656488549618,
+        "true_bites": 131,
+        "predicted_bites": 131,
+        "bite_count_error": 0
+      },
+      "head_2min": {
+        "eating_f1": 0.8283043620859298,
+        "drinking_f1": 0.9055690072639225,
+        "bite_f1": 0.9594095940959411,
+        "true_bites": 131,
+        "predicted_bites": 140,
+        "bite_count_error": 9
+      },
+      "all_2min": {
+        "eating_f1": 0.7915708812260537,
+        "drinking_f1": 0.9347646573080098,
+        "bite_f1": 0.917562724014337,
+        "true_bites": 131,
+        "predicted_bites": 148,
+        "bite_count_error": 17
+      },
+      "head_5min": {
+        "eating_f1": 0.8276735533919101,
+        "drinking_f1": 0.902127659574468,
+        "bite_f1": 0.9446494464944649,
+        "true_bites": 131,
+        "predicted_bites": 140,
+        "bite_count_error": 9
+      },
+      "all_5min": {
+        "eating_f1": 0.7962002075516884,
+        "drinking_f1": 0.9214703425229741,
+        "bite_f1": 0.9117647058823528,
+        "true_bites": 131,
+        "predicted_bites": 141,
+        "bite_count_error": 10
+      }
+    },
+    {
+      "fold": 1,
+      "participant_id": 0,
+      "normalization_file": "fold_1/normalization.json",
+      "adapt_start_seconds": 5588.9375,
+      "scored_from_seconds": 5888.9375,
+      "base": {
+        "eating_f1": 0.5819454163750875,
+        "drinking_f1": 0.7874720357941835,
+        "bite_f1": 0.7179487179487181,
+        "true_bites": 67,
+        "predicted_bites": 50,
+        "bite_count_error": 17
+      },
+      "head_1min": {
+        "eating_f1": 0.5695899431307991,
+        "drinking_f1": 0.6844166014095536,
+        "bite_f1": 0.7387387387387387,
+        "true_bites": 67,
+        "predicted_bites": 44,
+        "bite_count_error": 23
+      },
+      "all_1min": {
+        "eating_f1": 0.6228206945428775,
+        "drinking_f1": 0.791283622744297,
+        "bite_f1": 0.7433628318584071,
+        "true_bites": 67,
+        "predicted_bites": 46,
+        "bite_count_error": 21
+      },
+      "head_2min": {
+        "eating_f1": 0.5985381700054142,
+        "drinking_f1": 0.7205061406773353,
+        "bite_f1": 0.7040000000000001,
+        "true_bites": 67,
+        "predicted_bites": 58,
+        "bite_count_error": 9
+      },
+      "all_2min": {
+        "eating_f1": 0.6317524727364952,
+        "drinking_f1": 0.78743961352657,
+        "bite_f1": 0.7040000000000001,
+        "true_bites": 67,
+        "predicted_bites": 58,
+        "bite_count_error": 9
+      },
+      "head_5min": {
+        "eating_f1": 0.5912270960577457,
+        "drinking_f1": 0.5691713483146067,
+        "bite_f1": 0.574712643678161,
+        "true_bites": 67,
+        "predicted_bites": 107,
+        "bite_count_error": 40
+      },
+      "all_5min": {
+        "eating_f1": 0.6218665411321642,
+        "drinking_f1": 0.7069004782509678,
+        "bite_f1": 0.6438356164383561,
+        "true_bites": 67,
+        "predicted_bites": 79,
+        "bite_count_error": 12
+      }
+    },
+    {
+      "fold": 1,
+      "participant_id": 4,
+      "normalization_file": "fold_1/normalization.json",
+      "adapt_start_seconds": 8703.6875,
+      "scored_from_seconds": 9003.6875,
+      "base": {
+        "eating_f1": 0.23668057942548487,
+        "drinking_f1": 0.8405687203791469,
+        "bite_f1": 0.40625,
+        "true_bites": 142,
+        "predicted_bites": 50,
+        "bite_count_error": 92
+      },
+      "head_1min": {
+        "eating_f1": 0.5487112792622368,
+        "drinking_f1": 0.7882828282828284,
+        "bite_f1": 0.5770750988142292,
+        "true_bites": 142,
+        "predicted_bites": 111,
+        "bite_count_error": 31
+      },
+      "all_1min": {
+        "eating_f1": 0.5853889943074003,
+        "drinking_f1": 0.8061769946545237,
+        "bite_f1": 0.616,
+        "true_bites": 142,
+        "predicted_bites": 108,
+        "bite_count_error": 34
+      },
+      "head_2min": {
+        "eating_f1": 0.5880800527820541,
+        "drinking_f1": 0.7912308930008045,
+        "bite_f1": 0.5963636363636363,
+        "true_bites": 142,
+        "predicted_bites": 133,
+        "bite_count_error": 9
+      },
+      "all_2min": {
+        "eating_f1": 0.6895800785873218,
+        "drinking_f1": 0.8759875068895829,
+        "bite_f1": 0.5808580858085809,
+        "true_bites": 142,
+        "predicted_bites": 161,
+        "bite_count_error": 19
+      },
+      "head_5min": {
+        "eating_f1": 0.5475560081466395,
+        "drinking_f1": 0.4609395276407994,
+        "bite_f1": 0.5274725274725275,
+        "true_bites": 142,
+        "predicted_bites": 222,
+        "bite_count_error": 80
+      },
+      "all_5min": {
+        "eating_f1": 0.5804608467590858,
+        "drinking_f1": 0.6681386619562817,
+        "bite_f1": 0.5013927576601672,
+        "true_bites": 142,
+        "predicted_bites": 217,
+        "bite_count_error": 75
+      }
+    },
+    {
+      "fold": 1,
+      "participant_id": 14,
+      "normalization_file": "fold_1/normalization.json",
+      "adapt_start_seconds": 11776.8125,
+      "scored_from_seconds": 12076.8125,
+      "base": {
+        "eating_f1": 0.6766833611574847,
+        "drinking_f1": 0.9292811221507892,
+        "bite_f1": 0.8073394495412843,
+        "true_bites": 48,
+        "predicted_bites": 61,
+        "bite_count_error": 13
+      },
+      "head_1min": {
+        "eating_f1": 0.7205849767338799,
+        "drinking_f1": 0.9212121212121211,
+        "bite_f1": 0.822429906542056,
+        "true_bites": 48,
+        "predicted_bites": 59,
+        "bite_count_error": 11
+      },
+      "all_1min": {
+        "eating_f1": 0.7266713914481456,
+        "drinking_f1": 0.9316846986089645,
+        "bite_f1": 0.8333333333333334,
+        "true_bites": 48,
+        "predicted_bites": 48,
+        "bite_count_error": 0
+      },
+      "head_2min": {
+        "eating_f1": 0.7140939597315435,
+        "drinking_f1": 0.9113132461625923,
+        "bite_f1": 0.8113207547169813,
+        "true_bites": 48,
+        "predicted_bites": 58,
+        "bite_count_error": 10
+      },
+      "all_2min": {
+        "eating_f1": 0.729680179262579,
+        "drinking_f1": 0.9083991805677495,
+        "bite_f1": 0.8141592920353983,
+        "true_bites": 48,
+        "predicted_bites": 65,
+        "bite_count_error": 17
+      },
+      "head_5min": {
+        "eating_f1": 0.47449484244736473,
+        "drinking_f1": 0.9378663540445487,
+        "bite_f1": 0.4519230769230769,
+        "true_bites": 48,
+        "predicted_bites": 160,
+        "bite_count_error": 112
+      },
+      "all_5min": {
+        "eating_f1": 0.6974063400576368,
+        "drinking_f1": 0.8608195055875381,
+        "bite_f1": 0.7627118644067797,
+        "true_bites": 48,
+        "predicted_bites": 70,
+        "bite_count_error": 22
+      }
+    },
+    {
+      "fold": 1,
+      "participant_id": 17,
+      "normalization_file": "fold_1/normalization.json",
+      "adapt_start_seconds": 20547.5625,
+      "scored_from_seconds": 20847.5625,
+      "base": {
+        "eating_f1": 0.801572444777237,
+        "drinking_f1": 0.9090909090909092,
+        "bite_f1": 0.9074074074074074,
+        "true_bites": 58,
+        "predicted_bites": 50,
+        "bite_count_error": 8
+      },
+      "head_1min": {
+        "eating_f1": 0.7960179582276011,
+        "drinking_f1": 0.7743902439024389,
+        "bite_f1": 0.9189189189189189,
+        "true_bites": 58,
+        "predicted_bites": 53,
+        "bite_count_error": 5
+      },
+      "all_1min": {
+        "eating_f1": 0.7745596868884541,
+        "drinking_f1": 0.8852459016393442,
+        "bite_f1": 0.897196261682243,
+        "true_bites": 58,
+        "predicted_bites": 49,
+        "bite_count_error": 9
+      },
+      "head_2min": {
+        "eating_f1": 0.8131378734459084,
+        "drinking_f1": 0.785498489425982,
+        "bite_f1": 0.9107142857142858,
+        "true_bites": 58,
+        "predicted_bites": 54,
+        "bite_count_error": 4
+      },
+      "all_2min": {
+        "eating_f1": 0.8022577610536219,
+        "drinking_f1": 0.9234828496042216,
+        "bite_f1": 0.9380530973451328,
+        "true_bites": 58,
+        "predicted_bites": 55,
+        "bite_count_error": 3
+      },
+      "head_5min": {
+        "eating_f1": 0.7223862047537672,
+        "drinking_f1": 0.4538461538461539,
+        "bite_f1": 0.7482993197278911,
+        "true_bites": 58,
+        "predicted_bites": 89,
+        "bite_count_error": 31
+      },
+      "all_5min": {
+        "eating_f1": 0.7020142180094787,
+        "drinking_f1": 0.9078014184397162,
+        "bite_f1": 0.7346938775510203,
+        "true_bites": 58,
+        "predicted_bites": 89,
+        "bite_count_error": 31
+      }
+    },
+    {
+      "fold": 1,
+      "participant_id": 29,
+      "normalization_file": "fold_1/normalization.json",
+      "adapt_start_seconds": 5.375,
+      "scored_from_seconds": 305.375,
+      "base": {
+        "eating_f1": 0.6290950527015479,
+        "drinking_f1": 0.8354091124073781,
+        "bite_f1": 0.8164948453608248,
+        "true_bites": 274,
+        "predicted_bites": 211,
+        "bite_count_error": 63
+      },
+      "head_1min": {
+        "eating_f1": 0.5650882950461009,
+        "drinking_f1": 0.8259626702539095,
+        "bite_f1": 0.7820512820512819,
+        "true_bites": 274,
+        "predicted_bites": 194,
+        "bite_count_error": 80
+      },
+      "all_1min": {
+        "eating_f1": 0.5210434020166594,
+        "drinking_f1": 0.8286252354048964,
+        "bite_f1": 0.7002288329519452,
+        "true_bites": 274,
+        "predicted_bites": 163,
+        "bite_count_error": 111
+      },
+      "head_2min": {
+        "eating_f1": 0.6693553853453535,
+        "drinking_f1": 0.8418294023163412,
+        "bite_f1": 0.75,
+        "true_bites": 274,
+        "predicted_bites": 246,
+        "bite_count_error": 28
+      },
+      "all_2min": {
+        "eating_f1": 0.6644418030538539,
+        "drinking_f1": 0.8360669526453024,
+        "bite_f1": 0.8560311284046692,
+        "true_bites": 274,
+        "predicted_bites": 240,
+        "bite_count_error": 34
+      },
+      "head_5min": {
+        "eating_f1": 0.7137252226126709,
+        "drinking_f1": 0.8624411846111265,
+        "bite_f1": 0.7697368421052632,
+        "true_bites": 274,
+        "predicted_bites": 334,
+        "bite_count_error": 60
+      },
+      "all_5min": {
+        "eating_f1": 0.762108705809064,
+        "drinking_f1": 0.8907717811751704,
+        "bite_f1": 0.8936170212765957,
+        "true_bites": 274,
+        "predicted_bites": 290,
+        "bite_count_error": 16
+      }
+    },
+    {
+      "fold": 2,
+      "participant_id": 7,
+      "normalization_file": "fold_2/normalization.json",
+      "adapt_start_seconds": 11279.125,
+      "scored_from_seconds": 11579.125,
+      "base": {
+        "eating_f1": 0.2631865144100054,
+        "drinking_f1": 0.8409703504043127,
+        "bite_f1": 0.53125,
+        "true_bites": 46,
+        "predicted_bites": 18,
+        "bite_count_error": 28
+      },
+      "head_1min": {
+        "eating_f1": 0.6803238063770032,
+        "drinking_f1": 0.826056826056826,
+        "bite_f1": 0.7659574468085107,
+        "true_bites": 46,
+        "predicted_bites": 48,
+        "bite_count_error": 2
+      },
+      "all_1min": {
+        "eating_f1": 0.7312875466796558,
+        "drinking_f1": 0.7766405779650812,
+        "bite_f1": 0.8712871287128713,
+        "true_bites": 46,
+        "predicted_bites": 55,
+        "bite_count_error": 9
+      },
+      "head_2min": {
+        "eating_f1": 0.6797123264759993,
+        "drinking_f1": 0.820476858345021,
+        "bite_f1": 0.7872340425531915,
+        "true_bites": 46,
+        "predicted_bites": 48,
+        "bite_count_error": 2
+      },
+      "all_2min": {
+        "eating_f1": 0.7380838514267495,
+        "drinking_f1": 0.8314899154196487,
+        "bite_f1": 0.8653846153846154,
+        "true_bites": 46,
+        "predicted_bites": 58,
+        "bite_count_error": 12
+      },
+      "head_5min": {
+        "eating_f1": 0.699619771863118,
+        "drinking_f1": 0.6517457475380483,
+        "bite_f1": 0.7339449541284404,
+        "true_bites": 46,
+        "predicted_bites": 63,
+        "bite_count_error": 17
+      },
+      "all_5min": {
+        "eating_f1": 0.760103459424507,
+        "drinking_f1": 0.7896774193548386,
+        "bite_f1": 0.8686868686868686,
+        "true_bites": 46,
+        "predicted_bites": 53,
+        "bite_count_error": 7
+      }
+    },
+    {
+      "fold": 2,
+      "participant_id": 18,
+      "normalization_file": "fold_2/normalization.json",
+      "adapt_start_seconds": 13121.25,
+      "scored_from_seconds": 13421.25,
+      "base": {
+        "eating_f1": 0.672182596291013,
+        "drinking_f1": 0.9602446483180428,
+        "bite_f1": 0.8275862068965517,
+        "true_bites": 32,
+        "predicted_bites": 26,
+        "bite_count_error": 6
+      },
+      "head_1min": {
+        "eating_f1": 0.7287729571466596,
+        "drinking_f1": 0.9493670886075949,
+        "bite_f1": 0.84375,
+        "true_bites": 32,
+        "predicted_bites": 32,
+        "bite_count_error": 0
+      },
+      "all_1min": {
+        "eating_f1": 0.7316657191586129,
+        "drinking_f1": 0.9501557632398755,
+        "bite_f1": 0.90625,
+        "true_bites": 32,
+        "predicted_bites": 32,
+        "bite_count_error": 0
+      },
+      "head_2min": {
+        "eating_f1": 0.7133256083429895,
+        "drinking_f1": 0.9548989113530325,
+        "bite_f1": 0.7941176470588235,
+        "true_bites": 32,
+        "predicted_bites": 36,
+        "bite_count_error": 4
+      },
+      "all_2min": {
+        "eating_f1": 0.739434793881255,
+        "drinking_f1": 0.9596273291925466,
+        "bite_f1": 0.8857142857142857,
+        "true_bites": 32,
+        "predicted_bites": 38,
+        "bite_count_error": 6
+      },
+      "head_5min": {
+        "eating_f1": 0.7501820830298617,
+        "drinking_f1": 0.6504065040650406,
+        "bite_f1": 0.8648648648648648,
+        "true_bites": 32,
+        "predicted_bites": 42,
+        "bite_count_error": 10
+      },
+      "all_5min": {
+        "eating_f1": 0.7173970086591446,
+        "drinking_f1": 0.94770206022187,
+        "bite_f1": 0.7894736842105263,
+        "true_bites": 32,
+        "predicted_bites": 44,
+        "bite_count_error": 12
+      }
+    },
+    {
+      "fold": 2,
+      "participant_id": 23,
+      "normalization_file": "fold_2/normalization.json",
+      "adapt_start_seconds": 12.625,
+      "scored_from_seconds": 312.625,
+      "base": {
+        "eating_f1": 0.5511657287240151,
+        "drinking_f1": 0.8178269355888094,
+        "bite_f1": 0.7666666666666667,
+        "true_bites": 179,
+        "predicted_bites": 121,
+        "bite_count_error": 58
+      },
+      "head_1min": {
+        "eating_f1": 0.7235005658242172,
+        "drinking_f1": 0.7739583333333333,
+        "bite_f1": 0.817391304347826,
+        "true_bites": 179,
+        "predicted_bites": 166,
+        "bite_count_error": 13
+      },
+      "all_1min": {
+        "eating_f1": 0.7594229874360169,
+        "drinking_f1": 0.8360577686081574,
+        "bite_f1": 0.8901408450704225,
+        "true_bites": 179,
+        "predicted_bites": 176,
+        "bite_count_error": 3
+      },
+      "head_2min": {
+        "eating_f1": 0.7285720706548608,
+        "drinking_f1": 0.8008774890313871,
+        "bite_f1": 0.8294117647058822,
+        "true_bites": 179,
+        "predicted_bites": 161,
+        "bite_count_error": 18
+      },
+      "all_2min": {
+        "eating_f1": 0.7881873727087577,
+        "drinking_f1": 0.8332791680207995,
+        "bite_f1": 0.8787061994609164,
+        "true_bites": 179,
+        "predicted_bites": 192,
+        "bite_count_error": 13
+      },
+      "head_5min": {
+        "eating_f1": 0.7328883545458316,
+        "drinking_f1": 0.6810616284300494,
+        "bite_f1": 0.7836538461538463,
+        "true_bites": 179,
+        "predicted_bites": 237,
+        "bite_count_error": 58
+      },
+      "all_5min": {
+        "eating_f1": 0.7533635857017752,
+        "drinking_f1": 0.6473888649115235,
+        "bite_f1": 0.7887323943661971,
+        "true_bites": 179,
+        "predicted_bites": 247,
+        "bite_count_error": 68
+      }
+    },
+    {
+      "fold": 2,
+      "participant_id": 28,
+      "normalization_file": "fold_2/normalization.json",
+      "adapt_start_seconds": 4.0,
+      "scored_from_seconds": 304.0,
+      "base": {
+        "eating_f1": 0.5125590879599593,
+        "drinking_f1": 0.617283950617284,
+        "bite_f1": 0.6885245901639344,
+        "true_bites": 148,
+        "predicted_bites": 96,
+        "bite_count_error": 52
+      },
+      "head_1min": {
+        "eating_f1": 0.5214508949711147,
+        "drinking_f1": 0.6048122493620124,
+        "bite_f1": 0.7171314741035857,
+        "true_bites": 148,
+        "predicted_bites": 103,
+        "bite_count_error": 45
+      },
+      "all_1min": {
+        "eating_f1": 0.5221991309276403,
+        "drinking_f1": 0.5779340984820437,
+        "bite_f1": 0.75,
+        "true_bites": 148,
+        "predicted_bites": 100,
+        "bite_count_error": 48
+      },
+      "head_2min": {
+        "eating_f1": 0.5665607344632769,
+        "drinking_f1": 0.5026025400791172,
+        "bite_f1": 0.7596899224806202,
+        "true_bites": 148,
+        "predicted_bites": 110,
+        "bite_count_error": 38
+      },
+      "all_2min": {
+        "eating_f1": 0.485013113525665,
+        "drinking_f1": 0.5744058500914077,
+        "bite_f1": 0.6666666666666665,
+        "true_bites": 148,
+        "predicted_bites": 86,
+        "bite_count_error": 62
+      },
+      "head_5min": {
+        "eating_f1": 0.5867463526103006,
+        "drinking_f1": 0.2967327262988752,
+        "bite_f1": 0.8248175182481752,
+        "true_bites": 148,
+        "predicted_bites": 126,
+        "bite_count_error": 22
+      },
+      "all_5min": {
+        "eating_f1": 0.5576214856732238,
+        "drinking_f1": 0.4558889386475594,
+        "bite_f1": 0.7596899224806202,
+        "true_bites": 148,
+        "predicted_bites": 110,
+        "bite_count_error": 38
+      }
+    },
+    {
+      "fold": 2,
+      "participant_id": 33,
+      "normalization_file": "fold_2/normalization.json",
+      "adapt_start_seconds": 1514.375,
+      "scored_from_seconds": 1814.375,
+      "base": {
+        "eating_f1": 0.44862817127769494,
+        "drinking_f1": 0.7744810900292882,
+        "bite_f1": 0.6134969325153374,
+        "true_bites": 107,
+        "predicted_bites": 56,
+        "bite_count_error": 51
+      },
+      "head_1min": {
+        "eating_f1": 0.6039022542148135,
+        "drinking_f1": 0.7645307443365695,
+        "bite_f1": 0.75,
+        "true_bites": 107,
+        "predicted_bites": 85,
+        "bite_count_error": 22
+      },
+      "all_1min": {
+        "eating_f1": 0.5739639003730967,
+        "drinking_f1": 0.7965116279069767,
+        "bite_f1": 0.7684210526315789,
+        "true_bites": 107,
+        "predicted_bites": 83,
+        "bite_count_error": 24
+      },
+      "head_2min": {
+        "eating_f1": 0.6282732447817837,
+        "drinking_f1": 0.8330676383511728,
+        "bite_f1": 0.75,
+        "true_bites": 107,
+        "predicted_bites": 85,
+        "bite_count_error": 22
+      },
+      "all_2min": {
+        "eating_f1": 0.5998097050428164,
+        "drinking_f1": 0.8616546515619635,
+        "bite_f1": 0.7425742574257426,
+        "true_bites": 107,
+        "predicted_bites": 95,
+        "bite_count_error": 12
+      },
+      "head_5min": {
+        "eating_f1": 0.6191487397285569,
+        "drinking_f1": 0.8502685765443151,
+        "bite_f1": 0.728110599078341,
+        "true_bites": 107,
+        "predicted_bites": 110,
+        "bite_count_error": 3
+      },
+      "all_5min": {
+        "eating_f1": 0.6035941808500522,
+        "drinking_f1": 0.8649264789695658,
+        "bite_f1": 0.77,
+        "true_bites": 107,
+        "predicted_bites": 93,
+        "bite_count_error": 14
+      }
+    },
+    {
+      "fold": 3,
+      "participant_id": 2,
+      "normalization_file": "fold_3/normalization.json",
+      "adapt_start_seconds": 11339.8125,
+      "scored_from_seconds": 11639.8125,
+      "base": {
+        "eating_f1": 0.6249054701285606,
+        "drinking_f1": 0.1061180292365999,
+        "bite_f1": 0.8173913043478261,
+        "true_bites": 58,
+        "predicted_bites": 57,
+        "bite_count_error": 1
+      },
+      "head_1min": {
+        "eating_f1": 0.6547533952823446,
+        "drinking_f1": 0.14860681114551083,
+        "bite_f1": 0.6891891891891893,
+        "true_bites": 58,
+        "predicted_bites": 90,
+        "bite_count_error": 32
+      },
+      "all_1min": {
+        "eating_f1": 0.6266528688053351,
+        "drinking_f1": 0.09146681539319576,
+        "bite_f1": 0.7153284671532847,
+        "true_bites": 58,
+        "predicted_bites": 79,
+        "bite_count_error": 21
+      },
+      "head_2min": {
+        "eating_f1": 0.6551830206090434,
+        "drinking_f1": 0.14891416752843847,
+        "bite_f1": 0.6754966887417218,
+        "true_bites": 58,
+        "predicted_bites": 93,
+        "bite_count_error": 35
+      },
+      "all_2min": {
+        "eating_f1": 0.6401786763841543,
+        "drinking_f1": 0.1207464324917673,
+        "bite_f1": 0.784,
+        "true_bites": 58,
+        "predicted_bites": 67,
+        "bite_count_error": 9
+      },
+      "head_5min": {
+        "eating_f1": 0.5893271461716937,
+        "drinking_f1": 0.11727078891257996,
+        "bite_f1": 0.5909090909090909,
+        "true_bites": 58,
+        "predicted_bites": 118,
+        "bite_count_error": 60
+      },
+      "all_5min": {
+        "eating_f1": 0.5998868138087153,
+        "drinking_f1": 0.06485234510712219,
+        "bite_f1": 0.7343749999999999,
+        "true_bites": 58,
+        "predicted_bites": 70,
+        "bite_count_error": 12
+      }
+    },
+    {
+      "fold": 3,
+      "participant_id": 12,
+      "normalization_file": "fold_3/normalization.json",
+      "adapt_start_seconds": 5318.3125,
+      "scored_from_seconds": 5618.3125,
+      "base": {
+        "eating_f1": 0.5921620431527962,
+        "drinking_f1": 0.771703056768559,
+        "bite_f1": 0.6588235294117647,
+        "true_bites": 115,
+        "predicted_bites": 140,
+        "bite_count_error": 25
+      },
+      "head_1min": {
+        "eating_f1": 0.43802228412256267,
+        "drinking_f1": 0.6452938758734073,
+        "bite_f1": 0.44507042253521134,
+        "true_bites": 115,
+        "predicted_bites": 240,
+        "bite_count_error": 125
+      },
+      "all_1min": {
+        "eating_f1": 0.4032789088221461,
+        "drinking_f1": 0.7319164802386279,
+        "bite_f1": 0.4213649851632047,
+        "true_bites": 115,
+        "predicted_bites": 222,
+        "bite_count_error": 107
+      },
+      "head_2min": {
+        "eating_f1": 0.4914968947704451,
+        "drinking_f1": 0.6471074380165289,
+        "bite_f1": 0.5354838709677419,
+        "true_bites": 115,
+        "predicted_bites": 195,
+        "bite_count_error": 80
+      },
+      "all_2min": {
+        "eating_f1": 0.4035343709468223,
+        "drinking_f1": 0.49916087269239995,
+        "bite_f1": 0.4089219330855019,
+        "true_bites": 115,
+        "predicted_bites": 154,
+        "bite_count_error": 39
+      },
+      "head_5min": {
+        "eating_f1": 0.46812206844634896,
+        "drinking_f1": 0.24038461538461542,
+        "bite_f1": 0.5212464589235127,
+        "true_bites": 115,
+        "predicted_bites": 238,
+        "bite_count_error": 123
+      },
+      "all_5min": {
+        "eating_f1": 0.40573515005788585,
+        "drinking_f1": 0.2610396869759642,
+        "bite_f1": 0.42918454935622313,
+        "true_bites": 115,
+        "predicted_bites": 118,
+        "bite_count_error": 3
+      }
+    },
+    {
+      "fold": 3,
+      "participant_id": 16,
+      "normalization_file": "fold_3/normalization.json",
+      "adapt_start_seconds": 35111.875,
+      "scored_from_seconds": 35411.875,
+      "base": {
+        "eating_f1": 0.8338141950375072,
+        "drinking_f1": 0.9585492227979274,
+        "bite_f1": 0.9041095890410958,
+        "true_bites": 37,
+        "predicted_bites": 36,
+        "bite_count_error": 1
+      },
+      "head_1min": {
+        "eating_f1": 0.8535966149506348,
+        "drinking_f1": 0.89196675900277,
+        "bite_f1": 0.9066666666666667,
+        "true_bites": 37,
+        "predicted_bites": 38,
+        "bite_count_error": 1
+      },
+      "all_1min": {
+        "eating_f1": 0.8888888888888888,
+        "drinking_f1": 0.9503916449086162,
+        "bite_f1": 0.9444444444444445,
+        "true_bites": 37,
+        "predicted_bites": 35,
+        "bite_count_error": 2
+      },
+      "head_2min": {
+        "eating_f1": 0.8394320043691972,
+        "drinking_f1": 0.9501312335958005,
+        "bite_f1": 0.8974358974358975,
+        "true_bites": 37,
+        "predicted_bites": 41,
+        "bite_count_error": 4
+      },
+      "all_2min": {
+        "eating_f1": 0.8861834654586638,
+        "drinking_f1": 0.9558441558441559,
+        "bite_f1": 0.9459459459459459,
+        "true_bites": 37,
+        "predicted_bites": 37,
+        "bite_count_error": 0
+      },
+      "head_5min": {
+        "eating_f1": 0.8112470710752407,
+        "drinking_f1": 0.9560723514211886,
+        "bite_f1": 0.8235294117647058,
+        "true_bites": 37,
+        "predicted_bites": 48,
+        "bite_count_error": 11
+      },
+      "all_5min": {
+        "eating_f1": 0.8701508620689655,
+        "drinking_f1": 0.984848484848485,
+        "bite_f1": 0.875,
+        "true_bites": 37,
+        "predicted_bites": 43,
+        "bite_count_error": 6
+      }
+    },
+    {
+      "fold": 3,
+      "participant_id": 25,
+      "normalization_file": "fold_3/normalization.json",
+      "adapt_start_seconds": 38.5625,
+      "scored_from_seconds": 338.5625,
+      "base": {
+        "eating_f1": 0.7022625851405309,
+        "drinking_f1": 0.6731745411948459,
+        "bite_f1": 0.8085106382978724,
+        "true_bites": 138,
+        "predicted_bites": 144,
+        "bite_count_error": 6
+      },
+      "head_1min": {
+        "eating_f1": 0.7051535521286411,
+        "drinking_f1": 0.7191011235955056,
+        "bite_f1": 0.7803278688524591,
+        "true_bites": 138,
+        "predicted_bites": 167,
+        "bite_count_error": 29
+      },
+      "all_1min": {
+        "eating_f1": 0.6602981876618159,
+        "drinking_f1": 0.628668171557562,
+        "bite_f1": 0.7890625000000001,
+        "true_bites": 138,
+        "predicted_bites": 118,
+        "bite_count_error": 20
+      },
+      "head_2min": {
+        "eating_f1": 0.6493548387096774,
+        "drinking_f1": 0.7269267364414843,
+        "bite_f1": 0.7225806451612903,
+        "true_bites": 138,
+        "predicted_bites": 172,
+        "bite_count_error": 34
+      },
+      "all_2min": {
+        "eating_f1": 0.7088233118852156,
+        "drinking_f1": 0.6186968838526913,
+        "bite_f1": 0.8197879858657243,
+        "true_bites": 138,
+        "predicted_bites": 145,
+        "bite_count_error": 7
+      },
+      "head_5min": {
+        "eating_f1": 0.673847043515975,
+        "drinking_f1": 0.6144372220321587,
+        "bite_f1": 0.7621951219512195,
+        "true_bites": 138,
+        "predicted_bites": 190,
+        "bite_count_error": 52
+      },
+      "all_5min": {
+        "eating_f1": 0.6736214605067063,
+        "drinking_f1": 0.6418955304254174,
+        "bite_f1": 0.7423312883435582,
+        "true_bites": 138,
+        "predicted_bites": 188,
+        "bite_count_error": 50
+      }
+    },
+    {
+      "fold": 3,
+      "participant_id": 31,
+      "normalization_file": "fold_3/normalization.json",
+      "adapt_start_seconds": 15505.3125,
+      "scored_from_seconds": 15805.3125,
+      "base": {
+        "eating_f1": 0.8161182001343181,
+        "drinking_f1": 0.7648634172469203,
+        "bite_f1": 0.8943089430894309,
+        "true_bites": 55,
+        "predicted_bites": 68,
+        "bite_count_error": 13
+      },
+      "head_1min": {
+        "eating_f1": 0.7727895819054147,
+        "drinking_f1": 0.23447204968944102,
+        "bite_f1": 0.9107142857142856,
+        "true_bites": 55,
+        "predicted_bites": 57,
+        "bite_count_error": 2
+      },
+      "all_1min": {
+        "eating_f1": 0.7795046968403074,
+        "drinking_f1": 0.5117493472584856,
+        "bite_f1": 0.9074074074074073,
+        "true_bites": 55,
+        "predicted_bites": 53,
+        "bite_count_error": 2
+      },
+      "head_2min": {
+        "eating_f1": 0.8166290686432485,
+        "drinking_f1": 0.3521739130434782,
+        "bite_f1": 0.9122807017543859,
+        "true_bites": 55,
+        "predicted_bites": 59,
+        "bite_count_error": 4
+      },
+      "all_2min": {
+        "eating_f1": 0.8162359283335977,
+        "drinking_f1": 0.5505403687221869,
+        "bite_f1": 0.8965517241379309,
+        "true_bites": 55,
+        "predicted_bites": 61,
+        "bite_count_error": 6
+      },
+      "head_5min": {
+        "eating_f1": 0.8177867902665121,
+        "drinking_f1": 0.1144278606965174,
+        "bite_f1": 0.8709677419354839,
+        "true_bites": 55,
+        "predicted_bites": 69,
+        "bite_count_error": 14
+      },
+      "all_5min": {
+        "eating_f1": 0.8079988812753461,
+        "drinking_f1": 0.5771392879450343,
+        "bite_f1": 0.8617886178861789,
+        "true_bites": 55,
+        "predicted_bites": 68,
+        "bite_count_error": 13
+      }
+    },
+    {
+      "fold": 4,
+      "participant_id": 8,
+      "normalization_file": "fold_4/normalization.json",
+      "adapt_start_seconds": 7241.4375,
+      "scored_from_seconds": 7541.4375,
+      "base": {
+        "eating_f1": 0.7284496368803283,
+        "drinking_f1": 0.8805139186295504,
+        "bite_f1": 0.907563025210084,
+        "true_bites": 115,
+        "predicted_bites": 123,
+        "bite_count_error": 8
+      },
+      "head_1min": {
+        "eating_f1": 0.7987035862749243,
+        "drinking_f1": 0.7872235872235872,
+        "bite_f1": 0.8907563025210083,
+        "true_bites": 115,
+        "predicted_bites": 123,
+        "bite_count_error": 8
+      },
+      "all_1min": {
+        "eating_f1": 0.8167446003117347,
+        "drinking_f1": 0.8678922616502779,
+        "bite_f1": 0.9339207048458149,
+        "true_bites": 115,
+        "predicted_bites": 112,
+        "bite_count_error": 3
+      },
+      "head_2min": {
+        "eating_f1": 0.7856124872751952,
+        "drinking_f1": 0.8463661453541858,
+        "bite_f1": 0.8524590163934427,
+        "true_bites": 115,
+        "predicted_bites": 129,
+        "bite_count_error": 14
+      },
+      "all_2min": {
+        "eating_f1": 0.7953418482344102,
+        "drinking_f1": 0.8769363166953529,
+        "bite_f1": 0.9012875536480687,
+        "true_bites": 115,
+        "predicted_bites": 118,
+        "bite_count_error": 3
+      },
+      "head_5min": {
+        "eating_f1": 0.8169116576917479,
+        "drinking_f1": 0.33893352812271726,
+        "bite_f1": 0.9067796610169492,
+        "true_bites": 115,
+        "predicted_bites": 121,
+        "bite_count_error": 6
+      },
+      "all_5min": {
+        "eating_f1": 0.8097706566132579,
+        "drinking_f1": 0.7920377160817181,
+        "bite_f1": 0.9162995594713658,
+        "true_bites": 115,
+        "predicted_bites": 112,
+        "bite_count_error": 3
+      }
+    },
+    {
+      "fold": 4,
+      "participant_id": 9,
+      "normalization_file": "fold_4/normalization.json",
+      "adapt_start_seconds": 11569.0625,
+      "scored_from_seconds": 11869.0625,
+      "base": {
+        "eating_f1": 0.5504782146652497,
+        "drinking_f1": 0.8598265895953757,
+        "bite_f1": 0.6666666666666666,
+        "true_bites": 80,
+        "predicted_bites": 79,
+        "bite_count_error": 1
+      },
+      "head_1min": {
+        "eating_f1": 0.5926305890399247,
+        "drinking_f1": 0.7972551466001246,
+        "bite_f1": 0.7015706806282724,
+        "true_bites": 80,
+        "predicted_bites": 111,
+        "bite_count_error": 31
+      },
+      "all_1min": {
+        "eating_f1": 0.606730484555413,
+        "drinking_f1": 0.8239700374531835,
+        "bite_f1": 0.6875000000000001,
+        "true_bites": 80,
+        "predicted_bites": 112,
+        "bite_count_error": 32
+      },
+      "head_2min": {
+        "eating_f1": 0.5895080278183223,
+        "drinking_f1": 0.7760290556900726,
+        "bite_f1": 0.6806282722513088,
+        "true_bites": 80,
+        "predicted_bites": 111,
+        "bite_count_error": 31
+      },
+      "all_2min": {
+        "eating_f1": 0.6025528597875864,
+        "drinking_f1": 0.8165024630541872,
+        "bite_f1": 0.6947368421052632,
+        "true_bites": 80,
+        "predicted_bites": 110,
+        "bite_count_error": 30
+      },
+      "head_5min": {
+        "eating_f1": 0.5952670470489196,
+        "drinking_f1": 0.6993534482758619,
+        "bite_f1": 0.6555555555555554,
+        "true_bites": 80,
+        "predicted_bites": 100,
+        "bite_count_error": 20
+      },
+      "all_5min": {
+        "eating_f1": 0.5808745111980093,
+        "drinking_f1": 0.8041488712629652,
+        "bite_f1": 0.717948717948718,
+        "true_bites": 80,
+        "predicted_bites": 76,
+        "bite_count_error": 4
+      }
+    },
+    {
+      "fold": 4,
+      "participant_id": 13,
+      "normalization_file": "fold_4/normalization.json",
+      "adapt_start_seconds": 6943.4375,
+      "scored_from_seconds": 7243.4375,
+      "base": {
+        "eating_f1": 0.5612052730696798,
+        "drinking_f1": 0.7365251430292081,
+        "bite_f1": 0.6363636363636364,
+        "true_bites": 87,
+        "predicted_bites": 67,
+        "bite_count_error": 20
+      },
+      "head_1min": {
+        "eating_f1": 0.579020382029666,
+        "drinking_f1": 0.69875,
+        "bite_f1": 0.6739130434782609,
+        "true_bites": 87,
+        "predicted_bites": 97,
+        "bite_count_error": 10
+      },
+      "all_1min": {
+        "eating_f1": 0.490067521283883,
+        "drinking_f1": 0.7373298580944108,
+        "bite_f1": 0.5205479452054794,
+        "true_bites": 87,
+        "predicted_bites": 132,
+        "bite_count_error": 45
+      },
+      "head_2min": {
+        "eating_f1": 0.572078734782114,
+        "drinking_f1": 0.6935052681239189,
+        "bite_f1": 0.6666666666666667,
+        "true_bites": 87,
+        "predicted_bites": 93,
+        "bite_count_error": 6
+      },
+      "all_2min": {
+        "eating_f1": 0.49237678761375725,
+        "drinking_f1": 0.7449439837043503,
+        "bite_f1": 0.5730337078651686,
+        "true_bites": 87,
+        "predicted_bites": 91,
+        "bite_count_error": 4
+      },
+      "head_5min": {
+        "eating_f1": 0.3782362459546926,
+        "drinking_f1": 0.487998487998488,
+        "bite_f1": 0.379182156133829,
+        "true_bites": 87,
+        "predicted_bites": 182,
+        "bite_count_error": 95
+      },
+      "all_5min": {
+        "eating_f1": 0.3657866443674591,
+        "drinking_f1": 0.560711793440335,
+        "bite_f1": 0.4705882352941177,
+        "true_bites": 87,
+        "predicted_bites": 100,
+        "bite_count_error": 13
+      }
+    },
+    {
+      "fold": 4,
+      "participant_id": 15,
+      "normalization_file": "fold_4/normalization.json",
+      "adapt_start_seconds": 10412.8125,
+      "scored_from_seconds": 10712.8125,
+      "base": {
+        "eating_f1": 0.6891685736079328,
+        "drinking_f1": 0.8778979907264296,
+        "bite_f1": 0.8091603053435116,
+        "true_bites": 59,
+        "predicted_bites": 72,
+        "bite_count_error": 13
+      },
+      "head_1min": {
+        "eating_f1": 0.6829723674383869,
+        "drinking_f1": 0.8873348873348874,
+        "bite_f1": 0.7746478873239436,
+        "true_bites": 59,
+        "predicted_bites": 83,
+        "bite_count_error": 24
+      },
+      "all_1min": {
+        "eating_f1": 0.7580101180438449,
+        "drinking_f1": 0.8923195677344655,
+        "bite_f1": 0.8527131782945736,
+        "true_bites": 59,
+        "predicted_bites": 70,
+        "bite_count_error": 11
+      },
+      "head_2min": {
+        "eating_f1": 0.7325051759834369,
+        "drinking_f1": 0.8876058506543496,
+        "bite_f1": 0.859375,
+        "true_bites": 59,
+        "predicted_bites": 69,
+        "bite_count_error": 10
+      },
+      "all_2min": {
+        "eating_f1": 0.7903225806451613,
+        "drinking_f1": 0.9064465408805031,
+        "bite_f1": 0.888888888888889,
+        "true_bites": 59,
+        "predicted_bites": 67,
+        "bite_count_error": 8
+      },
+      "head_5min": {
+        "eating_f1": 0.7038341158059469,
+        "drinking_f1": 0.8894941634241245,
+        "bite_f1": 0.7567567567567568,
+        "true_bites": 59,
+        "predicted_bites": 89,
+        "bite_count_error": 30
+      },
+      "all_5min": {
+        "eating_f1": 0.7445082129428063,
+        "drinking_f1": 0.8977812995245642,
+        "bite_f1": 0.8358208955223881,
+        "true_bites": 59,
+        "predicted_bites": 75,
+        "bite_count_error": 16
+      }
+    },
+    {
+      "fold": 4,
+      "participant_id": 26,
+      "normalization_file": "fold_4/normalization.json",
+      "adapt_start_seconds": 50.625,
+      "scored_from_seconds": 350.625,
+      "base": {
+        "eating_f1": 0.7252868795797042,
+        "drinking_f1": 0.82674381227901,
+        "bite_f1": 0.8267716535433071,
+        "true_bites": 117,
+        "predicted_bites": 137,
+        "bite_count_error": 20
+      },
+      "head_1min": {
+        "eating_f1": 0.7146489617177568,
+        "drinking_f1": 0.7966929725667043,
+        "bite_f1": 0.8384615384615384,
+        "true_bites": 117,
+        "predicted_bites": 143,
+        "bite_count_error": 26
+      },
+      "all_1min": {
+        "eating_f1": 0.7118856744510283,
+        "drinking_f1": 0.8418404025880661,
+        "bite_f1": 0.8359375,
+        "true_bites": 117,
+        "predicted_bites": 139,
+        "bite_count_error": 22
+      },
+      "head_2min": {
+        "eating_f1": 0.703433628318584,
+        "drinking_f1": 0.7586776859504131,
+        "bite_f1": 0.823076923076923,
+        "true_bites": 117,
+        "predicted_bites": 143,
+        "bite_count_error": 26
+      },
+      "all_2min": {
+        "eating_f1": 0.6877136829853786,
+        "drinking_f1": 0.7048820625342842,
+        "bite_f1": 0.819672131147541,
+        "true_bites": 117,
+        "predicted_bites": 127,
+        "bite_count_error": 10
+      },
+      "head_5min": {
+        "eating_f1": 0.6274632467938692,
+        "drinking_f1": 0.6365698729582577,
+        "bite_f1": 0.6945337620578779,
+        "true_bites": 117,
+        "predicted_bites": 194,
+        "bite_count_error": 77
+      },
+      "all_5min": {
+        "eating_f1": 0.6395978849794374,
+        "drinking_f1": 0.6324376199616123,
+        "bite_f1": 0.7453874538745388,
+        "true_bites": 117,
+        "predicted_bites": 154,
+        "bite_count_error": 37
+      }
+    },
+    {
+      "fold": 5,
+      "participant_id": 3,
+      "normalization_file": "fold_5/normalization.json",
+      "adapt_start_seconds": 4955.0,
+      "scored_from_seconds": 5255.0,
+      "base": {
+        "eating_f1": 0.5478384655727879,
+        "drinking_f1": 0.8976578411405295,
+        "bite_f1": 0.6237623762376238,
+        "true_bites": 99,
+        "predicted_bites": 103,
+        "bite_count_error": 4
+      },
+      "head_1min": {
+        "eating_f1": 0.43979933110367897,
+        "drinking_f1": 0.8927104722792607,
+        "bite_f1": 0.29916897506925205,
+        "true_bites": 99,
+        "predicted_bites": 262,
+        "bite_count_error": 163
+      },
+      "all_1min": {
+        "eating_f1": 0.3778300613260308,
+        "drinking_f1": 0.888283378746594,
+        "bite_f1": 0.2815126050420168,
+        "true_bites": 99,
+        "predicted_bites": 377,
+        "bite_count_error": 278
+      },
+      "head_2min": {
+        "eating_f1": 0.40837216408219384,
+        "drinking_f1": 0.8921743563599287,
+        "bite_f1": 0.25665859564164645,
+        "true_bites": 99,
+        "predicted_bites": 314,
+        "bite_count_error": 215
+      },
+      "all_2min": {
+        "eating_f1": 0.1856655532655817,
+        "drinking_f1": 0.8599059069524306,
+        "bite_f1": 0.11083540115798181,
+        "true_bites": 99,
+        "predicted_bites": 1110,
+        "bite_count_error": 1011
+      },
+      "head_5min": {
+        "eating_f1": 0.4887202192705039,
+        "drinking_f1": 0.8827067669172931,
+        "bite_f1": 0.4827586206896552,
+        "true_bites": 99,
+        "predicted_bites": 162,
+        "bite_count_error": 63
+      },
+      "all_5min": {
+        "eating_f1": 0.44071899776069723,
+        "drinking_f1": 0.8684414577410183,
+        "bite_f1": 0.47509578544061304,
+        "true_bites": 99,
+        "predicted_bites": 162,
+        "bite_count_error": 63
+      }
+    },
+    {
+      "fold": 5,
+      "participant_id": 5,
+      "normalization_file": "fold_5/normalization.json",
+      "adapt_start_seconds": 13726.75,
+      "scored_from_seconds": 14026.75,
+      "base": {
+        "eating_f1": 0.643860173289513,
+        "drinking_f1": 0.8018356278681686,
+        "bite_f1": 0.6559999999999999,
+        "true_bites": 50,
+        "predicted_bites": 75,
+        "bite_count_error": 25
+      },
+      "head_1min": {
+        "eating_f1": 0.42357360882836353,
+        "drinking_f1": 0.7741441958309428,
+        "bite_f1": 0.3923444976076555,
+        "true_bites": 50,
+        "predicted_bites": 159,
+        "bite_count_error": 109
+      },
+      "all_1min": {
+        "eating_f1": 0.4603221662219587,
+        "drinking_f1": 0.769936890418818,
+        "bite_f1": 0.4823529411764706,
+        "true_bites": 50,
+        "predicted_bites": 120,
+        "bite_count_error": 70
+      },
+      "head_2min": {
+        "eating_f1": 0.3696520998493088,
+        "drinking_f1": 0.7654648956356737,
+        "bite_f1": 0.35944700460829493,
+        "true_bites": 50,
+        "predicted_bites": 167,
+        "bite_count_error": 117
+      },
+      "all_2min": {
+        "eating_f1": 0.4147563881357325,
+        "drinking_f1": 0.7067014795474325,
+        "bite_f1": 0.38181818181818183,
+        "true_bites": 50,
+        "predicted_bites": 170,
+        "bite_count_error": 120
+      },
+      "head_5min": {
+        "eating_f1": 0.42823447191403863,
+        "drinking_f1": 0.8046166529266282,
+        "bite_f1": 0.4221105527638191,
+        "true_bites": 50,
+        "predicted_bites": 149,
+        "bite_count_error": 99
+      },
+      "all_5min": {
+        "eating_f1": 0.422048390030926,
+        "drinking_f1": 0.7959982601130926,
+        "bite_f1": 0.4571428571428572,
+        "true_bites": 50,
+        "predicted_bites": 55,
+        "bite_count_error": 5
+      }
+    },
+    {
+      "fold": 5,
+      "participant_id": 20,
+      "normalization_file": "fold_5/normalization.json",
+      "adapt_start_seconds": 0.0,
+      "scored_from_seconds": 300.0,
+      "base": {
+        "eating_f1": 0.8224258760107817,
+        "drinking_f1": 0.8631426502534396,
+        "bite_f1": 0.8442906574394465,
+        "true_bites": 148,
+        "predicted_bites": 141,
+        "bite_count_error": 7
+      },
+      "head_1min": {
+        "eating_f1": 0.8250442620312249,
+        "drinking_f1": 0.8635870743873345,
+        "bite_f1": 0.7887323943661971,
+        "true_bites": 148,
+        "predicted_bites": 136,
+        "bite_count_error": 12
+      },
+      "all_1min": {
+        "eating_f1": 0.8213008493518105,
+        "drinking_f1": 0.8814444202740919,
+        "bite_f1": 0.838709677419355,
+        "true_bites": 148,
+        "predicted_bites": 131,
+        "bite_count_error": 17
+      },
+      "head_2min": {
+        "eating_f1": 0.8260755646386836,
+        "drinking_f1": 0.8537313432835821,
+        "bite_f1": 0.7697841726618705,
+        "true_bites": 148,
+        "predicted_bites": 130,
+        "bite_count_error": 18
+      },
+      "all_2min": {
+        "eating_f1": 0.8041930601491115,
+        "drinking_f1": 0.7989066770792659,
+        "bite_f1": 0.8148148148148148,
+        "true_bites": 148,
+        "predicted_bites": 122,
+        "bite_count_error": 26
+      },
+      "head_5min": {
+        "eating_f1": 0.8201289476559939,
+        "drinking_f1": 0.8220834172879307,
+        "bite_f1": 0.7730496453900709,
+        "true_bites": 148,
+        "predicted_bites": 134,
+        "bite_count_error": 14
+      },
+      "all_5min": {
+        "eating_f1": 0.7456353055286131,
+        "drinking_f1": 0.760779902512186,
+        "bite_f1": 0.7984790874524715,
+        "true_bites": 148,
+        "predicted_bites": 115,
+        "bite_count_error": 33
+      }
+    },
+    {
+      "fold": 5,
+      "participant_id": 22,
+      "normalization_file": "fold_5/normalization.json",
+      "adapt_start_seconds": 11119.9375,
+      "scored_from_seconds": 11419.9375,
+      "base": {
+        "eating_f1": 0.5420430107526882,
+        "drinking_f1": 0.8524517087667162,
+        "bite_f1": 0.6168831168831168,
+        "true_bites": 152,
+        "predicted_bites": 156,
+        "bite_count_error": 4
+      },
+      "head_1min": {
+        "eating_f1": 0.5107349767124844,
+        "drinking_f1": 0.8194116721724084,
+        "bite_f1": 0.6213592233009707,
+        "true_bites": 152,
+        "predicted_bites": 157,
+        "bite_count_error": 5
+      },
+      "all_1min": {
+        "eating_f1": 0.592649817900894,
+        "drinking_f1": 0.8458250648755914,
+        "bite_f1": 0.7192429022082019,
+        "true_bites": 152,
+        "predicted_bites": 165,
+        "bite_count_error": 13
+      },
+      "head_2min": {
+        "eating_f1": 0.5387535590003163,
+        "drinking_f1": 0.8266044340723454,
+        "bite_f1": 0.6172839506172839,
+        "true_bites": 152,
+        "predicted_bites": 172,
+        "bite_count_error": 20
+      },
+      "all_2min": {
+        "eating_f1": 0.6206180212931706,
+        "drinking_f1": 0.847286880866977,
+        "bite_f1": 0.7452229299363058,
+        "true_bites": 152,
+        "predicted_bites": 162,
+        "bite_count_error": 10
+      },
+      "head_5min": {
+        "eating_f1": 0.5296840231419672,
+        "drinking_f1": 0.6600719424460432,
+        "bite_f1": 0.5353982300884956,
+        "true_bites": 152,
+        "predicted_bites": 300,
+        "bite_count_error": 148
+      },
+      "all_5min": {
+        "eating_f1": 0.6299712687131407,
+        "drinking_f1": 0.8302151543498598,
+        "bite_f1": 0.7044776119402985,
+        "true_bites": 152,
+        "predicted_bites": 183,
+        "bite_count_error": 31
+      }
+    },
+    {
+      "fold": 5,
+      "participant_id": 27,
+      "normalization_file": "fold_5/normalization.json",
+      "adapt_start_seconds": 0.0,
+      "scored_from_seconds": 300.0,
+      "base": {
+        "eating_f1": 0.4455517042172155,
+        "drinking_f1": 0.7909879738164104,
+        "bite_f1": 0.6486486486486487,
+        "true_bites": 120,
+        "predicted_bites": 139,
+        "bite_count_error": 19
+      },
+      "head_1min": {
+        "eating_f1": 0.4152136329958015,
+        "drinking_f1": 0.7931736339439486,
+        "bite_f1": 0.6084337349397589,
+        "true_bites": 120,
+        "predicted_bites": 212,
+        "bite_count_error": 92
+      },
+      "all_1min": {
+        "eating_f1": 0.42906217794572316,
+        "drinking_f1": 0.7955868832362856,
+        "bite_f1": 0.6139240506329113,
+        "true_bites": 120,
+        "predicted_bites": 196,
+        "bite_count_error": 76
+      },
+      "head_2min": {
+        "eating_f1": 0.44610958720813537,
+        "drinking_f1": 0.7972049689440993,
+        "bite_f1": 0.679245283018868,
+        "true_bites": 120,
+        "predicted_bites": 145,
+        "bite_count_error": 25
+      },
+      "all_2min": {
+        "eating_f1": 0.45978174459781745,
+        "drinking_f1": 0.7914082589623356,
+        "bite_f1": 0.7073170731707318,
+        "true_bites": 120,
+        "predicted_bites": 126,
+        "bite_count_error": 6
+      },
+      "head_5min": {
+        "eating_f1": 0.454656199242014,
+        "drinking_f1": 0.7741518578352182,
+        "bite_f1": 0.6618181818181817,
+        "true_bites": 120,
+        "predicted_bites": 155,
+        "bite_count_error": 35
+      },
+      "all_5min": {
+        "eating_f1": 0.48152197682046793,
+        "drinking_f1": 0.7788881948782012,
+        "bite_f1": 0.7478991596638657,
+        "true_bites": 120,
+        "predicted_bites": 118,
+        "bite_count_error": 2
+      }
+    },
+    {
+      "fold": 6,
+      "participant_id": 6,
+      "normalization_file": "fold_6/normalization.json",
+      "adapt_start_seconds": 7857.75,
+      "scored_from_seconds": 8157.75,
+      "base": {
+        "eating_f1": 0.7347815707806158,
+        "drinking_f1": 0.8348397699260476,
+        "bite_f1": 0.8595744680851064,
+        "true_bites": 125,
+        "predicted_bites": 110,
+        "bite_count_error": 15
+      },
+      "head_1min": {
+        "eating_f1": 0.8407390441288746,
+        "drinking_f1": 0.5823273780782231,
+        "bite_f1": 0.9551020408163265,
+        "true_bites": 125,
+        "predicted_bites": 120,
+        "bite_count_error": 5
+      },
+      "all_1min": {
+        "eating_f1": 0.8425630617570309,
+        "drinking_f1": 0.7871445734881858,
+        "bite_f1": 0.9382716049382717,
+        "true_bites": 125,
+        "predicted_bites": 118,
+        "bite_count_error": 7
+      },
+      "head_2min": {
+        "eating_f1": 0.8259212198221093,
+        "drinking_f1": 0.5252143217347454,
+        "bite_f1": 0.9632653061224489,
+        "true_bites": 125,
+        "predicted_bites": 120,
+        "bite_count_error": 5
+      },
+      "all_2min": {
+        "eating_f1": 0.843939393939394,
+        "drinking_f1": 0.7659269863994275,
+        "bite_f1": 0.959016393442623,
+        "true_bites": 125,
+        "predicted_bites": 119,
+        "bite_count_error": 6
+      },
+      "head_5min": {
+        "eating_f1": 0.8459982663969952,
+        "drinking_f1": 0.8700544788782709,
+        "bite_f1": 0.9435483870967742,
+        "true_bites": 125,
+        "predicted_bites": 123,
+        "bite_count_error": 2
+      },
+      "all_5min": {
+        "eating_f1": 0.8647928994082841,
+        "drinking_f1": 0.8659443001701441,
+        "bite_f1": 0.967479674796748,
+        "true_bites": 125,
+        "predicted_bites": 121,
+        "bite_count_error": 4
+      }
+    },
+    {
+      "fold": 6,
+      "participant_id": 10,
+      "normalization_file": "fold_6/normalization.json",
+      "adapt_start_seconds": 1274.125,
+      "scored_from_seconds": 1574.125,
+      "base": {
+        "eating_f1": 0.678353168221293,
+        "drinking_f1": 0.7117629452259802,
+        "bite_f1": 0.7967479674796748,
+        "true_bites": 49,
+        "predicted_bites": 74,
+        "bite_count_error": 25
+      },
+      "head_1min": {
+        "eating_f1": 0.6121779859484777,
+        "drinking_f1": 0.7389044382247101,
+        "bite_f1": 0.9411764705882353,
+        "true_bites": 49,
+        "predicted_bites": 53,
+        "bite_count_error": 4
+      },
+      "all_1min": {
+        "eating_f1": 0.6388033435987681,
+        "drinking_f1": 0.76905311778291,
+        "bite_f1": 0.8686868686868686,
+        "true_bites": 49,
+        "predicted_bites": 50,
+        "bite_count_error": 1
+      },
+      "head_2min": {
+        "eating_f1": 0.6960708782742682,
+        "drinking_f1": 0.7469972878729175,
+        "bite_f1": 0.8275862068965516,
+        "true_bites": 49,
+        "predicted_bites": 67,
+        "bite_count_error": 18
+      },
+      "all_2min": {
+        "eating_f1": 0.6663009690985554,
+        "drinking_f1": 0.7650019357336431,
+        "bite_f1": 0.8214285714285714,
+        "true_bites": 49,
+        "predicted_bites": 63,
+        "bite_count_error": 14
+      },
+      "head_5min": {
+        "eating_f1": 0.7324851022708971,
+        "drinking_f1": 0.6567001902690949,
+        "bite_f1": 0.7777777777777778,
+        "true_bites": 49,
+        "predicted_bites": 77,
+        "bite_count_error": 28
+      },
+      "all_5min": {
+        "eating_f1": 0.7655944553047805,
+        "drinking_f1": 0.5860169491525424,
+        "bite_f1": 0.8545454545454545,
+        "true_bites": 49,
+        "predicted_bites": 61,
+        "bite_count_error": 12
+      }
+    },
+    {
+      "fold": 6,
+      "participant_id": 11,
+      "normalization_file": "fold_6/normalization.json",
+      "adapt_start_seconds": 5295.8125,
+      "scored_from_seconds": 5595.8125,
+      "base": {
+        "eating_f1": 0.5460835186557944,
+        "drinking_f1": 0.8251525603608384,
+        "bite_f1": 0.6434782608695653,
+        "true_bites": 67,
+        "predicted_bites": 48,
+        "bite_count_error": 19
+      },
+      "head_1min": {
+        "eating_f1": 0.6061918164104785,
+        "drinking_f1": 0.7569269521410579,
+        "bite_f1": 0.671875,
+        "true_bites": 67,
+        "predicted_bites": 61,
+        "bite_count_error": 6
+      },
+      "all_1min": {
+        "eating_f1": 0.6726920593931568,
+        "drinking_f1": 0.8262964012468121,
+        "bite_f1": 0.7751937984496124,
+        "true_bites": 67,
+        "predicted_bites": 62,
+        "bite_count_error": 5
+      },
+      "head_2min": {
+        "eating_f1": 0.5424364123159303,
+        "drinking_f1": 0.7123834886817575,
+        "bite_f1": 0.6495726495726495,
+        "true_bites": 67,
+        "predicted_bites": 50,
+        "bite_count_error": 17
+      },
+      "all_2min": {
+        "eating_f1": 0.6012330456226881,
+        "drinking_f1": 0.7487179487179487,
+        "bite_f1": 0.6935483870967741,
+        "true_bites": 67,
+        "predicted_bites": 57,
+        "bite_count_error": 10
+      },
+      "head_5min": {
+        "eating_f1": 0.6391459074733096,
+        "drinking_f1": 0.25404376784015226,
+        "bite_f1": 0.6984126984126985,
+        "true_bites": 67,
+        "predicted_bites": 59,
+        "bite_count_error": 8
+      },
+      "all_5min": {
+        "eating_f1": 0.7679083094555873,
+        "drinking_f1": 0.5551301684532925,
+        "bite_f1": 0.883720930232558,
+        "true_bites": 67,
+        "predicted_bites": 62,
+        "bite_count_error": 5
+      }
+    },
+    {
+      "fold": 6,
+      "participant_id": 19,
+      "normalization_file": "fold_6/normalization.json",
+      "adapt_start_seconds": 2998.1875,
+      "scored_from_seconds": 3298.1875,
+      "base": {
+        "eating_f1": 0.7324367368607326,
+        "drinking_f1": 0.8670783230419239,
+        "bite_f1": 0.8767123287671232,
+        "true_bites": 112,
+        "predicted_bites": 107,
+        "bite_count_error": 5
+      },
+      "head_1min": {
+        "eating_f1": 0.7202472952086553,
+        "drinking_f1": 0.7701019252548131,
+        "bite_f1": 0.8858447488584474,
+        "true_bites": 112,
+        "predicted_bites": 107,
+        "bite_count_error": 5
+      },
+      "all_1min": {
+        "eating_f1": 0.7035005485189987,
+        "drinking_f1": 0.8139367816091954,
+        "bite_f1": 0.888888888888889,
+        "true_bites": 112,
+        "predicted_bites": 104,
+        "bite_count_error": 8
+      },
+      "head_2min": {
+        "eating_f1": 0.7255296711724668,
+        "drinking_f1": 0.8515858767205267,
+        "bite_f1": 0.8858447488584474,
+        "true_bites": 112,
+        "predicted_bites": 107,
+        "bite_count_error": 5
+      },
+      "all_2min": {
+        "eating_f1": 0.734587554269175,
+        "drinking_f1": 0.8542594241614724,
+        "bite_f1": 0.8818181818181818,
+        "true_bites": 112,
+        "predicted_bites": 108,
+        "bite_count_error": 4
+      },
+      "head_5min": {
+        "eating_f1": 0.7416501173497021,
+        "drinking_f1": 0.8462002412545235,
+        "bite_f1": 0.8546255506607929,
+        "true_bites": 112,
+        "predicted_bites": 115,
+        "bite_count_error": 3
+      },
+      "all_5min": {
+        "eating_f1": 0.7437922176767195,
+        "drinking_f1": 0.8622386223862238,
+        "bite_f1": 0.8815165876777252,
+        "true_bites": 112,
+        "predicted_bites": 99,
+        "bite_count_error": 13
+      }
+    }
+  ],
+  "normalization_policy": "fold_training_recordings",
+  "normalization_files": {
+    "0": "fold_0/normalization.json",
+    "1": "fold_1/normalization.json",
+    "2": "fold_2/normalization.json",
+    "3": "fold_3/normalization.json",
+    "4": "fold_4/normalization.json",
+    "5": "fold_5/normalization.json",
+    "6": "fold_6/normalization.json"
+  }
+}
