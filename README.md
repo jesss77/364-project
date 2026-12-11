@@ -34,7 +34,7 @@ KU Leuven's development split contains 24 training, 7 validation and 3 test part
 
 Clemson uses 248 training, 53 validation and 53 test recording IDs. Its metadata does not provide a separate participant identity key to establish whether an individual appears under multiple recording IDs.
 
-Development-split normalization is computed exclusively from training data. Q5 now calculates normalization independently from each fold's training recordings. A corrected seven-fold run is still needed before its results can be considered final.
+Development-split normalization is computed exclusively from training data. Q5 calculates normalization independently from each fold's training recordings, and the corrected seven-fold run (`fd1_personalization_cnn_7fold_foldnorm_v1`) is complete with per-fold normalization audit files.
 
 ## Local Demo
 
@@ -361,20 +361,18 @@ CPU inference timings were measured on the experiment machine.
 
 The models run on the laptop or server. Inference performance on Apple Watch hardware has not been measured.
 
-The seven-fold personalization outputs cover all 34 KU Leuven participants and compare adaptation using 0, 1, 2 and 5 minutes of labelled data.
+The seven-fold personalization outputs (`results/runs/fd1_personalization_cnn_7fold_foldnorm_v1/`) cover all 34 KU Leuven participants using strict per-fold training-only normalization (`fold_0/normalization.json` through `fold_6/normalization.json`) and compare adaptation using 0, 1, 2 and 5 minutes of labelled data.
 
-Selected saved results:
+Selected final results (mean across all 34 held-out participants):
 
-| Configuration | Average Bite F1 |
-|---|---:|
-| Base model without adaptation | 0.791 |
-| Head-only adaptation using 5 minutes of labelled data | 0.708 |
+| Configuration | Eat F1 | Drink F1 | Bite F1 (Median) | Bite MAE (Median) |
+|---|---:|---:|---:|---:|
+| Base model without adaptation (0 min) | 0.631 | 0.809 | 0.756 (0.808) | 22.6 (16.0) |
+| Full-model adaptation using 1 minute (`all_1min`) | 0.658 | 0.789 | **0.771** (0.834) | 32.8 (15.0) |
+| Head-only adaptation using 1 minute (`head_1min`) | 0.657 | 0.754 | 0.758 (0.781) | 29.6 (12.5) |
+| Head-only adaptation using 5 minutes (`head_5min`) | 0.652 | 0.657 | 0.705 (0.753) | 55.9 (30.5) |
 
-**These Q5 results remain provisional.**
-
-The existing scores were generated using development-split normalization. `personalize_fd1.py` now calculates statistics from each fold's training recordings and keeps them fixed for base training, adaptation and scoring.
-
-Run the corrected seven-fold experiment under a new run name before updating these scores or the Q5 poster figure. Keep the original artifacts for comparison.
+With fold-only normalization, `all_1min` improves 23/34 participants overall and lifts the 9 hardest unseen users (`base eat F1 < 0.55`) by `+0.114` Eat F1 (`0.445 -> 0.559`), while 5-minute head-only tuning still overfits and degrades drinking F1 (`0.809 -> 0.657`). The earlier provisional run using development-split normalization (`fd1_personalization_cnn_7fold`: base Bite F1 `0.791`, `head_5min` `0.708`) is preserved for comparison, and `results/figures/07_fd1_q5_personalization.png` reflects the corrected run.
 
 ### Additional Results
 
@@ -387,19 +385,19 @@ Some older narrative in these files predates the Apple Watch integration and the
 
 The individual experiment run files are the source for the numerical results reported above.
 
-### Rerun Q5 with Corrected Normalization
+### Reproducing Q5 with Corrected Normalization
 
-After the fix is on `main`, a teammate with the processed FD-I data and a GPU can run all seven official folds:
+All seven official folds were rerun with per-fold training-only normalization using:
 
 ```bash
 python scripts/train/personalize_fd1.py --model cnn --class-weight none --epochs 10 --batch-size 64 --lr 0.001 --adapt-epochs 30 --adapt-lr-head 0.001 --adapt-lr-all 0.0001 --budgets 1 2 5 --modes head all --seed 42 --device cuda --run-name fd1_personalization_cnn_7fold_foldnorm_v1
 ```
 
-Omitting `--folds` runs all seven. Enable a GPU in Colab before using `--device cuda`. The command keeps the existing training/adaptation settings and uses a new name to preserve previous results. A nonempty run folder is rejected; choose a fresh name rather than overwriting it.
+Omitting `--folds` runs all seven. Enable a GPU in Colab before using `--device cuda`. A nonempty run folder is rejected; choose a fresh `--run-name` rather than overwriting an existing run.
 
 For each fold, the script excludes held-out participants from normalization, counts each complete training recording once, and saves `fold_0/normalization.json` through `fold_6/normalization.json`. Each file records the training and held-out participant IDs, file list, sample count, mean and standard deviation. The same statistics are used for base training, adaptation and scoring.
 
-Share `config.json`, `personalization.json` and the seven `fold_*/normalization.json` files from `results/runs/fd1_personalization_cnn_7fold_foldnorm_v1/`. Preserve the original `fd1_personalization_cnn_7fold` results and update the Q5 figure only after reviewing the corrected run.
+The saved outputs (`config.json`, `personalization.json`, and `fold_0/normalization.json` through `fold_6/normalization.json`) are stored in `results/runs/fd1_personalization_cnn_7fold_foldnorm_v1/`, while the original `fd1_personalization_cnn_7fold` artifacts are preserved for comparison.
 
 Run the Q5 software checks without the real dataset or a full GPU training job:
 
@@ -407,7 +405,7 @@ Run the Q5 software checks without the real dataset or a full GPU training job:
 python -m unittest discover -s tests -p test_q5_normalization.py -v
 ```
 
-These checks include a tiny synthetic CPU training/adaptation/scoring run. All 42 regression tests passed when preparing the correction; the full dataset retraining has not been run.
+These checks include a tiny synthetic CPU training/adaptation/scoring run. All 42 regression tests pass.
 
 ## Current Status and Remaining Work
 
@@ -415,7 +413,7 @@ These checks include a tiny synthetic CPU training/adaptation/scoring run. All 4
 |---|---|---|
 | Data pipeline | Acquisition, label validation, preprocessing and development splits are implemented. Saved audits are available. | Retain documented timestamp and participant identity limitations. |
 | Gesture and meal research | Dataset training, model comparisons and evaluation outputs are saved. | Keep validation and model-selection decisions distinct from test reporting. |
-| Personalization | Fold-specific normalization is corrected; the existing seven-fold scores use the old preprocessing. | Run the corrected seven-fold experiment. |
+| Personalization | Corrected seven-fold run (`fd1_personalization_cnn_7fold_foldnorm_v1`) and updated Q5 figure are complete using per-fold training-only normalization. | Include final fold-norm Q5 comparison and variance analysis in the final report and poster. |
 | Apple Watch integration | Live Wrist Motion input and CSV, ZIP and JSONL replay are implemented. | Compare `rot90` and `rot180` using the same labelled watch recordings. |
 | Real-watch trials | Sips were detected during initial trials, but bite detection was inconsistent. | Systematically evaluate utensils, hands, resting periods and false positives. |
 | Data augmentation | Rotation augmentation is implemented and evaluated. Noise and gain augmentation have been drafted separately. | Evaluate additional augmentation strategies and integrate them only after validation. |
@@ -436,7 +434,7 @@ Optional Q8, which involves inferring which hand is eating using both wrists tog
 | `scripts/train/models.py` | Gesture CNN, CNN-GRU, Transformer and Clemson EpisodeCNN architectures. |
 | `scripts/train/train_fd1.py` | Gesture model training, including causal models, short look-ahead, rotation augmentation and class weighting. |
 | `scripts/train/train_clemson.py` | Meal-window training and episode reconstruction. |
-| `scripts/train/personalize_fd1.py` | Seven-fold personalization with training-only statistics per fold. Corrected results are pending. |
+| `scripts/train/personalize_fd1.py` | Seven-fold personalization with training-only statistics per fold (`fd1_personalization_cnn_7fold_foldnorm_v1`). |
 | `scripts/train/quantize_fd1.py` | Model quantization, checkpoint size and CPU inference measurements. |
 | `scripts/train/analyze_clemson_meals.py` | Meal detection failure analysis and daily statistics. |
 | `scripts/live/` | Unit and axis conversion, watch and phone parsing, replay, fixed-model runner and standalone dashboard setup. |
@@ -510,7 +508,7 @@ See [tests/README.md](tests/README.md) for additional information.
 - Source-to-target axis correspondence and target unit assumptions require independent validation.
 - `config/live_profiles.json` retains `verified: false` for the model targets.
 - The stream converter can repeat previous sensor values across timestamp gaps. Long gaps should be identified when evaluating recordings.
-- Existing Q5 scores predate the normalization correction. The corrected seven-fold run is still pending.
+- Per-user Q5 adaptation shows high user-to-user variance (a few users degrade sharply when their initial eating bout is unrepresentative), and 5-minute head-only adaptation still overfits and degrades drinking recall.
 - The Clemson development split assumes that recording IDs correspond to separate individuals, subject to the limitations of the available metadata.
 - Dataset test performance does not establish equivalent performance during live deployment.
 

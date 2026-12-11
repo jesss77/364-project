@@ -86,24 +86,23 @@ Switching from `--class-weight sqrt` to **`--class-weight none`** boosted **ever
 
 ## 4. KU Leuven 7-Fold New-User Personalization (Q5 — All 34 Participants)
 
-The table in this section is the original result, before correcting normalization. Do not treat it as the final leakage-free cross-user estimate. Use a new `fd1_personalization_cnn_7fold_foldnorm_v1` run and retain the original artifacts for comparison. See the rerun command and required normalization audit files in [README.md](README.md#rerun-q5-with-the-corrected-normalization).
+Final leakage-free results from `results/runs/fd1_personalization_cnn_7fold_foldnorm_v1/` using the official 7 participant-independent folds (`config/fd1_folds.json`, CNN with `--class-weight none`, 30 adaptation epochs, BatchNorm frozen, and **per-fold training-only normalization** audited in `fold_0/normalization.json` through `fold_6/normalization.json`):
 
-Evaluated using the official 7 participant-independent folds (`config/fd1_folds.json`, CNN with `--class-weight none`, 30 adaptation epochs, BatchNorm frozen):
-
-| Variant | Eat F1 (mean ± SD) | Drink F1 | Bite F1 (mean ± SD) | Bite F1 Wins | Bite MAE (mean / med) |
-|---|---:|---:|---:|---:|---:|
-| **`base` (0 min, zero-shot)** | `0.670 ± 0.119` | **`0.810`** | **`0.791 ± 0.115`** | — | **`16.2` / `11.0`** |
-| **`head_1min`** | **`0.680 ± 0.102`** | `0.755` | `0.771 ± 0.142` | `17/34` | `22.6` / `11.5` |
-| **`all_1min`** | `0.674 ± 0.120` | `0.790` | `0.776 ± 0.153` | `16/34` | `32.7` / `17.5` |
-| `head_2min` | `0.677 ± 0.109` | `0.759` | `0.756 ± 0.147` | `11/34` | `26.3` / `20.0` |
-| `all_2min` | `0.671 ± 0.134` | `0.798` | `0.759 ± 0.160` | `12/34` | `34.1` / `13.5` |
-| `head_5min` | `0.660 ± 0.116` | `0.647` | `0.708 ± 0.146` | `7/34` | `48.8` / `28.5` |
-| `all_5min` | `0.654 ± 0.144` | `0.741` | `0.738 ± 0.159` | `12/34` | `26.8` / `14.5` |
+| Variant | Eat F1 (mean ± SD) | Drink F1 | Bite F1 (mean ± SD) | Median Bite F1 | Bite F1 Wins | Bite MAE (mean / med) |
+|---|---:|---:|---:|---:|---:|---:|
+| **`base` (0 min, zero-shot)** | `0.631 ± 0.147` | **`0.809`** | `0.756 ± 0.130` | `0.808` | — | **`22.6`** / `16.0` |
+| **`head_1min`** | `0.657 ± 0.125` | `0.754` | `0.758 ± 0.159` | `0.781` | **`23/34`** | `29.6` / `12.5` |
+| **`all_1min`** | `0.658 ± 0.132` | `0.789` | **`0.771 ± 0.161`** | **`0.834`** | **`23/34`** | `32.8` / `15.0` |
+| `head_2min` | `0.666 ± 0.125` | `0.761` | `0.752 ± 0.155` | `0.779` | `21/34` | `27.6` / `18.0` |
+| `all_2min` | `0.666 ± 0.149` | `0.783` | `0.764 ± 0.181` | `0.820` | `22/34` | `49.1` / **`11.0`** |
+| `head_5min` | `0.652 ± 0.139` | `0.657` | `0.705 ± 0.172` | `0.753` | `12/34` | `55.9` / `30.5` |
+| `all_5min` | **`0.670 ± 0.134`** | `0.743` | `0.756 ± 0.147` | `0.779` | `17/34` | `24.0` / `13.0` |
 
 **Key Takeaways:**
-- **Strong zero-shot generalization:** Across all 34 held-out users, the unadapted CNN already reaches **`0.791` Bite F1** (median `0.822`), **`0.810` Drink F1**, and **`16.2` Bite MAE**.
-- **Helps the hardest unseen users:** On the 6 hardest users (`base eat F1 < 0.55`), **1 min** of adaptation lifts Eat F1 from **`0.472 → 0.552` (+0.080)**, with individual Bite F1 jumps up to `+0.206` (P11: `0.594 → 0.800`) and `+0.195` (P10: `0.723 → 0.918`).
-- **Why naive fine-tuning degrades overall averages:** Fine-tuning for 30 epochs on a 1–5 min eating-heavy snippet shifts the class prior (inflating false-positive bites later in the day: MAE `16.2 → 48.8` at `head_5min`) and causes **catastrophic forgetting of drinking** (`0.810 → 0.647`) since short eating slices rarely include sips. In practice, zero-shot should be the default, and personalization should only be applied to struggling users with negative/drinking replay data.
+- **Zero-shot generalization (leakage-free):** Across all 34 held-out users, the unadapted CNN achieves **`0.756` Bite F1** (median `0.808`), **`0.809` Drink F1**, and **`22.6` Bite MAE** (median `16.0`).
+- **1-minute adaptation improves both average Bite F1 and struggling users:** `all_1min` lifts mean Bite F1 from **`0.756 → 0.771`** (median **`0.808 → 0.834`**, improving **23/34** users) and drops median MAE (`16.0 → 15.0`) while keeping Drink F1 high (`0.789`). On the **9 hardest unseen users** (`base eat F1 < 0.55`), **1 min** raises Eat F1 from **`0.445 → 0.559` (+0.114)**, with top Bite F1 gains on **P7 (`0.531 → 0.871`, +0.340)**, **P4 (`0.406 → 0.616`, +0.210)**, and **P33 (`0.613 → 0.768`, +0.155)**.
+- **High variance & 5-min head overfitting:** A few users with unrepresentative initial bouts degrade sharply under adaptation (**P3:** `0.624 → 0.282`, **P12:** `0.659 → 0.421`), which inflates mean MAE (`22.6 → 32.8` for `all_1min`), and `head_5min` overfits heavily (`Bite F1 0.705`, `Drink F1 0.809 → 0.657`, `MAE 55.9`).
+- **Comparison with original provisional run:** The earlier run (`fd1_personalization_cnn_7fold`, preserved for reference) reused dev-split normalization (`base` Bite F1 `0.791`, `all_1min 0.776`, `head_5min 0.708`). Fixing per-fold normalization lowered the zero-shot baseline (`0.791 → 0.756`) and confirmed the same core pattern: short 1-min adaptation helps hardest users most while 5-min `head` tuning overfits and forgets drinking.
 
 ---
 
@@ -112,7 +111,7 @@ Evaluated using the official 7 participant-independent folds (`config/fd1_folds.
 - `config/clemson_normalization.json` & `config/fd1_folds.json` — Clemson normalization stats and official KU Leuven 7-fold split
 - `results/data_audit/clemson_preprocessing_summary.json` & `clemson_processed_validation.json` — Clemson processed data audit (0 errors)
 - `results/fd1_model_comparison.csv` & `results/clemson_model_comparison.csv` — Master comparison tables for all 18 runs
-- `results/runs/` — All 18 training runs + Q5 7-fold personalization runs (`fd1_personalization_cnn_fold0..6` and merged `fd1_personalization_cnn_7fold`), with the 5 verified final `best.pt` checkpoints tracked in `results/final_model_checkpoints.json`
+- `results/runs/` — All KU Leuven & Clemson training runs + Q5 7-fold personalization runs (final fold-normalized `fd1_personalization_cnn_7fold_foldnorm_v1` with `fold_0..6/normalization.json`, plus preserved original `fd1_personalization_cnn_7fold`), with verified final `best.pt` checkpoints tracked in `results/final_model_checkpoints.json`
 - `results_analysis.ipynb` — Rendered Matplotlib analysis notebook viewable directly on GitHub
 - `results/figures/01_...png` through `07_fd1_q5_personalization.png` — 7 high-resolution (300 DPI) poster-ready charts
 
