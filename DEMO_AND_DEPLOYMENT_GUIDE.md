@@ -2,7 +2,7 @@
 
 This guide covers everything needed to run the eating-behavior live demo locally or via the full web interface (FastAPI backend + Firebase Auth/Firestore frontend) and connect **Sensor Logger** from a smartphone or Apple Watch.
 
-> **All 7 trained model checkpoints (`best.pt`) are already tracked in Git** under `results/runs/` — you do **not** need to download raw datasets or retrain models to run the live demo.
+> **All 9 selected model checkpoints (`best.pt`) are already tracked in Git** under `results/runs/` — you do **not** need to download raw datasets or retrain models to run the live demo.
 
 ---
 
@@ -37,7 +37,7 @@ This mode serves both the local dashboard UI and the Sensor Logger HTTP listener
 python scripts/live/run_live.py --setup --listen 8000 --ui 8050 --save session.jsonl
 ```
 1. Open **`http://localhost:8050/`** in your browser.
-2. In the dashboard, choose your **Device** (`Phone` or `Apple Watch`), **Gesture Model** (recommended: `fd1_cnn_causal_la1_rot90` or `fd1_cnn_causal_la1_rot180`), and optional **Meal Model** (`clemson_cnn_pw_none`).
+2. In the dashboard, choose your **Device** (`Phone` or `Apple Watch`), **Gesture Model** (provisional right-hand demo: `fd1_cnn_causal_la1_rot90_noise`, axes `x,y,z`; see [watch findings](WATCH_VALIDATION.md)), and optional **Meal Model** (`clemson_cnn_pw_none`).
 3. Click **Start recording** and connect Sensor Logger (see [Section 4](#4-connect-sensor-logger-phone-or-apple-watch)).
 
 ### Fixed CLI Mode or Offline Replay
@@ -135,11 +135,8 @@ Your local Push URL is `http://<LAPTOP_IP>:8000/` (for `run_live.py`) or `http:/
 
 ## 5. Axis Calibration & Troubleshooting
 
-- **Phone/Watch axis check:** If bites show weak probabilities on a fixed strap orientation, record a 1-minute clip with known bites and sips (`--save meal.jsonl`) and find the best `--axes` mapping:
-  ```bash
-  python scripts/live/find_axes.py --gesture-run fd1_cnn_causal_cw_none --recording meal.jsonl --true-bites 5 --true-sips 2
-  ```
-- **Meal tracker latency:** Bites and sips update every ~2–3 seconds (`1 s` look-ahead), whereas the Clemson meal model (`clemson_cnn_pw_none`) uses 6-minute windows and emits its first meal status after **6 minutes** (then every 3 minutes).
+- **Axis checks:** Keep the tested watch mounting and `--axes x,y,z` for the provisional demo. The existing `find_axes.py` helper reads phone input by default and has no watch-source option, so do not use it directly on Wrist Motion JSONL. Candidate mappings need physical verification and a separate validation recording; matching total counts is insufficient. See [orientation findings](WATCH_VALIDATION.md#orientation-investigation).
+- **Detection timing:** Gesture timing depends on look-ahead, batching, inference steps and event closure. The Clemson model (`clemson_cnn_pw_none`) needs **six minutes of recorded history** for its first estimate and updates every three minutes. The meal need not last six minutes, and the model does not necessarily declare eating at the first update. The [Clemson explanation](WATCH_VALIDATION.md#clemson-separate-validation-status) covers the research rationale and remaining watch test.
 - **Phone cannot reach laptop:** Allow Python through Windows Defender Firewall (Private networks), or connect the laptop to the **phone's mobile hotspot** and update the IP.
 - **Verify all demo & server tests:**
   ```bash

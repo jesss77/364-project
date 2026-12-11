@@ -67,14 +67,14 @@ For hosted session steps, local FastAPI + `web/` startup, Docker instructions, a
 
 ## Models and Saved Results
 
-Seven verified `best.pt` checkpoints (six KU Leuven gesture models and one Clemson meal model) are tracked under `results/runs/` and indexed with SHA-256 checksums in [`results/final_model_checkpoints.json`](results/final_model_checkpoints.json).
+Nine verified `best.pt` checkpoints (eight KU Leuven gesture models and one Clemson meal model) are tracked under `results/runs/` and indexed with SHA-256 checksums in [`results/final_model_checkpoints.json`](results/final_model_checkpoints.json).
 
 ### Headline Unseen-Test & Cross-User Results
 
 | Task / Model | Run | Headline Result |
 |---|---|---|
 | Best offline gesture model (KU Leuven, 15 s look-ahead) | `fd1_cnn_gru_cw_none` | **0.817** Bite F1, **0.834** Sip F1, `0/0` mix-ups, `22.0` MAE, `0.86` bites/min MAE |
-| Best live rotation + noise-robust model (1 s look-ahead, `0°–90°`, `0.27 MB` int8) | `fd1_cnn_causal_la1_rot90_noise` | **0.790** Bite F1 (**0.788** int8), **`20.7` MAE** (lowest test MAE overall), `5.5 ms/min` |
+| Rotation + noise candidate (dataset test; 1 s look-ahead; `0.27 MB` int8) | `fd1_cnn_causal_la1_rot90_noise` | **0.790** Bite F1 (**0.788** int8), **`20.7` MAE** (lowest test MAE overall), `5.5 ms/min` |
 | Best efficiency/accuracy non-causal CNN (`0.27 MB` int8, `5.7 ms/min`) | `fd1_cnn_cw_none` | **0.776** Bite F1 (**0.780** int8), **0.837** Sip F1 |
 | Live rotation-only gesture model (1 s look-ahead, `0°–90°`) | `fd1_cnn_causal_la1_rot90` | **0.773** Bite F1 (**0.769** int8), **0.772** Sip F1 |
 | Full `0°–180°` rotation-robust gesture model (1 s look-ahead) | `fd1_cnn_causal_la1_rot180` | **0.695** Bite F1 (`rot180_noise_mild` boosts noisy `90°/180°` val F1 to `0.661/0.617`) |
@@ -89,17 +89,21 @@ For all detailed tables, ablations (`sqrt` vs. `none`, rotation stress tests, `i
 
 ## Current Status and Remaining Work
 
+See [Apple Watch validation - 11 December 2026](WATCH_VALIDATION.md) for the
+counted comparisons, orientation checks, provisional demo setup and Clemson
+window rationale. These watch observations do not establish event accuracy.
+
 | Area | Current Status | Next Step |
 |---|---|---|
 | Data pipeline | Acquisition, label validation, preprocessing and development splits are implemented. Saved audits are available. | Retain documented timestamp and participant identity limitations. |
 | Gesture and meal research | Dataset training, model comparisons and evaluation outputs are saved. | Keep validation and model-selection decisions distinct from test reporting. |
 | Personalization | Corrected seven-fold run (`fd1_personalization_cnn_7fold_foldnorm_v1`) and updated Q5 figure are complete using per-fold training-only normalization. | Include final fold-norm Q5 comparison and variance analysis in the final report and poster. |
-| Apple Watch integration | Live Wrist Motion input and CSV, ZIP and JSONL replay are implemented. | Compare `rot90` and `rot180` using the same labelled watch recordings. |
-| Real-watch trials | Sips were detected during initial trials, but bite detection was inconsistent. | Systematically evaluate utensils, hands, resting periods and false positives. |
-| Data augmentation | Rotation (`60°/90°/180°`) and sensor noise/bias/scale augmentation are integrated and evaluated; `fd1_cnn_causal_la1_rot90_noise` reached `0.790` test Bite F1 (`20.7` MAE, `0.788` int8). | Track the new `rot90_noise` checkpoint in `final_model_checkpoints.json` and evaluate on labelled watch trials. |
-| Meal demo | Model loading and generated-stream API checks pass. | Validate using a labelled Clemson replay before making live accuracy claims. |
-| Dashboards | Separate local and hosted workflows, light/dark mode, three original charts and connection instructions are available. | Review the local dashboard design before committing or deploying it. |
-| Software checks | 42 Python regression tests, hosted UI browser checks and the local setup browser flow passed during integration review. | Recheck relevant paths after functional changes. These tests do not measure recognition accuracy. |
+| Apple Watch integration | Wrist Motion input and CSV, ZIP and JSONL replay are implemented; saved trials were compared across four models. | Independently verify physical axis alignment and identify timestamp gaps. |
+| Real-watch trials | Counted trials from one wearer show hand/action dependence, misses and counting/classification errors. `rot90_noise` with original axes is the provisional right-hand demo configuration. | Annotate actual event intervals and negative periods before reporting precision, recall or false-positive rates. |
+| Data augmentation | Rotation (`60°/90°/180°`) and sensor noise/bias/scale augmentation are integrated and evaluated; `fd1_cnn_causal_la1_rot90_noise` reached `0.790` test Bite F1 (`20.7` MAE, `0.788` int8). | Retain the tracked checkpoint; verify live performance independently after model selection. |
+| Meal demo | Native Clemson P2016 pipeline check passed: 302 window scores matched direct inference. Real-watch meal accuracy remains unverified. | Validate a complete watch meal separately if making live meal-detection claims. |
+| Dashboards | Separate local and hosted workflows and the updated local dashboard are implemented. The hosted API still listed five older gesture models on 11 December. | Deploy the intended revision and verify the selected model and watch flow end to end. |
+| Software checks | 46 Python regression tests passed on 11 December; earlier hosted UI and local setup browser checks are documented separately. | Recheck relevant paths after functional changes. These tests do not measure recognition accuracy. |
 | Poster and presentation | Experimental results and figures are available. | Agree on the poster direction and content, then prepare the final deliverables. |
 
 Optional Q8, which involves inferring which hand is eating using both wrists together, is not implemented.

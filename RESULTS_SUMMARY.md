@@ -73,7 +73,7 @@ To handle real smartwatch/phone orientation shifts and consumer IMU noise during
 | `fd1_cnn_gru_rot90_noise` | `15 s` | `0.778` / `29.0` | `0.778` | **`0.772`** | `0.732` | `0.714` | **`0.683`** | `0.304` | — | — |
 
 **Key Takeaways:**
-- **New best live wearable model (`fd1_cnn_causal_la1_rot90_noise`):** Beats plain `la1_rot90` at **every angle `0°–90°`** under sensor noise (`0.782` at `0°`, `0.738` at `45°`, `0.716` at `60°`, `0.623` at `90°`), and on the **unseen test split** achieves **`0.790` Bite F1** (`0.788` at **`0.274 MB` `int8`**, `5.5 ms/min` CPU) and **`20.7` Bite MAE** — the **lowest test Bite MAE of any model in the project** (even lower than offline `CNN-GRU`'s `22.0`), at only **1 s** look-ahead.
+- **Rotation + noise candidate (`fd1_cnn_causal_la1_rot90_noise`; dataset results):** Beats plain `la1_rot90` at **every angle `0°–90°`** under sensor noise (`0.782` at `0°`, `0.738` at `45°`, `0.716` at `60°`, `0.623` at `90°`), and on the **unseen test split** achieves **`0.790` Bite F1** (`0.788` at **`0.274 MB` `int8`**, `5.5 ms/min` CPU) and **`20.7` Bite MAE** — the **lowest test Bite MAE of any model in the project** (even lower than offline `CNN-GRU`'s `22.0`), at only **1 s** look-ahead.
 - **Full `0°–180°` noise upgrade (`fd1_cnn_causal_la1_rot180_noise_mild`):** Beats old `la1_rot180` across every single angle `0°–180°` (+6.5 pts at `90°`: `0.596 → 0.661`, +7.0 pts at `180°`: `0.547 → 0.617`).
 - **4 s look-ahead & GRU trade-offs:** `la4_rot90_noise_mild` reached the highest clean val Bite F1 (`0.794`), and `fd1_cnn_gru_rot90_noise` achieved the highest `90°` noisy F1 (`0.683`) and clean Drink F1 (`0.851`), but `la1_rot90_noise` stays stronger under `0°–60°` noise with `1 s` latency and `19×` faster CPU speed (`5.5` vs `109.1 ms/min`). Mild `2×` class weighting (`_w2`) underperformed unweighted `none` at every angle.
 
@@ -138,7 +138,21 @@ Final leakage-free results from `results/runs/fd1_personalization_cnn_7fold_fold
 
 ---
 
-## 6. What's Next
+## 6. Apple Watch findings (11 December 2026)
 
-1. **Live Demo & Phone Calibration:** Test `run_live.py` + `ui.html` locally using `fd1_cnn_causal_cw_none` (and `clemson_cnn_pw_none`) with a real phone running Sensor Logger, lock in `--axes`, and record a backup video.
-2. **A1 Poster & Pitch Prep:** Use the 7 exported 300-DPI figures in `results/figures/` to design/print the A1 portrait poster and rehearse the 3–5 minute pitch + individual Q&A.
+Four selected models were compared on the same saved watch recordings. In two
+counted trials, the wearer reported three bites and six sips per hand. With the
+original axes, `rot90_noise` emitted 2 bite / 1 sip events on the left and
+3 bite / 3 sip events on the right. The other model counts, orientation
+trade-offs, missing-data intervals and positive controls are documented in
+[WATCH_VALIDATION.md](WATCH_VALIDATION.md) and
+[the aggregate results JSON](results/watch_validation_2026-12-11.json).
+These are predicted counts, not matched-event precision, recall or F1.
+The provisional demo configuration is `rot90_noise`, `sensor_logger`, `watch`,
+axes `x,y,z`, on the right eating hand; no model or axis defaults were changed.
+Real-watch Clemson meal accuracy remains unverified.
+
+## 7. What's Next
+
+1. **Live Validation & Demo:** Retain the provisional watch configuration above, annotate actual events/negative periods, and verify the hosted deployment. Test the Clemson watch meal path separately if claiming live meal accuracy, and record a backup demonstration.
+2. **A1 Poster & Pitch Prep:** Update the A1 portrait poster/report with corrected Q5, augmentation results and watch limitations; rehearse the pitch and individual Q&A.

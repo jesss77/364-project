@@ -1,0 +1,492 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "source_code_commit": "852680aaa50e1e986c2435db015c14f154fa035a",
+  "study_type": "Exploratory single-user Apple Watch development trials; not a final independent accuracy study",
+  "setup": {
+    "device": "Apple Watch via paired iPhone Sensor Logger HTTP Push",
+    "profile": "sensor_logger",
+    "sensor_source": "watch",
+    "standardised_units": true,
+    "gesture_rate_hz": 16,
+    "baseline_axes": "x,y,z",
+    "user_reports_same_watch_orientation_and_settings_between_wrists": true,
+    "meal_model_enabled_in_short_watch_trials": false
+  },
+  "counted_trials": [
+    {
+      "id": "counted_left",
+      "hand": "left",
+      "duration_seconds": 112.349046,
+      "actual_counts_source": "User confirmation; approximate action timings",
+      "actual_counts": {
+        "bites": 3,
+        "straw_sips": 3,
+        "cup_sips": 3,
+        "total_sips": 6
+      },
+      "raw_sample_gaps_over_250ms": [],
+      "rejected_messages": 0,
+      "predictions": [
+        {
+          "model": "fd1_cnn_causal_la1_rot90_noise",
+          "axes": "x,y,z",
+          "stream_final_counts": {
+            "bite": 2,
+            "sip": 1
+          },
+          "offline_counts": {
+            "bite": 2,
+            "sip": 1
+          },
+          "predicted_events": [
+            {
+              "type": "bite",
+              "start": 25.0625,
+              "end": 26.5
+            },
+            {
+              "type": "bite",
+              "start": 31.3125,
+              "end": 32.625
+            },
+            {
+              "type": "sip",
+              "start": 90.0,
+              "end": 92.125
+            }
+          ]
+        },
+        {
+          "model": "fd1_cnn_causal_la1_rot90",
+          "axes": "x,y,z",
+          "stream_final_counts": {
+            "bite": 2,
+            "sip": 0
+          },
+          "offline_counts": {
+            "bite": 2,
+            "sip": 0
+          },
+          "predicted_events": [
+            {
+              "type": "bite",
+              "start": 24.4375,
+              "end": 26.625
+            },
+            {
+              "type": "bite",
+              "start": 31.0,
+              "end": 32.75
+            }
+          ]
+        },
+        {
+          "model": "fd1_cnn_causal_la1_rot180_noise_mild",
+          "axes": "x,y,z",
+          "stream_final_counts": {
+            "bite": 2,
+            "sip": 4
+          },
+          "offline_counts": {
+            "bite": 2,
+            "sip": 4
+          },
+          "predicted_events": [
+            {
+              "type": "bite",
+              "start": 25.3125,
+              "end": 26.625
+            },
+            {
+              "type": "bite",
+              "start": 31.0625,
+              "end": 32.5625
+            },
+            {
+              "type": "sip",
+              "start": 46.8125,
+              "end": 47.5625
+            },
+            {
+              "type": "sip",
+              "start": 76.5,
+              "end": 77.75
+            },
+            {
+              "type": "sip",
+              "start": 82.5,
+              "end": 84.625
+            },
+            {
+              "type": "sip",
+              "start": 89.375,
+              "end": 92.0625
+            }
+          ]
+        },
+        {
+          "model": "fd1_cnn_gru_cw_none",
+          "axes": "x,y,z",
+          "stream_final_counts": {
+            "bite": 0,
+            "sip": 0
+          },
+          "offline_counts": {
+            "bite": 0,
+            "sip": 0
+          },
+          "predicted_events": []
+        }
+      ]
+    },
+    {
+      "id": "counted_right",
+      "hand": "right",
+      "duration_seconds": 161.881039,
+      "actual_counts_source": "User confirmation; approximate action timings",
+      "actual_counts": {
+        "bites": 3,
+        "straw_sips": 3,
+        "cup_sips": 3,
+        "total_sips": 6
+      },
+      "raw_sample_gaps_over_250ms": [
+        {
+          "start": 14.7997757,
+          "end": 15.8311542,
+          "seconds": 1.0313785000000006
+        },
+        {
+          "start": 85.7856783,
+          "end": 93.9670318,
+          "seconds": 8.1813535
+        },
+        {
+          "start": 103.6605406,
+          "end": 104.6919723,
+          "seconds": 1.0314316999999988
+        },
+        {
+          "start": 130.7279557,
+          "end": 131.7593787,
+          "seconds": 1.031423000000018
+        }
+      ],
+      "rejected_messages": 0,
+      "predictions": [
+        {
+          "model": "fd1_cnn_causal_la1_rot90_noise",
+          "axes": "x,y,z",
+          "stream_final_counts": {
+            "bite": 3,
+            "sip": 3
+          },
+          "offline_counts": {
+            "bite": 3,
+            "sip": 3
+          },
+          "predicted_events": [
+            {
+              "type": "bite",
+              "start": 22.9375,
+              "end": 24.3125
+            },
+            {
+              "type": "bite",
+              "start": 28.4375,
+              "end": 30.25
+            },
+            {
+              "type": "bite",
+              "start": 48.4375,
+              "end": 49.375
+            },
+            {
+              "type": "sip",
+              "start": 99.0,
+              "end": 99.875
+            },
+            {
+              "type": "sip",
+              "start": 105.125,
+              "end": 107.25
+            },
+            {
+              "type": "sip",
+              "start": 120.5,
+              "end": 121.0625
+            }
+          ]
+        },
+        {
+          "model": "fd1_cnn_causal_la1_rot90",
+          "axes": "x,y,z",
+          "stream_final_counts": {
+            "bite": 2,
+            "sip": 1
+          },
+          "offline_counts": {
+            "bite": 2,
+            "sip": 1
+          },
+          "predicted_events": [
+            {
+              "type": "bite",
+              "start": 22.875,
+              "end": 24.5
+            },
+            {
+              "type": "bite",
+              "start": 27.9375,
+              "end": 30.625
+            },
+            {
+              "type": "sip",
+              "start": 105.4375,
+              "end": 106.875
+            }
+          ]
+        },
+        {
+          "model": "fd1_cnn_causal_la1_rot180_noise_mild",
+          "axes": "x,y,z",
+          "stream_final_counts": {
+            "bite": 1,
+            "sip": 5
+          },
+          "offline_counts": {
+            "bite": 1,
+            "sip": 5
+          },
+          "predicted_events": [
+            {
+              "type": "sip",
+              "start": 22.125,
+              "end": 24.4375
+            },
+            {
+              "type": "bite",
+              "start": 28.4375,
+              "end": 30.125
+            },
+            {
+              "type": "sip",
+              "start": 27.125,
+              "end": 28.875
+            },
+            {
+              "type": "sip",
+              "start": 96.9375,
+              "end": 101.4375
+            },
+            {
+              "type": "sip",
+              "start": 104.4375,
+              "end": 108.1875
+            },
+            {
+              "type": "sip",
+              "start": 118.75,
+              "end": 122.0625
+            }
+          ]
+        },
+        {
+          "model": "fd1_cnn_gru_cw_none",
+          "axes": "x,y,z",
+          "stream_final_counts": {
+            "bite": 0,
+            "sip": 0
+          },
+          "offline_counts": {
+            "bite": 0,
+            "sip": 0
+          },
+          "predicted_events": []
+        }
+      ]
+    }
+  ],
+  "orientation_checks": {
+    "recordings": 10,
+    "model_mapping_checks": 80,
+    "candidate_axes": {
+      "left": "-y,x,z",
+      "right": "y,-x,z"
+    },
+    "candidate_selection": "Exploratory GRU recordings, before applying candidates to the later counted files",
+    "physical_calibration_verified": false,
+    "applied_to_project_defaults": false,
+    "stream_offline_count_agreement": {
+      "total": 80,
+      "equal_event_counts": 76,
+      "differences": [
+        {
+          "run": "fd1_cnn_gru_cw_none",
+          "axes": "-y,x,z",
+          "stream_counts": {
+            "bite": 3,
+            "sip": 2
+          },
+          "offline_counts": {
+            "bite": 3,
+            "sip": 1
+          },
+          "recording_id": "exploratory_left"
+        },
+        {
+          "run": "fd1_cnn_gru_cw_none",
+          "axes": "y,-x,z",
+          "stream_counts": {
+            "bite": 4,
+            "sip": 2
+          },
+          "offline_counts": {
+            "bite": 4,
+            "sip": 1
+          },
+          "recording_id": "exploratory_right"
+        },
+        {
+          "run": "fd1_cnn_gru_cw_none",
+          "axes": "y,-x,z",
+          "stream_counts": {
+            "bite": 4,
+            "sip": 3
+          },
+          "offline_counts": {
+            "bite": 4,
+            "sip": 2
+          },
+          "recording_id": "exploratory_right"
+        },
+        {
+          "run": "fd1_cnn_gru_cw_none",
+          "axes": "y,-x,z",
+          "stream_counts": {
+            "bite": 2,
+            "sip": 1
+          },
+          "offline_counts": {
+            "bite": 1,
+            "sip": 1
+          },
+          "recording_id": "exploratory_right"
+        }
+      ],
+      "note": "All four differences occur in axis-remapped GRU configurations; streaming and offline context/chunk boundaries differ. No root cause claimed or production change made."
+    },
+    "counted_candidate_examples": [
+      {
+        "hand": "left",
+        "model": "fd1_cnn_gru_cw_none",
+        "axes": "-y,x,z",
+        "predicted_bite_events": 6,
+        "reported_actual_bites": 3
+      },
+      {
+        "hand": "right",
+        "model": "fd1_cnn_causal_la1_rot90_noise",
+        "axes": "y,-x,z",
+        "predicted_bite_events": 0,
+        "predicted_sip_events": 6
+      }
+    ],
+    "interpretation": "Axis sensitivity is demonstrated; no universal or physically verified correction established. More detections do not establish improved accuracy."
+  },
+  "positive_controls": {
+    "gru": {
+      "recording": "KU Leuven development test participant 01, right wrist",
+      "duration_seconds": 360,
+      "true_bite_events": 10,
+      "true_sip_events": 8,
+      "predicted_bite_events": 7,
+      "predicted_sip_events": 8,
+      "purpose": "Checkpoint responds on native dataset features; counts alone are not matched-event accuracy"
+    },
+    "clemson": {
+      "recording": "P2016",
+      "split": "test",
+      "recording_hours": 15.18887037037037,
+      "labelled_intervals_seconds": [
+        [
+          679.0,
+          949.0
+        ],
+        [
+          15227.0,
+          15818.0
+        ],
+        [
+          37849.0,
+          38748.0
+        ]
+      ],
+      "labelled_event_count": 3,
+      "window_scores_checked": 302,
+      "max_stream_vs_direct_window_score_difference": 0.0,
+      "stream_changes": [
+        {
+          "type": "meal started",
+          "time": 720.0,
+          "probability": 0.773862212896347
+        },
+        {
+          "type": "meal ended",
+          "time": 1260.0,
+          "start": 720.0,
+          "probability": 0.0546931866556406
+        },
+        {
+          "type": "meal started",
+          "time": 15120.0,
+          "probability": 0.5579487830400467
+        },
+        {
+          "type": "meal ended",
+          "time": 16020.0,
+          "start": 15120.0,
+          "probability": 0.06119147688150406
+        },
+        {
+          "type": "meal started",
+          "time": 37980.0,
+          "probability": 0.5012561976909637
+        },
+        {
+          "type": "meal ended",
+          "time": 39060.0,
+          "start": 37980.0,
+          "probability": 0.09555346611887217
+        }
+      ],
+      "still_in_meal_at_recording_end": false,
+      "limitations": [
+        "Positive pipeline check on one fixed test recording; not a new full-dataset benchmark.",
+        "Model was given prepared Clemson features in its native target units, not a real-watch stream.",
+        "Streaming decoding and offline episode reconstruction have different availability of future windows."
+      ]
+    }
+  },
+  "software_checks": {
+    "regression_tests_passed": 46,
+    "selected_checkpoints_load_checked": 9
+  },
+  "provisional_demo": {
+    "model": "fd1_cnn_causal_la1_rot90_noise",
+    "axes": "x,y,z",
+    "hand": "right eating hand",
+    "status": "Provisional configuration; no claim of reliable detection across all hands or actions",
+    "project_default_changed": false
+  },
+  "limitations": [
+    "User reported three bites, three straw sips and three cup sips per hand; timings deviated from the planned schedule.",
+    "Exact action intervals and non-eating-phase boundaries were not annotated; no event precision, recall or F1 is reported.",
+    "Predicted counts can include duplicates, merged events and wrong class labels; ratios must not be interpreted as accuracy.",
+    "Right counted trial includes an 8.181-second missing interval plus approximately one-second gaps; the current converter repeats prior values across gaps.",
+    "Trial lengths were approximately 112 seconds left and 162 seconds right; shorter than the planned 230-second protocol.",
+    "These recordings informed development and model selection; they are not an untouched final test set.",
+    "Native Clemson feature checks do not verify watch-to-Clemson unit/frame conversion or real-watch meal accuracy."
+  ]
+}
