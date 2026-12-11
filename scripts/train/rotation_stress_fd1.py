@@ -14,7 +14,7 @@ from common import (
     load_windows,
     normalize,
     predict_sequence,
-    rotation_matrix,
+    augment_window,
     save_json,
 )
 from metrics import confusion_matrix, match_segments, per_class_scores, prf, segments
@@ -38,6 +38,24 @@ def parse_args():
     parser.add_argument("--angles", type=float, nargs="+", default=[0, 15, 30, 45, 90, 180])
     parser.add_argument("--repeats", type=int, default=1, help="Random axes tried per recording and angle")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--noise-std",
+        type=float,
+        default=0.0,
+        help="Gaussian sensor noise as a multiple of each channel's training standard deviation",
+    )
+    parser.add_argument(
+        "--bias-std",
+        type=float,
+        default=0.0,
+        help="Random per-window channel bias as a multiple of each channel's training standard deviation",
+    )
+    parser.add_argument(
+        "--scale-std",
+        type=float,
+        default=0.0,
+        help="Random per-channel multiplicative scale error, expressed as a standard deviation",
+    )
     parser.add_argument("--output-name", default=None)
     return parser.parse_args()
 
@@ -61,12 +79,20 @@ def load_run(run):
     return model, config, mean, std
 
 
-def axis_for(seed, relative_file, angle, repeat):
-    key = f"{seed}|{relative_file}|{angle:g}|{repeat}".encode()
-    return np.random.default_rng(zlib.crc32(key)).normal(size=3)
-
-
-def score(model, config, mean, std, files, store, angle, repeat, seed):
+def score(
+    model,
+    config,
+    mean,
+    std,
+    files,
+    store,
+    angle,
+    repeat,
+    seed,
+    noise_std,
+    bias_std,
+    scale_std,
+):
     min_length = round(config["min_event_seconds"] * SAMPLE_RATE)
     merge_gap = round(config["merge_gap_seconds"] * SAMPLE_RATE)
     confusion = np.zeros((3, 3), dtype=np.int64)
@@ -78,9 +104,20 @@ def score(model, config, mean, std, files, store, angle, repeat, seed):
         X = np.asarray(X, dtype=np.float32)
         y = np.asarray(y)
 
-        if angle:
-            R = rotation_matrix(axis_for(seed, relative_file, angle, repeat), angle).astype(np.float32)
-            X = np.hstack([X[:, :3] @ R.T, X[:, 3:] @ R.T])
+        disturbance_key = (
+            f"{seed}|{relative_file}|{angle:g}|{repeat}|"
+            f"noise:{noise_std:g}|bias:{bias_std:g}|scale:{scale_std:g}"
+        ).encode()
+        rng = np.random.default_rng(zlib.crc32(disturbance_key))
+        X = augment_window(
+            X,
+            max_degrees=angle,
+            noise_std=noise_std,
+            bias_std=bias_std,
+            scale_std=scale_std,
+            std=std,
+            rng=rng,
+        )
 
         logits = predict_sequence(
             model,
@@ -114,6 +151,14 @@ def score(model, config, mean, std, files, store, angle, repeat, seed):
 
 def main():
     args = parse_args()
+    for name, value in (
+        ("noise-std", args.noise_std),
+        ("bias-std", args.bias_std),
+        ("scale-std", args.scale_std),
+    ):
+        if value < 0:
+            raise SystemExit(f"--{name} must be non-negative")
+
     store = RecordingStore(CACHE_DIR)
     files = recordings(load_windows(WINDOWS_PATH, args.split))
 
@@ -130,7 +175,20 @@ def main():
         for angle in args.angles:
             repeats = 1 if angle == 0 else args.repeats
             results = [
-                score(model, config, mean, std, files, store, angle, repeat, args.seed)
+                score(
+                    model,
+                    config,
+                    mean,
+                    std,
+                    files,
+                    store,
+                    angle,
+                    repeat,
+                    args.seed,
+                    args.noise_std,
+                    args.bias_std,
+                    args.scale_std,
+                )
                 for repeat in range(repeats)
             ]
             row = {
@@ -164,7 +222,15 @@ def main():
             "angles": args.angles,
             "repeats": args.repeats,
             "seed": args.seed,
-            "method": "each recording turned by exactly the given angle around a random axis fixed per recording, angle and repeat; same rotation for accelerometer and gyroscope",
+            "noise_std": args.noise_std,
+            "bias_std": args.bias_std,
+            "scale_std": args.scale_std,
+            "method": (
+                "each recording turned by exactly the given angle around a random axis "
+                "fixed per recording, angle and repeat; same rotation for accelerometer "
+                "and gyroscope; Gaussian noise, bias and scale errors use deterministic "
+                "per-recording perturbations and training-channel standard deviations"
+            ),
             "rows": rows,
         },
     )

@@ -1,0 +1,58 @@
+{
+  "split": "validation",
+  "recordings": 14,
+  "angles": [
+    0.0,
+    45.0,
+    90.0,
+    180.0
+  ],
+  "repeats": 2,
+  "seed": 42,
+  "noise_std": 0.1,
+  "bias_std": 0.05,
+  "scale_std": 0.02,
+  "method": "each recording turned by exactly the given angle around a random axis fixed per recording, angle and repeat; same rotation for accelerometer and gyroscope; Gaussian noise, bias and scale errors use deterministic per-recording perturbations and training-channel standard deviations",
+  "rows": [
+    {
+      "run": "fd1_cnn_causal_la1_rot90",
+      "model": "cnn_causal_la16",
+      "trained_rotation_degrees": 90.0,
+      "angle_degrees": 0.0,
+      "eating_f1": 0.607745849597893,
+      "drinking_f1": 0.7721246271130262,
+      "bite_f1": 0.7597765363128491,
+      "bite_count_mae": 30.0
+    },
+    {
+      "run": "fd1_cnn_causal_la1_rot90",
+      "model": "cnn_causal_la16",
+      "trained_rotation_degrees": 90.0,
+      "angle_degrees": 45.0,
+      "eating_f1": 0.6025524741386422,
+      "drinking_f1": 0.7355541146477336,
+      "bite_f1": 0.7462851288073604,
+      "bite_count_mae": 27.214285714285715
+    },
+    {
+      "run": "fd1_cnn_causal_la1_rot90",
+      "model": "cnn_causal_la16",
+      "trained_rotation_degrees": 90.0,
+      "angle_degrees": 90.0,
+      "eating_f1": 0.5621859640474762,
+      "drinking_f1": 0.7049156824165523,
+      "bite_f1": 0.7068319535827181,
+      "bite_count_mae": 30.85714285714286
+    },
+    {
+      "run": "fd1_cnn_causal_la1_rot90",
+      "model": "cnn_causal_la16",
+      "trained_rotation_degrees": 90.0,
+      "angle_degrees": 180.0,
+      "eating_f1": 0.323843786339108,
+      "drinking_f1": 0.3204495709080467,
+      "bite_f1": 0.44396274354705184,
+      "bite_count_mae": 72.64285714285714
+    }
+  ]
+}

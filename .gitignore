@@ -27,6 +27,7 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+web/_env
 firebase-key.js
 node_modules/
 web/dist/

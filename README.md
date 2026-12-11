@@ -315,7 +315,27 @@ Selected validation **bite event F1** scores from [rotation_stress_validation.js
 
 The stress experiment supports a finding regarding orientation sensitivity. It does not establish the cause of missed bites in a particular Apple Watch trial.
 
-Noise and gain augmentation have been drafted separately but are not integrated into the training pipeline in the current checkout.
+### Sensor Noise Augmentation
+
+Training and stress validation support reproducible Gaussian sensor noise, per-window sensor bias and per-channel scale error. These values are multiples of the training split's per-channel standard deviations:
+
+```text
+--noise-std 0.1
+--bias-std 0.05
+--scale-std 0.02
+```
+
+Train the causal 90-degree model with rotation and mixed noise:
+
+```powershell
+python scripts/train/train_fd1.py --model cnn --causal --lookahead-seconds 1 --rotate-degrees 90 --noise-std 0.1 --bias-std 0.05 --scale-std 0.02 --class-weight none --lr 5e-4 --dropout 0.2 --epochs 30 --patience 7 --run-name fd1_cnn_causal_la1_rot90_noise
+```
+
+Stress the resulting checkpoint under combined orientation and noise perturbations:
+
+```powershell
+python scripts/train/rotation_stress_fd1.py fd1_cnn_causal_la1_rot90_noise --split validation --angles 0 15 30 45 60 90 180 --repeats 2 --noise-std 0.1 --bias-std 0.05 --scale-std 0.02 --output-name noise_stress_validation
+```
 
 ### Clemson Meal Model
 

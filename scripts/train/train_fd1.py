@@ -21,7 +21,7 @@ from common import (
     normalize,
     pick_device,
     predict_sequence,
-    rotate_window,
+    augment_window,
     save_json,
     seed_worker,
     set_seed,
@@ -78,6 +78,24 @@ def parse_args():
         type=float,
         default=0.0,
         help="Rotate each training window by a random 3D rotation of up to this angle (180 = any orientation).",
+    )
+    parser.add_argument(
+        "--noise-std",
+        type=float,
+        default=0.0,
+        help="Gaussian sensor noise as a multiple of each channel's training standard deviation.",
+    )
+    parser.add_argument(
+        "--bias-std",
+        type=float,
+        default=0.0,
+        help="Random per-window channel bias as a multiple of each channel's training standard deviation.",
+    )
+    parser.add_argument(
+        "--scale-std",
+        type=float,
+        default=0.0,
+        help="Random per-channel multiplicative scale error, expressed as a standard deviation.",
     )
     parser.add_argument("--channels", type=int, default=64)
     parser.add_argument("--dropout", type=float, default=0.1)
@@ -395,14 +413,32 @@ def main():
     mean, std = load_normalization(NORMALIZATION_PATH)
     store = RecordingStore(CACHE_DIR)
 
+    for name, value in (
+        ("noise-std", args.noise_std),
+        ("bias-std", args.bias_std),
+        ("scale-std", args.scale_std),
+    ):
+        if value < 0:
+            raise SystemExit(f"--{name} must be non-negative")
+
     rows = {
         split_name: load_windows(WINDOWS_PATH, split_name)
         for split_name in ("train", "validation", "test")
     }
 
     augment = (
-        partial(rotate_window, max_degrees=args.rotate_degrees)
+        partial(
+            augment_window,
+            max_degrees=args.rotate_degrees,
+            noise_std=args.noise_std,
+            bias_std=args.bias_std,
+            scale_std=args.scale_std,
+            std=std,
+        )
         if args.rotate_degrees > 0
+        or args.noise_std > 0
+        or args.bias_std > 0
+        or args.scale_std > 0
         else None
     )
     train_set = WindowDataset(rows["train"], store, mean, std, gesture_target, augment)

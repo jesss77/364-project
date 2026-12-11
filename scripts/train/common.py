@@ -159,6 +159,85 @@ def rotate_window(X, max_degrees):
     return np.hstack([X[:, :3] @ R.T, X[:, 3:] @ R.T])
 
 
+def add_sensor_noise(
+    X,
+    noise_std=0.0,
+    bias_std=0.0,
+    scale_std=0.0,
+    std=None,
+    rng=None,
+):
+    X = np.asarray(X, dtype=np.float32).copy()
+    noise_std = float(noise_std)
+    bias_std = float(bias_std)
+    scale_std = float(scale_std)
+
+    if min(noise_std, bias_std, scale_std) < 0:
+        raise ValueError("Sensor-noise parameters must be non-negative")
+
+    if not (noise_std or bias_std or scale_std):
+        return X
+
+    rng = rng or np.random
+    channel_std = np.ones(X.shape[1], dtype=np.float32)
+    if std is not None:
+        channel_std = np.asarray(std, dtype=np.float32)
+        if channel_std.shape != (X.shape[1],):
+            raise ValueError(
+                f"std must contain one value per channel; got {channel_std.shape}"
+            )
+
+    if scale_std:
+        scale = 1.0 + rng.normal(
+            0.0, scale_std, size=(1, X.shape[1])
+        ).astype(np.float32)
+        X *= scale
+
+    if bias_std:
+        bias = rng.normal(
+            0.0, bias_std, size=(1, X.shape[1])
+        ).astype(np.float32) * channel_std.reshape(1, -1)
+        X += bias
+
+    if noise_std:
+        noise = rng.normal(
+            0.0, noise_std, size=X.shape
+        ).astype(np.float32) * channel_std.reshape(1, -1)
+        X += noise
+
+    return X
+
+
+def augment_window(
+    X,
+    max_degrees=0.0,
+    noise_std=0.0,
+    bias_std=0.0,
+    scale_std=0.0,
+    std=None,
+    rng=None,
+):
+    X = np.asarray(X, dtype=np.float32)
+    if max_degrees > 0:
+        if rng is None:
+            X = rotate_window(X, max_degrees)
+        else:
+            R = rotation_matrix(
+                rng.normal(size=3),
+                rng.uniform(0, max_degrees),
+            ).astype(np.float32)
+            X = np.hstack([X[:, :3] @ R.T, X[:, 3:] @ R.T])
+
+    return add_sensor_noise(
+        X,
+        noise_std=noise_std,
+        bias_std=bias_std,
+        scale_std=scale_std,
+        std=std,
+        rng=rng,
+    )
+
+
 class WindowDataset(Dataset):
     def __init__(self, rows, store, mean, std, target_fn, augment=None):
         self.rows = rows
