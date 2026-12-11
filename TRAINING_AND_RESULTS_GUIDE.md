@@ -84,13 +84,17 @@ python scripts/train/train_fd1.py --model cnn --causal --class-weight none --lr 
 python scripts/train/train_fd1.py --model transformer --class-weight none --lr 3e-4 --dropout 0.2 --weight-decay 1e-3 --epochs 35 --patience 8 --eval-test --run-name fd1_transformer_cw_none
 ```
 
-#### 3. Rotation-Robust Live Demo Models & Orientation Stress Test
+#### 3. Rotation + Sensor-Noise Robust Live Demo Models & Stress Tests
 ```bash
+# Best live model: 1 s look-ahead + 90° rotation + Gaussian sensor noise/bias/scale
+python scripts/train/train_fd1.py --model cnn --causal --class-weight none --lookahead-seconds 1 --rotate-degrees 90 --noise-std 0.1 --bias-std 0.05 --scale-std 0.02 --lr 5e-4 --dropout 0.2 --epochs 30 --patience 7 --eval-test --run-name fd1_cnn_causal_la1_rot90_noise
+
+# Rotation-only baselines (90° and 180°)
 python scripts/train/train_fd1.py --model cnn --causal --class-weight none --lookahead-seconds 1 --rotate-degrees 90 --lr 5e-4 --dropout 0.2 --epochs 30 --patience 7 --eval-test --run-name fd1_cnn_causal_la1_rot90
 python scripts/train/train_fd1.py --model cnn --causal --class-weight none --lookahead-seconds 1 --rotate-degrees 180 --lr 5e-4 --dropout 0.2 --epochs 30 --patience 7 --eval-test --run-name fd1_cnn_causal_la1_rot180
 
-# Orientation stress test across 0°–180° (saves CSV, JSON & PNG)
-python scripts/train/rotation_stress_fd1.py fd1_cnn_causal_cw_none fd1_cnn_causal_la1_rot90 fd1_cnn_causal_la1_rot180 --split validation --angles 0 15 30 45 60 90 180 --repeats 2
+# Exact-angle + sensor-noise stress test across 0°–180° (saves CSV, JSON & PNG)
+python scripts/train/rotation_stress_fd1.py fd1_cnn_causal_cw_none fd1_cnn_causal_la1_rot90 fd1_cnn_causal_la1_rot90_noise fd1_cnn_causal_la1_rot180 --split validation --angles 0 15 30 45 60 90 180 --repeats 2 --noise-std 0.1 --bias-std 0.05 --scale-std 0.02 --output-name noise_stress_validation
 ```
 
 #### 4. Compare All KU Leuven Runs & Run `int8` Quantization (Q6)

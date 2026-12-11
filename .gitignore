@@ -40,3 +40,5 @@ web/dist/
 !/results/runs/fd1_cnn_gru_cw_none/best.pt
 !/results/runs/fd1_transformer_cw_none/best.pt
 !/results/runs/fd1_cnn_causal_la1_rot90/best.pt
+!/results/runs/fd1_cnn_causal_la1_rot90_noise/best.pt
+!/results/runs/fd1_cnn_causal_la1_rot180_noise_mild/best.pt

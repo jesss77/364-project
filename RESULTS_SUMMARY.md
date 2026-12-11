@@ -56,18 +56,26 @@ Switching from `--class-weight sqrt` to **`--class-weight none`** boosted **ever
 - **Eating Speed (Q2):** `fd1_cnn_gru_cw_none` reached **0.62 bites/min MAE** (`1.44 s` between-bite MAE) on validation and **0.86 bites/min MAE** (`1.80 s` between-bite MAE) on unseen test participants.
 - **Accuracy vs. Efficiency (Q4 & Q6):** CNN-GRU wins accuracy (`0.817`), Dilated CNN is **18× faster on CPU** (`5.7 ms/min`), and Causal CNN hits `0.751` with **0.0 s delay** for the live demo. Static `int8` shrinks CNN & Causal CNN **3.2× down to 273 KB** with zero accuracy loss.
 
-### Live Demo Look-Ahead & Rotation Robustness (`0°–180°` Stress Test)
+### Live Demo Look-Ahead, Rotation & Sensor-Noise Robustness (`0°–180°` Stress Tests)
 
-To handle real wrist/device orientation shifts during live streaming (`results/rotation_stress_validation.json` and `results/figures/rotation_stress_validation.png`), we trained 1-second look-ahead causal CNNs with 3D rotation augmentation (`60°`, `90°`, `180°`) and tested them under fixed validation rotations:
+To handle real smartwatch/phone orientation shifts and consumer IMU noise during live streaming (`results/rotation_stress_validation.json`, `results/noise_stress_validation.json`, and `results/figures/noise_stress_validation.png`), we trained causal CNNs (1 s and 4 s look-ahead) plus a 90°-augmented `CNN-GRU` with 3D rotation (`60°`, `90°`, `180°`) and combined sensor noise (`--noise-std 0.1 --bias-std 0.05 --scale-std 0.02`, plus a milder `0.05 / 0.02 / 0.05` variant).
 
-| Run | Val `0°` | Val `45°` | Val `90°` | Val `180°` | **Test Bite F1** (`f32` / `int8`) | **Test Drink F1** | **Test MAE** |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| `fd1_cnn_causal_cw_none` (0 s, no rot) | `0.734` | `0.300` | `0.009` | `0.034` | `0.751` / `0.759` | `0.787` | `28.7` |
-| **`fd1_cnn_causal_la1_rot90`** (1 s, 90° rot) | **`0.764`** | **`0.722`** | **`0.644`** | `0.148` | **`0.773`** / **`0.769`** | **`0.772`** | **`27.3`** |
-| `fd1_cnn_causal_la1_rot180` (1 s, 180° rot) | `0.714` | `0.687` | `0.642` | **`0.595`** | `0.695` / `0.686` | `0.736` | `36.3` |
+#### Combined Exact-Angle + Sensor-Noise Stress Test (Validation Bite Event F1, `noise=0.1, bias=0.05, scale=0.02`)
 
-- Non-rotated causal models collapse at `90°` (`0.009` F1).
-- `fd1_cnn_causal_la1_rot90` improves unseen-test Bite F1 by **+0.078** over `rot180` (`0.773` vs. `0.695`) while staying strong across realistic `0°–90°` wrist orientations and compressing to `0.27 MB` (`int8` Bite F1 `0.769`). Mild `2×` bite class weighting (`_w2`) underperformed unweighted `none` at every angle.
+| Run | Look-ahead | Clean Val Bite F1 / MAE | `0°` | `30°` | `45°` | `60°` | `90°` | `180°` | **Test Bite F1** (`f32` / `int8`) | **Test MAE** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `fd1_cnn_causal_cw_none` (no aug) | `0 s` | `0.734` / `38.7` | `0.734` | `0.617` | `0.270` | `0.132` | `0.007` | `0.026` | `0.751` / `0.759` | `28.7` |
+| `fd1_cnn_causal_la1_rot90` | `1 s` | `0.764` / `27.0` | `0.756` | `0.735` | `0.701` | `0.684` | `0.610` | `0.112` | `0.773` / `0.769` | `27.3` |
+| **`fd1_cnn_causal_la1_rot90_noise` (Winner)** | **`1 s`** | **`0.780` / `28.4`** | **`0.782`** | `0.764` | **`0.738`** | **`0.716`** | `0.623` | `0.108` | **`0.790` / `0.788`** | **`20.7`** |
+| `fd1_cnn_causal_la4_rot90_noise_mild` | `4 s` | **`0.794` / `25.3`** | `0.774` | **`0.772`** | `0.719` | `0.682` | `0.601` | `0.081` | — | — |
+| `fd1_cnn_causal_la1_rot180` | `1 s` | `0.714` / `36.0` | `0.697` | `0.680` | `0.663` | `0.661` | `0.596` | `0.547` | `0.695` / `0.686` | `36.3` |
+| **`fd1_cnn_causal_la1_rot180_noise_mild`** | **`1 s`** | **`0.739` / `33.7`** | `0.730` | `0.713` | `0.703` | `0.694` | `0.661` | **`0.617`** | `0.676` / `0.682` | `34.0` |
+| `fd1_cnn_gru_rot90_noise` | `15 s` | `0.778` / `29.0` | `0.778` | **`0.772`** | `0.732` | `0.714` | **`0.683`** | `0.304` | — | — |
+
+**Key Takeaways:**
+- **New best live wearable model (`fd1_cnn_causal_la1_rot90_noise`):** Beats plain `la1_rot90` at **every angle `0°–90°`** under sensor noise (`0.782` at `0°`, `0.738` at `45°`, `0.716` at `60°`, `0.623` at `90°`), and on the **unseen test split** achieves **`0.790` Bite F1** (`0.788` at **`0.274 MB` `int8`**, `5.5 ms/min` CPU) and **`20.7` Bite MAE** — the **lowest test Bite MAE of any model in the project** (even lower than offline `CNN-GRU`'s `22.0`), at only **1 s** look-ahead.
+- **Full `0°–180°` noise upgrade (`fd1_cnn_causal_la1_rot180_noise_mild`):** Beats old `la1_rot180` across every single angle `0°–180°` (+6.5 pts at `90°`: `0.596 → 0.661`, +7.0 pts at `180°`: `0.547 → 0.617`).
+- **4 s look-ahead & GRU trade-offs:** `la4_rot90_noise_mild` reached the highest clean val Bite F1 (`0.794`), and `fd1_cnn_gru_rot90_noise` achieved the highest `90°` noisy F1 (`0.683`) and clean Drink F1 (`0.851`), but `la1_rot90_noise` stays stronger under `0°–60°` noise with `1 s` latency and `19×` faster CPU speed (`5.5` vs `109.1 ms/min`). Mild `2×` class weighting (`_w2`) underperformed unweighted `none` at every angle.
 
 ---
 

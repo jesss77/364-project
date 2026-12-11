@@ -1,0 +1,39 @@
+{
+  "run": "fd1_cnn_causal_la1_rot180_noise_mild",
+  "model": "cnn_causal_la16",
+  "engine": "qnnpack",
+  "method": "static int8 (FX graph mode, calibrated on training windows)",
+  "calibration_windows": 256,
+  "float32": {
+    "size_mb": 0.86687,
+    "cpu_ms_per_minute_single_thread": 5.894626100052847,
+    "validation": {
+      "eating_f1": 0.5602700584115103,
+      "drinking_f1": 0.7638850054650365,
+      "bite_event_f1": 0.7386759581881531,
+      "bite_count_mae": 33.714285714285715
+    },
+    "test": {
+      "eating_f1": 0.49712634751001894,
+      "drinking_f1": 0.7158475860575882,
+      "bite_event_f1": 0.67621776504298,
+      "bite_count_mae": 34.0
+    }
+  },
+  "int8": {
+    "size_mb": 0.273895,
+    "cpu_ms_per_minute_single_thread": 20.272535699768923,
+    "validation": {
+      "eating_f1": 0.5529544348538791,
+      "drinking_f1": 0.76902907380273,
+      "bite_event_f1": 0.7413489736070381,
+      "bite_count_mae": 35.57142857142857
+    },
+    "test": {
+      "eating_f1": 0.48415901363246366,
+      "drinking_f1": 0.7243886318572373,
+      "bite_event_f1": 0.6820809248554912,
+      "bite_count_mae": 34.0
+    }
+  }
+}

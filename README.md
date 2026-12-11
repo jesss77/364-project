@@ -74,9 +74,10 @@ Seven verified `best.pt` checkpoints (six KU Leuven gesture models and one Clems
 | Task / Model | Run | Headline Result |
 |---|---|---|
 | Best offline gesture model (KU Leuven, 15 s look-ahead) | `fd1_cnn_gru_cw_none` | **0.817** Bite F1, **0.834** Sip F1, `0/0` mix-ups, `22.0` MAE, `0.86` bites/min MAE |
-| Best efficiency/accuracy gesture CNN (`0.27 MB` int8, `5.7 ms/min`) | `fd1_cnn_cw_none` | **0.776** Bite F1 (**0.780** int8), **0.837** Sip F1 |
-| Best live rotation-robust gesture model (1 s look-ahead, `0°–90°`) | `fd1_cnn_causal_la1_rot90` | **0.773** Bite F1 (**0.769** int8), **0.772** Sip F1 |
-| Full `0°–180°` rotation-robust gesture model (1 s look-ahead) | `fd1_cnn_causal_la1_rot180` | **0.695** Bite F1 (`0.595–0.714` val F1 across every angle `0°–180°`) |
+| Best live rotation + noise-robust model (1 s look-ahead, `0°–90°`, `0.27 MB` int8) | `fd1_cnn_causal_la1_rot90_noise` | **0.790** Bite F1 (**0.788** int8), **`20.7` MAE** (lowest test MAE overall), `5.5 ms/min` |
+| Best efficiency/accuracy non-causal CNN (`0.27 MB` int8, `5.7 ms/min`) | `fd1_cnn_cw_none` | **0.776** Bite F1 (**0.780** int8), **0.837** Sip F1 |
+| Live rotation-only gesture model (1 s look-ahead, `0°–90°`) | `fd1_cnn_causal_la1_rot90` | **0.773** Bite F1 (**0.769** int8), **0.772** Sip F1 |
+| Full `0°–180°` rotation-robust gesture model (1 s look-ahead) | `fd1_cnn_causal_la1_rot180` | **0.695** Bite F1 (`rot180_noise_mild` boosts noisy `90°/180°` val F1 to `0.661/0.617`) |
 | Full-day meal detection (Clemson, 53 test days / 165 meals) | `clemson_cnn_pw_none` | **0.694** Episode F1, `71.5%` meals found (`118/165`), `1.94` FP/day, `1.02` meals/day MAE |
 | 7-fold cross-user personalization (Q5, 34 users, fold-only norm) | `fd1_personalization_cnn_7fold_foldnorm_v1` | Zero-shot **0.756** Bite F1 → `all_1min` **0.771** (23/34 improved; hardest 9 users `+0.114` Eat F1) |
 
@@ -95,7 +96,7 @@ For all detailed tables, ablations (`sqrt` vs. `none`, rotation stress tests, `i
 | Personalization | Corrected seven-fold run (`fd1_personalization_cnn_7fold_foldnorm_v1`) and updated Q5 figure are complete using per-fold training-only normalization. | Include final fold-norm Q5 comparison and variance analysis in the final report and poster. |
 | Apple Watch integration | Live Wrist Motion input and CSV, ZIP and JSONL replay are implemented. | Compare `rot90` and `rot180` using the same labelled watch recordings. |
 | Real-watch trials | Sips were detected during initial trials, but bite detection was inconsistent. | Systematically evaluate utensils, hands, resting periods and false positives. |
-| Data augmentation | Rotation augmentation is implemented and evaluated. Noise and gain augmentation have been drafted separately. | Evaluate additional augmentation strategies and integrate them only after validation. |
+| Data augmentation | Rotation (`60°/90°/180°`) and sensor noise/bias/scale augmentation are integrated and evaluated; `fd1_cnn_causal_la1_rot90_noise` reached `0.790` test Bite F1 (`20.7` MAE, `0.788` int8). | Track the new `rot90_noise` checkpoint in `final_model_checkpoints.json` and evaluate on labelled watch trials. |
 | Meal demo | Model loading and generated-stream API checks pass. | Validate using a labelled Clemson replay before making live accuracy claims. |
 | Dashboards | Separate local and hosted workflows, light/dark mode, three original charts and connection instructions are available. | Review the local dashboard design before committing or deploying it. |
 | Software checks | 42 Python regression tests, hosted UI browser checks and the local setup browser flow passed during integration review. | Recheck relevant paths after functional changes. These tests do not measure recognition accuracy. |

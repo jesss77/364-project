@@ -1,4 +1,4 @@
-﻿{
+{
   "source_repository": "jesss77/364-project",
   "source_commit": "0d9843b602e51b141e867f44096b15589212854f",
   "verification": "SHA256 and Git blob identity; weights-only loading; strict model loading; finite tensors and forward outputs",
@@ -52,6 +52,20 @@
       "bytes": 863927,
       "sha256": "62f4f9af586c00055a3ee927f75438b1dc4e4f772b35f9763cc5f4fd42b0ea26",
       "git_blob": "78c10ce121d8fb99637aba569a051167a65972d0"
+    },
+    {
+      "run": "fd1_cnn_causal_la1_rot90_noise",
+      "path": "results/runs/fd1_cnn_causal_la1_rot90_noise/best.pt",
+      "bytes": 863927,
+      "sha256": "9c83d032c51c528c0d86de0a1ae4c8fd4a53d9cc6dc4d5354ac4726a416058fc",
+      "git_blob": "b44b3a7045fafc7a8eb6f50260a699a98f2270a6"
+    },
+    {
+      "run": "fd1_cnn_causal_la1_rot180_noise_mild",
+      "path": "results/runs/fd1_cnn_causal_la1_rot180_noise_mild/best.pt",
+      "bytes": 863927,
+      "sha256": "f2edc13d7828ec4f9e03ef2af9195edeb301aa93bd47409d1725a86445db85ec",
+      "git_blob": "d186533a8c82456f2b93aa0129b36b24d8c2cfd6"
     }
   ]
 }
