@@ -170,7 +170,7 @@ A short bite or sip demonstration does not establish meal detection performance.
 
 The repository contains Clemson dataset evaluation results and software checks of the live inference path.
 
-A native Clemson recording passed a streaming-window pipeline check. Real-watch whole-meal accuracy has not yet been validated.
+A native Clemson recording passed a streaming-window pipeline check. In the final watch trial, the gesture model produced 6 bites and 4 sips confirmed correct by the wearer; Clemson did not declare an eating episode during the brief yogurt/cup session. See [watch findings](WATCH_VALIDATION.md). Longer-meal watch accuracy remains unverified.
 
 ### Troubleshooting
 
@@ -398,7 +398,7 @@ For reproduction commands and normalization audits, see the [training guide](TRA
 | Apple Watch integration | Wrist Motion input and CSV, ZIP and JSONL replay are implemented; saved trials were compared across four models. | Independently verify physical axis alignment and identify timestamp gaps. |
 | Real-watch trials | Counted trials from one wearer show hand/action dependence, misses and counting/classification errors. `rot90_noise` with original axes is the provisional right-hand demo configuration. | Annotate actual event intervals and negative periods before reporting precision, recall or false-positive rates. |
 | Data augmentation | Rotation (`60°/90°/180°`) and sensor noise/bias/scale augmentation are integrated and evaluated; `fd1_cnn_causal_la1_rot90_noise` reached `0.790` test Bite F1 (`20.7` MAE, `0.788` int8). | Retain the tracked checkpoint; verify live performance independently after model selection. |
-| Meal demo | Native Clemson P2016 pipeline check passed: 302 window scores matched direct inference. Real-watch meal accuracy remains unverified. | Validate a complete watch meal separately if making live meal-detection claims. |
+| Meal demo | Native P2016 pipeline check passed; the final watch trial did not detect the brief eating period. | Experiments are closed; report this outcome and retain the limitation on longer-meal watch accuracy. |
 | Dashboards | Separate local and hosted workflows and the updated local dashboard are implemented. The hosted API still listed five older gesture models on 11 December. | Deploy the intended revision and verify the selected model and watch flow end to end. |
 | Software checks | 46 Python regression tests passed on 11 December; earlier hosted UI and local setup browser checks are documented separately. | Recheck relevant paths after functional changes. These tests do not measure recognition accuracy. |
 | Poster and presentation | Experimental results and figures are available. | Agree on the poster direction and content, then prepare the final deliverables. |
@@ -496,7 +496,7 @@ See [tests/README.md](tests/README.md) for additional information.
 ### Data Handling
 
 - Keep raw and generated datasets outside Git.
-- Keep personal live recordings outside Git.
+- Keep personal live recordings outside Git. The wearer-approved, metadata-stripped replay in `results/watch_trials/2026-12-12-clemson/` is the documented exception.
 - Keep credentials and environment files outside Git.
 - Preserve raw source files.
 - Record data transformations in reproducible code.

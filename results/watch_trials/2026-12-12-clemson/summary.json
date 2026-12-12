@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "source_code_commit": "7bcf381",
+  "trial_type": "Exploratory single-wearer watch trial; participant-confirmed gesture detections, not an independently annotated accuracy benchmark",
+  "setup": {
+    "device": "Apple Watch via paired iPhone Sensor Logger",
+    "hand": "right eating hand",
+    "food": "yogurt with spoon",
+    "drink": "tilted cup, no straw",
+    "profile": "sensor_logger",
+    "sensor_source": "watch",
+    "axes": "x,y,z",
+    "standardised_units": true,
+    "gesture_model": "fd1_cnn_causal_la1_rot90_noise",
+    "meal_model": "clemson_cnn_pw_none"
+  },
+  "reported_activity": {
+    "start_s_approx": 420,
+    "last_bite_s_approx": 495,
+    "source": "Wearer report in chat; actual action boundaries were not independently annotated",
+    "gesture_confirmation": "Wearer confirmed all predicted bites and sips during this period were correct in count and timing"
+  },
+  "recording": {
+    "duration_s": 1084.8525468,
+    "duration_clock": "00:18:04",
+    "samples": 108222,
+    "http_messages_read": 1079,
+    "rejected_messages": [],
+    "gaps_over_250ms": [
+      {
+        "start": 663.9790244,
+        "end": 665.0105733,
+        "duration": 1.0315489000000753
+      }
+    ],
+    "public_replay_file": "recording.jsonl",
+    "public_replay_sha256": "ee8011f5c7cdc3cf9309e7d7094a4a1c68092c212cab0be52c3e80b6146cd355",
+    "public_replay_bytes": 21404892,
+    "source_sha256": "d8063d4623b99be1ffc865b351a44c52baf0b091f2ce0edc27411a91a89e7047",
+    "source_bytes": 177377731,
+    "format": "Existing run_live.py canonical JSONL: time_s, acc, gyro, gravity; times are relative seconds; sensor-vector values unchanged from accepted watch samples",
+    "sanitization": "Only accepted watch vectors and relative timestamps are retained; phone sensors, device/session identifiers, wall-clock timestamps and other envelope metadata are excluded"
+  },
+  "gesture_results": {
+    "counts": {
+      "bite": 6,
+      "sip": 4
+    },
+    "events": [
+      {
+        "type": "sip",
+        "start": 423.5,
+        "end": 427.0625
+      },
+      {
+        "type": "sip",
+        "start": 430.5625,
+        "end": 434.375
+      },
+      {
+        "type": "bite",
+        "start": 442.5625,
+        "end": 445.125
+      },
+      {
+        "type": "bite",
+        "start": 447.0,
+        "end": 450.1875
+      },
+      {
+        "type": "bite",
+        "start": 452.875,
+        "end": 455.9375
+      },
+      {
+        "type": "sip",
+        "start": 457.0625,
+        "end": 461.625
+      },
+      {
+        "type": "bite",
+        "start": 464.75,
+        "end": 467.1875
+      },
+      {
+        "type": "bite",
+        "start": 470.9375,
+        "end": 473.5
+      },
+      {
+        "type": "bite",
+        "start": 478.3125,
+        "end": 480.625
+      },
+      {
+        "type": "sip",
+        "start": 485.875,
+        "end": 490.0625
+      }
+    ],
+    "events_outside_reported_activity_interval": [],
+    "eating_speed": {
+      "bouts": 1,
+      "bites_in_bouts": 6,
+      "bout_minutes": 0.634375,
+      "bites_per_minute": 9.458128078817733,
+      "median_seconds_between_bites": 6.1875
+    },
+    "evidence": "All event labels and truncated start seconds reproduced the supplied live terminal log; correctness confirmed by wearer, without independent event annotations"
+  },
+  "clemson_results": {
+    "window_seconds": 360.0,
+    "stride_seconds": 180.0,
+    "start_threshold": 0.45,
+    "end_threshold": 0.1,
+    "window_scores": [
+      {
+        "window_start_s": 0.0,
+        "window_end_s": 360.0,
+        "available_after_sample_s": 360.0719326,
+        "smoothed_probability": 0.07735461741685867,
+        "raw_probability": 0.07735461741685867
+      },
+      {
+        "window_start_s": 180.0,
+        "window_end_s": 540.0,
+        "available_after_sample_s": 540.8839549,
+        "smoothed_probability": 0.11049289628863335,
+        "raw_probability": 0.14363117516040802
+      },
+      {
+        "window_start_s": 360.0,
+        "window_end_s": 720.0,
+        "available_after_sample_s": 720.6741739,
+        "smoothed_probability": 0.2691169008612633,
+        "raw_probability": 0.39460262656211853
+      },
+      {
+        "window_start_s": 540.0,
+        "window_end_s": 900.0,
+        "available_after_sample_s": 900.975438,
+        "smoothed_probability": 0.38929039239883423,
+        "raw_probability": 0.3839781582355499
+      },
+      {
+        "window_start_s": 720.0,
+        "window_end_s": 1080.0,
+        "available_after_sample_s": 1080.7663836,
+        "smoothed_probability": 0.4457923620939255,
+        "raw_probability": 0.507606565952301
+      }
+    ],
+    "episode_changes": [],
+    "in_meal_at_end": false,
+    "interpretation": "No eating episode was declared in this trial",
+    "post_activity_recording_seconds_approx": 589.8525468
+  },
+  "limitations": [
+    "One wearer and one brief eating period, approximately 75 seconds.",
+    "Wearer-confirmed gesture success is not independently measured event precision, recall or F1.",
+    "Recorded event start times are predictions, not exact true action boundaries or a measurement of display latency.",
+    "A missed short eating period does not establish performance for longer meals.",
+    "Published replay contains personal wrist-motion measurements shared at the wearer\u2019s request."
+  ],
+  "replay_command": "python scripts/live/run_live.py --gesture-run fd1_cnn_causal_la1_rot90_noise --meal-run clemson_cnn_pw_none --profile sensor_logger --sensor-source watch --replay results/watch_trials/2026-12-12-clemson/recording.jsonl --speed 1 --ui 8050",
+  "experiment_status": "Final planned watch experiment completed; no model weights, axis defaults, thresholds or inference rules changed.",
+  "trial_id": "2026-12-12-clemson"
+}
