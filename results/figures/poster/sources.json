@@ -1,0 +1,71 @@
+{
+  "description": "Poster figures redrawn from saved repository results; no new training or evaluation.",
+  "source_sha256": {
+    "results/runs/fd1_cnn_gru_cw_none/metrics.json": "607b161991a717e08b901af3cbd2c80406e9761b382a7bebec39de0af125f6e0",
+    "results/runs/fd1_cnn_gru_cw_none/config.json": "0b0b1c94d86c35f8fa72502793731a67b18a0d60a18d0a6dd859606507ee6dd1",
+    "results/runs/fd1_cnn_causal_la1_rot90_noise/metrics.json": "f5256e8aaab0326547d42d6590cca53b7b89b8d8d77390fd9e8081740496ac7f",
+    "results/runs/fd1_cnn_causal_la1_rot90_noise/config.json": "7aeed9d601afb42c1d12f0851333791b28d49d7055bbe2affb4cd4c6701954be",
+    "results/runs/fd1_cnn_cw_none/metrics.json": "568145c78cf5c2d2631990bde988ed5e0feabfcc54a5ec0c6df4d67a339b3456",
+    "results/runs/fd1_cnn_cw_none/config.json": "922b36d625ce0005b491b0161900993f68143c56ba76fb9d24798c99fc760777",
+    "results/runs/fd1_transformer_cw_none/metrics.json": "ef2c9873520a42883f3a7df65af6086618708b9cf5cd67d19429cb9626740fd6",
+    "results/runs/fd1_transformer_cw_none/config.json": "b2d3200abc9a37e90b2c79a0caabebdd047cc1b42b5dc970c46f825c28421d12",
+    "results/runs/clemson_cnn_pw_none/meal_breakdown_test.json": "3a150ebcacb1cd3c3ac9f0a2c399768c8900702774eb127ce2556bc85bc6119b",
+    "results/noise_stress_validation.json": "63b9b927f79f12ed2170ef7796bd01118abf956e27e0b392305c125ec700f371",
+    "results/runs/fd1_personalization_cnn_7fold_foldnorm_v1/personalization.json": "5d26358c1d1971c5276dc24572c083abc73aaac3cc7141414a97218aa04bc11a",
+    "results/watch_trials/2026-12-12-clemson/summary.json": "5551d66d208edb829beb2a377c67424f5a1d61f79170b71d44ba3c4ca98ce9c9",
+    "config/live_profiles.json": "7ca6158788ebc88eeb3c49c5cf414db5198f8bca554b337f1829da7114c8f70b",
+    "results/runs/clemson_cnn_pw_none/config.json": "475ecaf0986382713e09da8ebc585bdae29cb14ab37029034b31686e1c87f96f"
+  },
+  "figures": {
+    "01_gesture_comparison": {
+      "sources": [
+        "results/runs/fd1_cnn_gru_cw_none/metrics.json",
+        "results/runs/fd1_cnn_gru_cw_none/config.json",
+        "results/runs/fd1_cnn_causal_la1_rot90_noise/metrics.json",
+        "results/runs/fd1_cnn_causal_la1_rot90_noise/config.json",
+        "results/runs/fd1_cnn_cw_none/metrics.json",
+        "results/runs/fd1_cnn_cw_none/config.json",
+        "results/runs/fd1_transformer_cw_none/metrics.json",
+        "results/runs/fd1_transformer_cw_none/config.json"
+      ],
+      "meaning": "Test event F1; parentheses are future context. Selected configurations differ in architecture and augmentation."
+    },
+    "02_clemson_duration_recall": {
+      "sources": [
+        "results/runs/clemson_cnn_pw_none/meal_breakdown_test.json"
+      ],
+      "meaning": "Detected/logged episodes in each independent duration group; n is the number of true logged episodes."
+    },
+    "03_rotation_noise_stress": {
+      "sources": [
+        "results/noise_stress_validation.json"
+      ],
+      "meaning": "Validation stress: 14 recordings, 2 repeats. Angles use a numeric axis."
+    },
+    "04_q5_personalization": {
+      "sources": [
+        "results/runs/fd1_personalization_cnn_7fold_foldnorm_v1/personalization.json"
+      ],
+      "meaning": "Mean ± population SD across 34 users. 0 minutes is the unadapted baseline; separate seven-fold protocol."
+    },
+    "05_watch_gesture_timeline": {
+      "sources": [
+        "results/watch_trials/2026-12-12-clemson/summary.json"
+      ],
+      "meaning": "Bars are model predictions. Shading is approximate wearer-reported eating/drinking, not independent annotations."
+    },
+    "06_watch_clemson_scores": {
+      "sources": [
+        "results/watch_trials/2026-12-12-clemson/summary.json"
+      ],
+      "meaning": "Used decision scores at their actual availability times; peak remained below the saved start threshold."
+    },
+    "07_system_pipeline": {
+      "sources": [
+        "config/live_profiles.json",
+        "results/runs/clemson_cnn_pw_none/config.json"
+      ],
+      "meaning": "Illustration of the implemented live workflow; inference runs on a computer/server, not on the watch."
+    }
+  }
+}
