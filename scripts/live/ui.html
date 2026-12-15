@@ -411,6 +411,8 @@ let localRevision = 0;
 function localModelLabel(model) {
   const run = model.run;
   let name = run.includes('cnn_gru') ? 'CNN-GRU' : run.includes('transformer') ? 'Transformer' : model.causal ? 'Causal CNN' : 'Dilated CNN';
+  if (run.includes('_noise_mild')) name += ' + mild noise';
+  else if (run.includes('_noise')) name += ' + noise';
   const rotation = run.match(/rot(\d+)/)?.[1];
   if (rotation) name += ` (${rotation}° rotation)`;
   return `${name} — ${model.lookahead_seconds} s look-ahead`;

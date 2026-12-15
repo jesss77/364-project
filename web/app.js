@@ -410,16 +410,17 @@ function escapeHTML(value) {
 }
 function modelName(run) {
   const name = String(run || "");
-  if (name.includes("cnn_gru")) return "CNN-GRU";
-  if (name.includes("transformer")) return "Transformer";
-  if (name.includes("causal") && name.includes("rot")) {
-    const degrees = name.match(/rot(\d+)/)?.[1];
-    return `Causal CNN (${degrees}° rotation)`;
-  }
-  if (name.includes("causal")) return "Causal CNN";
-  if (name.includes("clemson")) return "Meal CNN";
-  if (name.includes("cnn")) return "Dilated CNN";
-  return name;
+  let label;
+  if (name.includes("cnn_gru")) label = "CNN-GRU";
+  else if (name.includes("transformer")) label = "Transformer";
+  else if (name.includes("causal")) label = "Causal CNN";
+  else if (name.includes("clemson")) label = "Meal CNN";
+  else if (name.includes("cnn")) label = "Dilated CNN";
+  else return name;
+  if (name.includes("_noise_mild")) label += " + mild noise";
+  else if (name.includes("_noise")) label += " + noise";
+  const degrees = name.match(/rot(\d+)/)?.[1];
+  return degrees ? `${label} (${degrees}° rotation)` : label;
 }
 function updateDeviceHint() {
   const watch = $("sensor-source").value === "watch";
